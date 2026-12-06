@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=4 uid="uid://0ps1tte43oov"]
+[gd_scene load_steps=8 format=4 uid="uid://0ps1tte43oov"]
 
 [ext_resource type="PackedScene" uid="uid://vwhxvbmn0g7j" path="res://world/areas/Area.tscn" id="1_16vk4"]
 [ext_resource type="TileSet" uid="uid://bsgcw3h0ohwd1" path="res://world/areas/tiles/OutdoorGrassAndPathwayTileSet.tres" id="2_6tbea"]
 [ext_resource type="PackedScene" uid="uid://pkgy5wv8bhms" path="res://world/buildings/house_1/House1Enterable.tscn" id="3_ihjjx"]
 [ext_resource type="PackedScene" uid="uid://h0u0h2dtlyl3" path="res://world/buildings/house_1/House1.tscn" id="4_706i8"]
 [ext_resource type="PackedScene" uid="uid://cxbhbv0lpxc4n" path="res://world/objects/trees/Tree1.tscn" id="4_s4lv6"]
+
+[ext_resource type="PackedScene" path="res://world/areas/AreaTransition.tscn" id="5_ruins_exit"]
+[ext_resource type="PackedScene" path="res://world/objects/outdoor/SignPost.tscn" id="6_ruins_sign"]
 
 [node name="StartingArea" instance=ExtResource("1_16vk4")]
 area_id = "starting_area"
@@ -32,3 +35,24 @@ position = Vector2(16, 160)
 
 [node name="Tree1" parent="Objects" index="0" instance=ExtResource("4_s4lv6")]
 position = Vector2(-274, -785)
+
+[node name="RuinsEntrance" parent="AreaTransitions" index="0" instance=ExtResource("5_ruins_exit")]
+position = Vector2(151, 76)
+id = "village_to_ruins"
+transitions_to = "res://world/areas/prototype/PrototypeArea.tscn"
+linked_transition_area = "ruins_west"
+
+[node name="RuinsSignPost" parent="Objects" index="1" instance=ExtResource("6_ruins_sign")]
+position = Vector2(143, 58)
+
+[node name="RuinsSign" type="Label" parent="Objects"]
+offset_left = 87.0
+offset_top = 30.0
+offset_right = 210.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_shadow_color = Color(0.06, 0.12, 0.08, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Grassland Ruins"
+horizontal_alignment = 1

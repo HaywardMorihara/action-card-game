@@ -21,15 +21,12 @@ var treasure_chest_data : TreasureChestData;
 
 func _ready():
 	reset();
-	# TODO Debug mode
-	var save_data = load("res://default_save_data.tres") as SaveData;
-	from_save_data(save_data);
 
 func save_data_exists() -> bool:
 	return ResourceLoader.exists(save_path);
 
 func reset():
-	var save_data = load("res://default_save_data.tres") as SaveData;
+	var save_data := ResourceLoader.load(default_save_data_path, "", ResourceLoader.CACHE_MODE_IGNORE) as SaveData
 	from_save_data(save_data);
 	
 func load():

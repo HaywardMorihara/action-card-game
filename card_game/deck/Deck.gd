@@ -8,8 +8,13 @@ class_name Deck extends Node2D
 var contents : Array[Card];
 
 func _ready() -> void:
-	_load_deck_contents();
-	shuffle();
+	_load_deck_contents()
+
+func _exit_tree() -> void:
+	# Undrawn cards belong to the deck and are outside the scene tree.
+	for card in contents:
+		card.free()
+	contents.clear()
 
 func _process(delta) -> void:
 	match contents.size():

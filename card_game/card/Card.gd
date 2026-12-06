@@ -17,7 +17,8 @@ var animation_move_speed : float = 0.1
 var hover_scale : float = 2.0
 var hover_displacement : float = 16.0
 
-var resting_position : Vector2
+var resting_position: Vector2
+var move_tween: Tween
 
 var is_hovered_over := false
 var is_card_selected := false
@@ -27,10 +28,8 @@ func _ready() -> void:
 	card_description_label.hide();
 
 func play():
-	assert(effect, "Card effect must be set in order to play it!");
-	GlobalCardGame.execute.emit(effect.execute);
-	played.emit(self);
-	# TODO Animation
+	assert(effect, "Card effect must be set in order to play it!")
+	GlobalAccess.card_game.play_card(self)
 
 func get_effect_description() -> String:
 	return effect.get_description();
@@ -40,17 +39,29 @@ func get_image_path() -> String:
 	var compressed_texture = $CardImage.texture as CompressedTexture2D;
 	return compressed_texture.resource_path;
 
-func move_to_global_pos(target : Vector2):
-	var tween : Tween = create_tween() as Tween;
-	tween.tween_property(self, "global_position", target, animation_move_speed);
-	await tween.finished;
-	move_finished.emit();
-	
-func move_to_local_pos(target : Vector2):
-	var tween : Tween = create_tween() as Tween;
-	tween.tween_property(self, "position", target, animation_move_speed);
-	await tween.finished;
-	move_finished.emit();
+func move_to_global_pos(target: Vector2) -> void:
+	_move_to(^"global_position", target)
+
+func move_to_local_pos(target: Vector2) -> void:
+	_move_to(^"position", target)
+
+func _move_to(property: NodePath, target: Vector2) -> void:
+	stop_moving()
+	move_tween = create_tween()
+	move_tween.tween_property(self, property, target, animation_move_speed)
+	move_tween.tween_callback(_on_move_finished)
+
+func _on_move_finished() -> void:
+	move_tween = null
+	move_finished.emit()
+
+func stop_moving() -> void:
+	if move_tween:
+		move_tween.kill()
+		move_tween = null
+
+func _exit_tree() -> void:
+	stop_moving()
 
 func scale_to(target : float) -> void:
 	var tween : Tween = create_tween() as Tween;
@@ -80,8 +91,11 @@ func _physics_process(delta: float) -> void:
 		global_position = get_global_mouse_position();
 
 func _input(event):
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if event.is_action_pressed("player_select"):
-		if is_hovered_over:
+		var hand := get_parent().get_parent() as Hand
+		if is_hovered_over and hand and hand.hand_enabled and not hand.touch_mode:
 			is_card_selected = true
 			scale_to(hover_scale);
 	if event.is_action_released("player_select"):
@@ -92,6 +106,11 @@ func _input(event):
 				move_to_local_pos(resting_position);
 			else:
 				play();
+
+func cancel_mouse_drag() -> void:
+	is_card_selected = false
+	scale_to(1.0)
+	unhover()
 
 func _on_mouse_entered() -> void:
 	GlobalCardGame.mouse_entered_card.emit(self);

@@ -1,12 +1,17 @@
 class_name Player extends CharacterBody2D
 
+signal health_changed
+
 #signal player_draw_card
 #signal player_damage(amount : int)
 #signal player_new_card(cardId : ActionCardGameGlobal.CardId)
 #signal player_heal(amount : int)
 
 @export var default_speed : float = 100.0;
-@export var health : int = 1; 
+@export var health : int = 1;
+@export var damage_cooldown := 0.0
+
+var damage_cooldown_remaining := 0.0
 
 @onready var animation_player : AnimationPlayer = $AnimationPlayer as AnimationPlayer;
 @onready var interactor : Area2D = $Interactor as Area2D;
@@ -17,7 +22,11 @@ enum PlayerState {
 }
 
 var current_state : PlayerState = PlayerState.ACTIVE
-var speed : float
+var speed: float
+var speed_boost_remaining := 0.0
+
+func boost_speed() -> void:
+	speed_boost_remaining = 30.0
 
 func _ready():
 	speed = default_speed;
@@ -26,9 +35,13 @@ func _physics_process(delta):
 	if current_state == PlayerState.DEAD:
 		return
 	
+	damage_cooldown_remaining = maxf(0.0, damage_cooldown_remaining - delta)
 	var direction : Vector2 = _get_input_direction();
 	_point_interactor(direction);
-	velocity = direction * speed;
+	speed_boost_remaining = maxf(0.0, speed_boost_remaining - delta)
+	var run_multiplier := GlobalAccess.card_game.run_speed_multiplier if is_instance_valid(GlobalAccess.card_game) else 1.0
+	var temporary_multiplier := 1.25 if speed_boost_remaining > 0.0 else 1.0
+	velocity = direction * speed * run_multiplier * temporary_multiplier
 	move_and_slide();
 
 func _process(delta: float) -> void:
@@ -57,13 +70,17 @@ func _process(delta: float) -> void:
 				animation_player.play("walk_up");
 
 func _get_input_direction() -> Vector2:
-	# Auto-normalized
-	return Input.get_vector("move_left", "move_right", "move_up", "move_down");
+	var keyboard_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if not keyboard_direction.is_zero_approx():
+		return keyboard_direction
+	return GlobalAccess.touch_movement
 
 func damage(amount : int) -> void:
-	if current_state == PlayerState.DEAD:
+	if current_state == PlayerState.DEAD or damage_cooldown_remaining > 0.0:
 		return
-	health -= amount;
+	health = maxi(0, health - amount)
+	damage_cooldown_remaining = damage_cooldown
+	health_changed.emit()
 	if health <= 0:
 		_player_dies();
 

@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://world/pickups/Pickup.tscn" id="1_pickup"]
+[ext_resource type="Script" path="res://world/pickups/PrototypeCardPickup.gd" id="2_card"]
+
+[sub_resource type="CircleShape2D" id="PickupRadius"]
+radius = 13.0
+
+[node name="PrototypeCardPickup" instance=ExtResource("1_pickup")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_card")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("PickupRadius")
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(0.99, 0.79, 0.38, 0.78)
+polygon = PackedVector2Array(-10, -8, 0, -16, 10, -8, 0, 0)
+
+[node name="CardArt" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.23, 0.23)
+
+[node name="CardName" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -34.0
+offset_right = 80.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_shadow_color = Color(0.08, 0.13, 0.09, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1

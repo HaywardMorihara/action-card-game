@@ -16,11 +16,11 @@ func _ready() -> void:
 
 func _on_new_game_button_pressed() -> void:
 	GlobalState.reset();
-	get_tree().change_scene_to_file(main_scene_path);
+	get_tree().change_scene_to_file.call_deferred(main_scene_path)
 
 func _on_continue_button_pressed() -> void:
 	GlobalState.load();
-	get_tree().change_scene_to_file(main_scene_path);
+	get_tree().change_scene_to_file.call_deferred(main_scene_path)
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit();

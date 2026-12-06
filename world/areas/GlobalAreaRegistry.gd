@@ -4,6 +4,8 @@ class_name AreaRegistry extends Node
 # Shouldn't be setting the ID here _and_ on the scene itself
 # Note: It is possible (and should be) to have multiple area_id's pointing at the same scene
 const area_id_to_scene_path := {
+	"prototype_grassland": "res://world/areas/prototype/PrototypeArea.tscn",
+	"first_level": "res://world/areas/first_level/FirstLevel.tscn",
 	"demo_area": "res://world/areas/demo/DemoArea.tscn",
 	"demo_area_library": "res://world/areas/demo/buildings/LibraryArea.tscn",
 	"demo_area_house_1": "res://world/areas/demo/buildings/House1Area.tscn",

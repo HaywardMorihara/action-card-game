@@ -2,6 +2,19 @@ class_name CardDictionary extends Node
 
 const _card_id_to_card_scene_path := {
 	"fireball": "fireball/FireballCard.tscn",
+	"lightning_bolt": "lightning_bolt/LightningBoltCard.tscn",
+	"banish": "prototype/banish.tscn",
+	"berzerker": "prototype/berzerker.tscn",
+	"dark_hole": "prototype/dark_hole.tscn",
+	"fast_feet": "prototype/fast_feet.tscn",
+	"injection": "prototype/injection.tscn",
+	"potion": "prototype/potion.tscn",
+	"quick_bandage": "prototype/quick_bandage.tscn",
+	"regroup": "prototype/regroup.tscn",
+	"thunderbolt": "prototype/thunderbolt.tscn",
+	"mandrake_root": "prototype/mandrake_root.tscn",
+	"dragons_blood": "prototype/dragons_blood.tscn",
+	"belladonna": "prototype/belladonna.tscn",
 }
 
 const _cards_directory : String = "res://card_game/cards/";

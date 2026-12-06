@@ -5,24 +5,30 @@
 [node name="CardOption" type="PanelContainer"]
 custom_minimum_size = Vector2(75, 75)
 size_flags_vertical = 4
+mouse_filter = 1
 tooltip_text = "Card description goes here."
 script = ExtResource("1_7163k")
 
 [node name="CardImage" type="TextureRect" parent="."]
 layout_mode = 2
+mouse_filter = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="CardName" type="Label" parent="."]
+[node name="Caption" type="HBoxContainer" parent="."]
 layout_mode = 2
-size_flags_horizontal = 0
+mouse_filter = 2
 size_flags_vertical = 8
+
+[node name="CardName" type="Label" parent="Caption"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
 theme_type_variation = &"SmallText"
 text = "<NAME>"
 
-[node name="CardCount" type="Label" parent="."]
+[node name="CardCount" type="Label" parent="Caption"]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
+mouse_filter = 2
 theme_type_variation = &"SmallText"
-text = "(X)"
+text = "x0"

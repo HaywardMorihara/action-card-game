@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://card_game/card/Card.tscn" id="1_card"]
+[ext_resource type="Texture2D" path="res://card_game/cards/prototype/mandrake_root.png" id="2_art"]
+
+[node name="MandrakeRootCard" instance=ExtResource("1_card")]
+card_name = "Mandrake Root"
+card_description = "Mix with Dragons Blood for speed or Belladonna to duplicate a draw pile of 5 or fewer."
+effect_filepath = "res://card_game/effects/PrototypeCardEffect.gd"
+
+[node name="CardImage" parent="." index="1"]
+texture = ExtResource("2_art")

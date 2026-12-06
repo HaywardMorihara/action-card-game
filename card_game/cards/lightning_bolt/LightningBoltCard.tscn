@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://card_game/card/Card.tscn" id="1_card"]
+[ext_resource type="Texture2D" path="res://card_game/cards/lightning_bolt/lightning_bolt_card.png" id="2_art"]
+
+[node name="LightningBoltCard" instance=ExtResource("1_card")]
+card_name = "Lightning Bolt"
+card_description = "Strikes the nearest foe close to your aim."
+effect_filepath = "res://card_game/effects/LightningBoltEffect.gd"
+
+[node name="CardImage" parent="." index="1"]
+texture = ExtResource("2_art")
+
+[node name="CollisionShape2D" parent="." index="2"]
+visible = false

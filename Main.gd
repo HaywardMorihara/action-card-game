@@ -3,6 +3,7 @@ extends Node2D
 @onready var world : Area;
 @onready var card_game : CardGame = %CardGame as CardGame;
 @onready var transition_effects : TransitionEffects = $TransitionEffects as TransitionEffects;
+@onready var touch_joystick: TouchJoystick = $GUI/TouchJoystick
 @onready var pause_menu : Control = %PauseMenu as Control;
 
 @export var card_game_transition_speed : float = 0.1;
@@ -19,12 +20,17 @@ const main_menu_scene_path : String = "res://ui/menus/MainMenu.tscn" as String;
 # (e.g. the Player looking at their hand will pause the World, and so will the menu, but the World
 # shouldn't resume until both have returned)
 var world_pause_count := 0;
+var touch_mode := false
+var suppress_emulated_mouse := false
 
 func _ready() -> void:
+	_set_touch_mode(DisplayServer.is_touchscreen_available())
+	get_viewport().size_changed.connect(_reset_touch_controls)
 	# Card Effect Signals
 	GlobalCardGame.execute.connect(_on_execute_call_card_effect);
 	# CardGame Signals
-	GlobalCardGame.hand_hovered_change.connect(_on_hand_hovered_change);
+	GlobalCardGame.hand_hovered_change.connect(_on_hand_hovered_change)
+	card_game.selection_active_changed.connect(_on_hand_hovered_change)
 	# World Signals
 	GlobalSignals.transition_to.connect(_on_area_transition);
 	GlobalSignals.scene_transition_to.connect(_on_scene_transition_to);
@@ -43,11 +49,57 @@ func _ready() -> void:
 	_transition_in();
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			# Godot dispatches the emulated mouse event before the matching touch.
+			_set_touch_mode(true)
+			if event is InputEventMouseButton and event.pressed:
+				suppress_emulated_mouse = not get_tree().paused and (
+					touch_joystick.contains(event.position) or card_game.hand.can_start_touch(event.position)
+				)
+			if suppress_emulated_mouse:
+				get_viewport().set_input_as_handled()
+				if event is InputEventMouseButton and not event.pressed:
+					suppress_emulated_mouse = false
+		elif event is InputEventMouseMotion or event is InputEventMouseButton:
+			if touch_joystick.finger == -1 and card_game.hand.touch_finger == -1:
+				_set_touch_mode(false)
+		return
+	if (event is InputEventScreenTouch or event is InputEventScreenDrag) and event.device != InputEvent.DEVICE_ID_EMULATION:
+		_set_touch_mode(true)
+		if not get_tree().paused and (
+			touch_joystick.handle_touch(event) or card_game.hand.handle_touch(event)
+		):
+			get_viewport().set_input_as_handled()
+		return
+	if card_game.selection:
+		if event.is_action_pressed("ui_cancel"):
+			card_game.cancel_selection()
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
 		if world_pause_count <= 0:
 			pause_game();
 		else:
 			resume_game();
+
+func _set_touch_mode(enabled: bool) -> void:
+	touch_mode = enabled
+	touch_joystick.visible = touch_mode and not get_tree().paused
+	card_game.hand.set_touch_mode(enabled)
+
+func _reset_touch_controls() -> void:
+	touch_joystick.reset()
+	card_game.hand.cancel_touch()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
+		suppress_emulated_mouse = false
+		card_game.cancel_selection()
+		_reset_touch_controls()
+
+func _exit_tree() -> void:
+	GlobalAccess.touch_movement = Vector2.ZERO
 
 func _on_pause_menu_resume() -> void:
 	resume_game();
@@ -65,11 +117,14 @@ func resume_game():
 func pause_world():
 	world_pause_count += 1;
 	get_tree().paused = true;
+	touch_joystick.hide()
+	_reset_touch_controls()
 	
 func resume_world():
 	world_pause_count -= 1;
 	if world_pause_count == 0:
 		get_tree().paused = false;
+		touch_joystick.visible = touch_mode
 
 # Card Effect Signals
 # TODO Should this be refactored to use https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#awaiting-for-signals-or-coroutines
@@ -95,6 +150,7 @@ func _on_area_transition(next_area_scene : Resource, player_starting_id : String
 	transition_effects.visible = true;
 	transition_effects.play(TransitionEffects.Effect.DIM_OUT);
 	
+	var speed_boost_remaining := world.player.speed_boost_remaining
 	var next_area : Area = next_area_scene.instantiate();
 	next_area.player_starting_id = player_starting_id;
 	
@@ -102,6 +158,7 @@ func _on_area_transition(next_area_scene : Resource, player_starting_id : String
 	
 	world.queue_free();
 	add_child(next_area);
+	next_area.player.speed_boost_remaining = speed_boost_remaining
 	world = next_area;
 	
 	transition_effects.play(TransitionEffects.Effect.DIM_IN);
@@ -141,4 +198,5 @@ func _transition_in() -> void:
 
 # The signal is emitted _after_ the Player death animation is completed
 func _on_player_lost() -> void:
+	_reset_touch_controls()
 	GlobalSignals.scene_transition_to.emit("res://ui/menus/GameOverMenu.tscn");

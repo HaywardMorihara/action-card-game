@@ -1,146 +1,185 @@
 class_name CardGame extends Node2D
 
-@export var starting_hand_size : int = 5;
-@export var max_hand_size : int = 7;
+signal selection_active_changed(active: bool)
 
-@onready var deck : Deck = $Deck as Deck;
-@onready var hand : Hand = $Hand as Hand;
-@onready var discard_pile : DiscardPile = $DiscardPile as DiscardPile;
+@export var starting_hand_size := 5
+@export var max_hand_size := 7
 
-func _ready():
-	GlobalAccess.card_game = self;
-	GlobalCardGame.draw_cards.connect(draw_cards);
-	GlobalCardGame.reshuffle.connect(reshuffle);
+@onready var deck: Deck = $Deck
+@onready var hand: Hand = $Hand
+@onready var discard_pile: DiscardPile = $DiscardPile
 
-	await shuffle_deck();
-	draw_cards(starting_hand_size);
+var pile_busy := false
+var selection: Control
+var selection_callback: Callable
+var status: Label
+var overlay: CanvasLayer
+var status_tween: Tween
+var run_speed_multiplier := 1.0
 
-
-# APIs
-
-# Deck APIs
-
-func get_deck_contents() -> Array[Card]:
-	# TODO
-	return []
+func _ready() -> void:
+	GlobalAccess.card_game = self
+	GlobalCardGame.draw_cards.connect(draw_cards)
+	GlobalCardGame.reshuffle.connect(reshuffle)
+	GlobalCardGame.disable_hand.connect(cancel_selection)
+	overlay = CanvasLayer.new()
+	overlay.layer = 10
+	add_child(overlay)
+	status = Label.new()
+	overlay.add_child(status)
+	status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	status.offset_top = -105
+	status.offset_bottom = -82
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status.add_theme_color_override("font_shadow_color", Color.BLACK)
+	status.add_theme_constant_override("shadow_offset_x", 1)
+	status.add_theme_constant_override("shadow_offset_y", 1)
+	status.hide()
+	pile_busy = true
+	await deck.shuffle()
+	await _draw_cards(starting_hand_size)
+	pile_busy = false
 
 func can_draw() -> bool:
-	return deck and len(deck.contents) > 0 and hand.get_size() < max_hand_size;
+	return not pile_busy and _has_draw_room()
 
-func draw_cards(count : int) -> void:
+func _has_draw_room() -> bool:
+	return not deck.contents.is_empty() and hand.get_size() < max_hand_size
+
+func draw_cards(count: int) -> void:
+	if pile_busy or selection:
+		return
+	pile_busy = true
+	await _draw_cards(count)
+	pile_busy = false
+
+func _draw_cards(count: int) -> void:
 	for i in count:
-		var next_card : Card = _draw_card();
-		if next_card:
-			await next_card.move_finished;
+		if not _has_draw_room():
+			break
+		var card := deck.draw_card()
+		hand.add_card(card, deck.global_position)
+		await card.move_finished
 
-func move_from_deck_to_hand(card : Card) -> Card:
-	# TODO
-	return null
+func reshuffle() -> void:
+	if pile_busy or selection:
+		return
+	pile_busy = true
+	_return_hand_to_deck()
+	for child in discard_pile.contents.get_children():
+		var card := child as Card
+		discard_pile.remove(card)
+		deck.add_to_bottom(card)
+	await deck.shuffle()
+	await _draw_cards(starting_hand_size)
+	pile_busy = false
 
-func discard_from_top_of_deck(count : int):
-	# TODO
-	pass
+func regroup() -> void:
+	pile_busy = true
+	_return_hand_to_deck()
+	await deck.shuffle()
+	await _draw_cards(starting_hand_size)
+	pile_busy = false
 
-func discard_from_deck(card : Card) -> bool:
-	# TODO
-	return false
+func _return_hand_to_deck() -> void:
+	for card in hand.take_cards():
+		deck.add_to_bottom(card)
 
-func shuffle_deck():
-	await deck.shuffle();
+func discard_hand() -> void:
+	for card in hand.take_cards():
+		discard_pile.add_card(card, hand.global_position)
 
-func reshuffle():
-	await move_all_from_hand_to_bottom_of_deck();
-	await move_all_from_discard_to_bottom_of_deck();
-	await shuffle_deck();
-	await draw_cards(starting_hand_size);
+func discard_from_top_of_deck(count: int) -> void:
+	for i in mini(count, deck.contents.size()):
+		discard_pile.add_card(deck.draw_card(), deck.global_position)
 
-func remove_from_deck(card : Card) -> Card:
-	# TODO 
-	return null
-
-
-# Hand APIs
-
-func move_from_hand_to_top_of_deck(card : Card):
-	pass
-
-func move_from_hand_to_bottom_of_deck(card : Card):
-	card.move_to_global_pos(deck.global_position);
-	await card.move_finished;
-	hand.contents.remove_child(card);
-	deck.add_to_bottom(card);
-
-func move_all_from_hand_to_bottom_of_deck():
-	# TODO There needs to be something that makes the animations occur in sequence
-	for c in hand.contents.get_children():
-		move_from_hand_to_bottom_of_deck(c);
-		await c.move_finished;
-
-func discard_from_hand(card : Card):
-	# TODO 
-	pass
-	
-func discard_random_from_hand(count : int) -> Array[Card]:
-	# TODO
-	return []
-
-func discard_all_from_hand() -> Array[Card]:
-	# TODO
-	return []
-
-func remove_from_hand(card : Card):
-	# TODO
-	pass
-
-func remove_random_from_hand(count : int) -> Array[Card]:
-	# TODO 
-	return []
-
-
-# Discard PIle APIs
+func recover_oldest(count: int) -> void:
+	pile_busy = true
+	for i in mini(count, discard_pile.contents.get_child_count()):
+		var card := discard_pile.contents.get_child(0) as Card
+		discard_pile.remove(card)
+		deck.add_to_bottom(card)
+	await deck.shuffle()
+	pile_busy = false
 
 func get_discard_pile_contents() -> Array[Node]:
-	return discard_pile.contents.get_children();
+	return discard_pile.contents.get_children()
 
-func move_from_discard_to_hand(card : Card):
-	# TODO
-	pass
+func add_to_live_deck(card_id: String) -> void:
+	deck.add_to_bottom(CardDictionary.create_card(card_id))
 
-func move_from_discard_to_top_of_deck(card : Card):
-	pass
+func play_card(card: Card) -> void:
+	if pile_busy or selection or not hand.hand_enabled or card.get_parent() != hand.contents:
+		hand.restore_card(card)
+		return
+	card.effect.request_play(card, self)
 
-func move_from_discard_to_bottom_of_deck(card : Card):
-	card.move_to_global_pos(deck.global_position);
-	await card.move_finished;
-	discard_pile.remove(card);
-	deck.add_to_bottom(card);
-	
+func commit_card(card: Card) -> void:
+	card.played.emit(card)
 
-func move_all_from_discard_to_top_of_deck():
-	pass
+func remove_from_play(card: Card) -> void:
+	hand.remove(card)
+	card.queue_free()
 
-func move_all_from_discard_to_bottom_of_deck():
-	for c in get_discard_pile_contents():
-		var card : Card = c as Card;
-		move_from_discard_to_bottom_of_deck(card);
-		await card.move_finished;
+func choose_card(prompt: String, choices: Array[Card], callback: Callable) -> void:
+	selection_callback = callback
+	hand.cancel_touch()
+	selection = Control.new()
+	overlay.add_child(selection)
+	selection.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.07, 0.11, 0.83)
+	selection.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selection.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := VBoxContainer.new()
+	center.add_child(panel)
+	var title := Label.new()
+	title.text = prompt
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(title)
+	for candidate in choices:
+		var button := Button.new()
+		button.text = candidate.card_name
+		button.custom_minimum_size = Vector2(200, 26)
+		button.pressed.connect(_resolve_selection.bind(candidate))
+		panel.add_child(button)
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.custom_minimum_size = Vector2(200, 26)
+	cancel.pressed.connect(cancel_selection)
+	panel.add_child(cancel)
+	selection_active_changed.emit(true)
 
-func remove_from_discard(card : Card):
-	discard_pile.remove(card);
+func _resolve_selection(card: Card) -> void:
+	if not selection:
+		return
+	var callback := selection_callback
+	cancel_selection()
+	if is_instance_valid(card) and card.get_parent() == hand.contents:
+		callback.call(card)
 
+func cancel_selection() -> void:
+	if not selection:
+		return
+	selection.hide()
+	selection.queue_free()
+	selection = null
+	selection_callback = Callable()
+	selection_active_changed.emit(false)
 
-# Private Functions
+func show_status(message: String) -> void:
+	if status_tween:
+		status_tween.kill()
+	status.text = message
+	status.show()
+	status_tween = create_tween()
+	status_tween.tween_interval(2.4)
+	status_tween.tween_callback(status.hide)
 
-func _draw_card() -> Card:
-	if not can_draw():
-		return null
-	var next_card : Card = deck.draw_card() as Card;
-	if not next_card:
-		return null
-	hand.add_card(next_card, deck.global_position);
-	return next_card;
-
-# Signal Callbacks
-
-func _on_hand_card_played(card : Card) -> void:
-	discard_pile.add_card(card, get_global_mouse_position());
+func _on_hand_card_played(card: Card) -> void:
+	discard_pile.add_card(card, card.global_position)
