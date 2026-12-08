@@ -16,7 +16,7 @@ _total_count = -1
 
 [sub_resource type="Resource" id="Resource_bwp66"]
 script = ExtResource("2_w5a2k")
-area_id = "first_level"
+area_id = "starting_area"
 playmat_id = ""
 
 [sub_resource type="Resource" id="Resource_06buq"]

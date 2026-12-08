@@ -1,0 +1,117 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://world/interactives/Interactive.tscn" id="1_interactive"]
+[ext_resource type="Script" path="res://world/entities/npcs/TownResident.gd" id="2_resident"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="Feet"]
+radius = 4.0
+
+[sub_resource type="StyleBoxFlat" id="SpeechPanel"]
+bg_color = Color(0.11, 0.16, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.81, 0.72, 0.49, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+shadow_color = Color(0.06, 0.1, 0.08, 0.5)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="TalkPanel"]
+bg_color = Color(0.15, 0.23, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.81, 0.72, 0.49, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="TalkHover"]
+bg_color = Color(0.24, 0.34, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.83, 0.57, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="TownResident" instance=ExtResource("1_interactive")]
+script = ExtResource("2_resident")
+
+[node name="Interactive" parent="." index="0"]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactive" index="0"]
+position = Vector2(0, 4)
+shape = SubResource("Reach")
+
+[node name="Body" type="StaticBody2D" parent="." index="1"]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 4)
+shape = SubResource("Feet")
+
+[node name="Speech" type="PanelContainer" parent="." index="2"]
+visible = false
+z_index = 2
+offset_left = -114.0
+offset_top = -102.0
+offset_right = 114.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SpeechPanel")
+
+[node name="Margin" type="MarginContainer" parent="Speech"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 5
+
+[node name="Content" type="VBoxContainer" parent="Speech/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Speaker" type="Label" parent="Speech/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Greeting" type="Label" parent="Speech/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"SmallText"
+autowrap_mode = 3
+
+[node name="Talk" type="Button" parent="." index="3"]
+visible = false
+z_index = 2
+offset_left = -26.0
+offset_top = -28.0
+offset_right = 26.0
+offset_bottom = -8.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("TalkPanel")
+theme_override_styles/hover = SubResource("TalkHover")
+theme_override_styles/pressed = SubResource("TalkHover")
+text = "Talk"
+
+[connection signal="pressed" from="Talk" to="." method="_toggle_greeting"]

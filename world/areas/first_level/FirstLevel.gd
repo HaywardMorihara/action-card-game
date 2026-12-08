@@ -75,4 +75,4 @@ func _leave_for_village() -> void:
 		return
 	leaving = true
 	refill_button.hide()
-	GlobalSignals.transition_to.emit(load(VILLAGE), "")
+	GlobalSignals.transition_to.emit(load(VILLAGE), "village_to_trail")

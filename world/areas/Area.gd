@@ -18,7 +18,7 @@ func _ready() -> void:
 	if player_starting_id:
 		for area_transition in get_tree().get_nodes_in_group("area_transitions"):
 			if is_ancestor_of(area_transition) and area_transition.id == player_starting_id:
-				player.global_position = area_transition.global_position;
+				player.global_position = area_transition.to_global(area_transition.arrival_offset);
 	elif GlobalState.last_playmat_data.playmat_id:
 		for playmat in get_tree().get_nodes_in_group("playmats"):
 			playmat = playmat as Playmat;
