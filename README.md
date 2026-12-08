@@ -1,6 +1,6 @@
 # Action Card Game
 
-Action Card Game is a top-down pixel-art adventure made in Godot 4.3. Move in real time, drag cards out of your hand to cast spells or change your draw pile, and discover new cards as you explore. New Game starts on Mosswood Trail and leads through the village to Grassland Ruins, an area adapted from the [2023 prototype](https://github.com/HaywardMorihara/2023-action-card-game-prototype).
+Action Card Game is a top-down pixel-art adventure made in Godot 4.3. Move in real time, drag cards out of your hand to cast spells or change your draw pile, and discover new cards as you explore. New Game starts in Mosswood Village, where Rowan can point you west to Mosswood Trail or east to Grassland Ruins, an area adapted from the [2023 prototype](https://github.com/HaywardMorihara/2023-action-card-game-prototype).
 
 ## Directory structure
 
@@ -30,7 +30,7 @@ godot --headless --path . --editor --import
 godot --path .
 ```
 
-On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-screen joystick. Drag a card out of the hand to play it, then click or tap a target if prompted. Playmats provide access to saving and deck editing.
+On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-screen joystick. Approach and face Rowan, then press **E** or click or tap **Talk**. Drag a card out of the hand to play it, then click or tap a target if prompted. Playmats provide access to saving and deck editing.
 
 ## Export and deploy the Web build
 

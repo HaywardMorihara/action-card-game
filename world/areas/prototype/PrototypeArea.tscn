@@ -41,6 +41,7 @@ position = Vector2(-1393, 200)
 id = "ruins_west"
 transitions_to = "res://world/areas/starting_area/StartingArea.tscn"
 linked_transition_area = "village_to_ruins"
+arrival_offset = Vector2(26, 0)
 
 [node name="Checkpoint" parent="Interactives" index="0" instance=ExtResource("8_playmat")]
 position = Vector2(-1296, 183)
