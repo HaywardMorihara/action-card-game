@@ -122,7 +122,7 @@ horizontal_alignment = 1
 position = Vector2(0, 80)
 texture = ExtResource("10_rowan")
 resident_name = "Rowan"
-greeting = "Welcome to Mosswood! Take the west path for Mosswood Trail. The ruins are east of here."
+greeting = "Trail west, ruins east. Use your home playmat to save or edit your deck."
 
 [editable path="Player"]
 [editable path="AreaTransitions/TrailEntrance"]

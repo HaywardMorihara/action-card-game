@@ -1,9 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://cp82pc0dmfkxm"]
+[gd_scene load_steps=3 format=3 uid="uid://cp82pc0dmfkxm"]
 
 [ext_resource type="PackedScene" path="res://world/areas/starting_area/buildings/House1Area.tscn" id="1_house"]
+[ext_resource type="PackedScene" path="res://world/interactives/Playmat.tscn" id="2_playmat"]
 
 [node name="HomeArea" instance=ExtResource("1_house")]
 area_id = "starting_area_home"
 
 [node name="AreaTransition" parent="AreaTransitions" index="0"]
 linked_transition_area = "home_entrance"
+
+[node name="HomePlaymat" parent="Interactives" index="0" instance=ExtResource("2_playmat")]
+z_index = -1
+position = Vector2(32, -64)
+playmat_id = "starting_area_home_playmat_0"
