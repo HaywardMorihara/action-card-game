@@ -2,6 +2,9 @@ extends Area
 
 const VILLAGE := "res://world/areas/starting_area/StartingArea.tscn"
 
+const CLEAR_REWARD_ID := "MOSSWOOD_TRAIL_CLEAR_INJECTION"
+const CLEAR_REWARD_CARD := "injection"
+
 @onready var objective: Label = $LevelHUD/Objective
 @onready var refill_button: Button = $LevelHUD/Refill
 @onready var exit_zone: Area2D = $VillageExit
@@ -53,10 +56,19 @@ func _on_monster_defeated() -> void:
 	enemies_remaining -= 1
 	_update_objective()
 	if enemies_remaining == 0:
+		_award_clear_reward()
 		exit_label.text = "Village open"
 		exit_label.modulate = Color(0.85, 1, 0.70)
 		if exit_zone.overlaps_body(player):
 			_leave_for_village.call_deferred()
+
+func _award_clear_reward() -> void:
+	if GlobalState.treasure_chest_data.has_been_found(CLEAR_REWARD_ID):
+		return
+	GlobalState.treasure_chest_data.mark_as_found(CLEAR_REWARD_ID)
+	GlobalState.trunk_data.add(CLEAR_REWARD_CARD)
+	GlobalAccess.card_game.add_to_live_deck(CLEAR_REWARD_CARD)
+	GlobalAccess.card_game.show_status("Trail reward: %s!" % CardDictionary.get_card_name(CLEAR_REWARD_CARD))
 
 func _update_objective() -> void:
 	var goal := "Blobs left %d" % enemies_remaining
