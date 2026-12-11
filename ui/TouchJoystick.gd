@@ -2,7 +2,7 @@ class_name TouchJoystick extends Node2D
 
 const RADIUS := 25.0
 const DEAD_ZONE := 0.18
-const INSET := Vector2(34, 116)
+const INSET := Vector2(34, 79)
 
 var finger := -1
 var thumb_offset := Vector2.ZERO
@@ -47,6 +47,12 @@ func _update_thumb(viewport_position: Vector2) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, RADIUS, Color(0.08, 0.09, 0.12, 0.48), true, -1, true)
-	draw_arc(Vector2.ZERO, RADIUS - 1, 0, TAU, 48, Color(1, 1, 1, 0.65), 1.5, true)
-	draw_circle(thumb_offset, 10, Color(0.9, 0.93, 1, 0.65), true, -1, true)
+	var active := finger != -1
+	var fill_alpha := 0.45 if active else 0.14
+	var rim_alpha := 0.78 if active else 0.60
+	draw_circle(Vector2.ZERO, RADIUS, Color(0.08, 0.12, 0.12, fill_alpha), true, -1, true)
+	draw_arc(Vector2.ZERO, RADIUS - 1, 0, TAU, 48, Color(0.92, 0.95, 0.84, rim_alpha), 1.5, true)
+	if active:
+		draw_circle(thumb_offset, 10, Color(0.9, 0.93, 0.88, 0.68), true, -1, true)
+	else:
+		draw_arc(Vector2.ZERO, 8, 0, TAU, 24, Color(0.92, 0.95, 0.84, 0.6), 1.0, true)

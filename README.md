@@ -30,7 +30,7 @@ godot --headless --path . --editor --import
 godot --path .
 ```
 
-On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-screen joystick. Approach and face Rowan, then press **E** or click or tap **Talk**. Drag a card out of the hand to play it, then click or tap a target if prompted. Playmats provide access to saving and deck editing.
+On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-screen joystick. Approach and face Rowan, then press **E** or click or tap **Talk**. Hover over a card or tap it to read its effect and pause the field. Drag the card above the hand to play it. For an aimed card, click a spot with the mouse, or touch the field, slide to adjust and lift to cast. **Cancel** returns the card to the hand. On desktop, Escape or right-click also cancels an aim. Playmats provide access to saving and deck editing.
 
 ## Export and deploy the Web build
 
