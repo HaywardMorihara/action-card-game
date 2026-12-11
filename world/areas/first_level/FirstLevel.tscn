@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4]
+[gd_scene load_steps=16 format=4]
 
 [ext_resource type="PackedScene" path="res://world/areas/Area.tscn" id="1_area"]
 [ext_resource type="Script" path="res://world/areas/first_level/FirstLevel.gd" id="2_level"]
@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" path="res://world/areas/mosswood/copperleaf-trail.png" id="Terrain"]
 [ext_resource type="Texture2D" path="res://world/areas/first_level/lantern_gate.png" id="GateArt"]
 [ext_resource type="AudioStream" path="res://world/areas/mosswood_audio/gate_chime.ogg" id="GateChime"]
+
+[sub_resource type="CircleShape2D" id="BankAwareness"]
+radius = 48.0
 
 [sub_resource type="RectangleShape2D" id="GateRail"]
 size = Vector2(5, 52)
@@ -63,11 +66,11 @@ position = Vector2(640, 139)
 shape = SubResource("VerticalEdge")
 
 [node name="CopperleafFalls" parent="Decoratives" instance=ExtResource("10_falls")]
-position = Vector2(358, 26)
+position = Vector2(264, 26)
 z_index = -1
 
 [node name="Brook" parent="." instance=ExtResource("11_brook")]
-position = Vector2(370, 45)
+position = Vector2(276, 45)
 
 [node name="NorthGateLamp" parent="Objects" instance=ExtResource("9_lamp")]
 position = Vector2(620, 114)
@@ -84,12 +87,15 @@ default_speed = 32.0
 forages_at_rest = true
 
 [node name="Blob2" parent="Monsters" instance=ExtResource("4_blob")]
-position = Vector2(280, 119)
+position = Vector2(328, 128)
 default_speed = 39.0
 
 [node name="Blob3" parent="Monsters" instance=ExtResource("4_blob")]
-position = Vector2(119, 155)
+position = Vector2(213, 76)
 default_speed = 45.0
+
+[node name="CollisionShape2D" parent="Monsters/Blob3/PlayerDetectionArea" index="0"]
+shape = SubResource("BankAwareness")
 
 [node name="VillageExit" type="Area2D" parent="."]
 position = Vector2(620, 148)
@@ -142,3 +148,4 @@ horizontal_alignment = 1
 [connection signal="body_exited" from="VillageExit" to="." method="_on_exit_body_exited"]
 
 [editable path="Player"]
+[editable path="Monsters/Blob3"]
