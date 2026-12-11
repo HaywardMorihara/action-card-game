@@ -1,5 +1,7 @@
 extends Node2D
 
+const TRAVEL_FADE_SPEED := 2.4
+
 @onready var world : Area;
 @onready var card_game : CardGame = %CardGame as CardGame;
 @onready var transition_effects : TransitionEffects = $TransitionEffects as TransitionEffects;
@@ -162,33 +164,31 @@ func _on_area_transition(next_area_scene : Resource, player_starting_id : String
 	GlobalCardGame.disable_hand.emit();
 	pause_world();
 	
-	var tween : Tween = create_tween() as Tween;
-	tween.tween_property(card_game, "position", card_game_offset_pos, card_game_transition_speed);
-	
-	transition_effects.visible = true;
-	transition_effects.play(TransitionEffects.Effect.DIM_OUT);
-	
+	var slide_out := create_tween()
+	slide_out.tween_property(card_game, "position", card_game_offset_pos, card_game_transition_speed / TRAVEL_FADE_SPEED)
+
+	transition_effects.visible = true
+	transition_effects.play(TransitionEffects.Effect.DIM_OUT, TRAVEL_FADE_SPEED)
+
 	var speed_boost_remaining := world.player.speed_boost_remaining
-	var next_area : Area = next_area_scene.instantiate();
-	next_area.player_starting_id = player_starting_id;
-	
+	var next_area: Area = next_area_scene.instantiate()
+	next_area.player_starting_id = player_starting_id
 	await transition_effects.effect_finished
-	
-	world.queue_free();
-	add_child(next_area);
+
+	world.queue_free()
+	add_child(next_area)
 	next_area.player.speed_boost_remaining = speed_boost_remaining
-	world = next_area;
-	
-	transition_effects.play(TransitionEffects.Effect.DIM_IN);
-	
-	GlobalCardGame.enable_hand.emit();
-	resume_world();
-	
-	await transition_effects.effect_finished;
-	transition_effects.visible = false;
-	
-	tween  = create_tween() as Tween;
-	tween.tween_property(card_game, "position", card_game_default_pos, card_game_transition_speed);
+	world = next_area
+
+	var slide_in := create_tween()
+	slide_in.tween_property(card_game, "position", card_game_default_pos, card_game_transition_speed / TRAVEL_FADE_SPEED)
+	transition_effects.play(TransitionEffects.Effect.DIM_IN, TRAVEL_FADE_SPEED)
+	await transition_effects.effect_finished
+
+	# The field and the hand become playable together, after both are visible.
+	transition_effects.visible = false
+	GlobalCardGame.enable_hand.emit()
+	resume_world()
 
 func _on_scene_transition_to(next_scene_path : String) -> void:
 	GlobalCardGame.disable_hand.emit();

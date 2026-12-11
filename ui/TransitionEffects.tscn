@@ -55,6 +55,7 @@ _data = {
 }
 
 [node name="TransitionEffects" type="CanvasLayer"]
+layer = 20
 script = ExtResource("1_u4j6b")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
