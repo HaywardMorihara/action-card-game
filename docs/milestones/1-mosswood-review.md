@@ -12,3 +12,19 @@ Two reviewers began independently at New Game. The lead also spoke to Rowan, wal
 4. Export the integrated changes. Replay from New Game, check the return and revise the weakest remaining point. Have a separate QA reviewer play the integrated Web build. Publish the verified commit and leave the PR open for the morning playtest.
 
 The existing trail-clear reward proposal in PR #3 is separate from this slice.
+
+## Integration replays
+
+- The first integrated Web replay led west through the paired lanterns into the clearing with Copperleaf Falls visible ahead. An independent player followed the sign and Rowan's directions, cleared three blobs and returned. Their touch replay used the joystick, canceled with five cards and zero discards, then slid to a target and lifted to cast. The counter dropped from three blobs to two. They also found they could clear the road from range without provoking a leap.
+- That pass exposed a dialogue button covering Rowan's last line, lettering extending past its sign, and an inspection panel covering the player's feet and the first blob. The revised signs and shorter directions fit on screen. The card reader now moves away from the player and nearby enemies. The east gate gained rails and a contact message after the lead walked into empty-looking space there.
+- On the next pass the lead saw the new gate closed, cleared the trail, saw the rails open and walked back between the same lamps. The north camera limit now keeps the forest on screen. At the south trees the player, the windup arrows and the recovery remained above the hand. The touch pad sits lower and has a transparent center at rest.
+- A Fireball cast inward while pressed against the gate spent a card without hitting the blob. A trace showed that the projectile overlapped the rail behind it on its first frame. The projectile now starts with a collision shape inside the caster's footprint. Inward casts from the rail, north bank and corner hit the intended blob. A shot into the rail still struck it.
+- In a landscape touch replay the first berry foraged while the player waited by the gate. It turned, crouched and marked its leap as the player approached. The lead opened the hand, saw the warning and player together, moved across the marked path and kept all three hearts. Dragging Lightning Bolt into aim, sliding the ring onto the berry and lifting spent one card. A miniature card marked the drop. A separate collection run drew exactly one card.
+- Independent empty-hand replay spent five cards on misses, used Refill and recovered five cards with three in Draw. Both ends of the locked gate held. A paused aim held a blob in its windup at one heart. The next hit, draw and clear led back to the village.
+- Browser interruption checks caught a genuine canceled touch becoming a cast, including when rotating with a finger held down. The release candidate clears reserved input on cancellation or loss of focus. Repeating the gestures restored five cards and zero discards. New Game after a menu return installed one fresh listener.
+
+## Morning playtest
+
+Start with New Game and try to find Mosswood Trail without directions. Rowan is available near the square. In the clearing, get close enough to see a leap, inspect a card, cancel an aim and try another play. After the last blob, follow the open route home. On touch, play one approach with the joystick and try sliding the target before lifting.
+
+Ranged shots can still clear a blob before it leaps. Whether that choice gives the first fight enough tension, whether the signs work for an uncoached player, and whether a real phone feels comfortable are questions for Nathaniel. The milestone remains active for his review.
