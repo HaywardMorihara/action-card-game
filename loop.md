@@ -1,0 +1,10 @@
+# Development loop
+
+Start each session with the active entry in [milestones.md](milestones.md). It defines the experience to improve and how to judge it. Use the [design doc](docs/game-design.md) for gameplay intent and [AGENTS.md](AGENTS.md) for repository and delivery conventions.
+
+1. **Resume the current iteration.** Check the working branch, open PR, latest feedback, and any proposal awaiting approval. Continue from its actual state. If the milestone is ready for review, bring the build back to Nathaniel.
+2. **Play the relevant stretch.** Start where a player would and observe one specific moment. Use recent playtest evidence when available. Describe what the player saw or did and which milestone criterion it affects. If you can only inspect scenes or code, label the suspected issue and say how to confirm it.
+3. **Propose one improvement.** Pick the problem with the greatest effect on this playthrough that can be improved and judged in one iteration. A clearer landmark, better card layout, or stronger attack animation can each be the whole change. State the observed problem, intended player experience, scope, and a short before-and-after playtest.
+4. **Revise and get approval.** Use Nathaniel’s feedback to refine or replace the proposal. Implementation starts on explicit approval of that proposal. If Nathaniel hands it to another Codex session, resume from that session’s branch or PR and check what landed.
+5. **Implement and replay.** Make the approved change and exercise it through the normal game flow. Repeat the proposed playtest and check the nearby behavior most likely to have regressed. For input or HUD changes, try mouse and touch. Follow the repo instructions to publish a verified Web preview for playable changes.
+6. **Report and decide.** In the PR or iteration summary, record the commit, preview, how to try the change, what you observed, and what still needs human judgment. Use feedback and remaining milestone gaps to choose the next proposal. When the acceptance playtest passes, request milestone review. Nathaniel decides whether the slice needs another pass or the team should choose a new milestone.
