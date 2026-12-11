@@ -61,4 +61,6 @@ In a new Cloud workspace, configure an HTTP preview for port 3000, set `PREVIEW_
 
 ## Project documentation
 
+Read the [game design brief](docs/game-design.md) for the player experience, prototype lessons, and open design questions.
+
 See [AGENTS.md](AGENTS.md) for contributor instructions and [TODO.md](TODO.md) for the backlog.
