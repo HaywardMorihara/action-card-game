@@ -1,10 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://dwqb14s1gacun"]
+[gd_scene load_steps=9 format=3 uid="uid://dwqb14s1gacun"]
 
 [ext_resource type="Script" path="res://world/attacks/Fireball.gd" id="1_3ijpm"]
 [ext_resource type="Texture2D" uid="uid://b24hjpyl75x4o" path="res://world/attacks/fireball.png" id="2_7fh2e"]
 
+[ext_resource type="AudioStream" path="res://world/attacks/fireball_cast.wav" id="3_cast"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_l5r3x"]
-radius = 7.28011
+radius = 4.5
 
 [sub_resource type="Animation" id="Animation_enrk0"]
 length = 0.001
@@ -69,6 +71,7 @@ collision_mask = 124
 script = ExtResource("1_3ijpm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_l5r3x")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -80,3 +83,14 @@ autoplay = "flying"
 libraries = {
 "": SubResource("AnimationLibrary_s55kj")
 }
+
+[node name="Flame" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_cast")
+volume_db = -8.0
+max_distance = 480.0
+autoplay = true
+
+[node name="Visibility" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-10, -10, 20, 20)
+
+[connection signal="screen_exited" from="Visibility" to="." method="_on_screen_exited"]
