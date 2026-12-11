@@ -11,7 +11,6 @@ func _ready() -> void:
 func _on_card_obtained(card : Card) -> void:
 	add_child(card);
 	card.position = get_viewport().get_visible_rect().size / 2;
-	card.disable_hover();
 	card.scale = Vector2.ONE * start_card_scale;
 	card.scale_to(final_card_scale);
 	await get_tree().create_timer(2.0).timeout;

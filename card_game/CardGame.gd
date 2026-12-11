@@ -2,6 +2,11 @@ class_name CardGame extends Node2D
 
 signal selection_active_changed(active: bool)
 
+const AimerScene := preload("res://ui/Aimer.tscn")
+var aimer: Aimer
+var pending_card: Card
+var cast_callback: Callable
+
 @export var starting_hand_size := 5
 @export var max_hand_size := 7
 
@@ -21,7 +26,8 @@ func _ready() -> void:
 	GlobalAccess.card_game = self
 	GlobalCardGame.draw_cards.connect(draw_cards)
 	GlobalCardGame.reshuffle.connect(reshuffle)
-	GlobalCardGame.disable_hand.connect(cancel_selection)
+	GlobalCardGame.disable_hand.connect(_interrupt_card_input)
+	hand.inspection_changed.connect(_show_inspection)
 	overlay = CanvasLayer.new()
 	overlay.layer = 10
 	add_child(overlay)
@@ -41,14 +47,30 @@ func _ready() -> void:
 	await _draw_cards(starting_hand_size)
 	pile_busy = false
 
+func _process(_delta: float) -> void:
+	$Tray/DiscardCount.text = "Discard\n%d" % discard_pile.contents.get_child_count()
+	$Tray/DrawCount.text = "Draw\n%d" % deck.contents.size()
+
+func set_touch_mode(enabled: bool) -> void:
+	hand.set_touch_mode(enabled)
+	$Tray/ReadHint/Label.text = "Tap a card to read" if enabled else "Hover a card to read"
+
+func _show_inspection(card: Card) -> void:
+	$Detail.visible = card != null
+	if card:
+		$Tray/ReadHint.hide()
+		$Detail/Art.texture = card.card_image.texture
+		$Detail/Name.text = card.card_name
+		$Detail/Effect.text = card.card_description
+
 func can_draw() -> bool:
-	return not pile_busy and _has_draw_room()
+	return not pile_busy and not aimer and not selection and _has_draw_room()
 
 func _has_draw_room() -> bool:
 	return not deck.contents.is_empty() and hand.get_size() < max_hand_size
 
 func draw_cards(count: int) -> void:
-	if pile_busy or selection:
+	if pile_busy or aimer or selection:
 		return
 	pile_busy = true
 	await _draw_cards(count)
@@ -63,7 +85,7 @@ func _draw_cards(count: int) -> void:
 		await card.move_finished
 
 func reshuffle() -> void:
-	if pile_busy or selection:
+	if pile_busy or aimer or selection:
 		return
 	pile_busy = true
 	_return_hand_to_deck()
@@ -110,10 +132,54 @@ func add_to_live_deck(card_id: String) -> void:
 	deck.add_to_bottom(CardDictionary.create_card(card_id))
 
 func play_card(card: Card) -> void:
-	if pile_busy or selection or not hand.hand_enabled or card.get_parent() != hand.contents:
+	if pile_busy or aimer or selection or not hand.hand_enabled or card.get_parent() != hand.contents:
 		hand.restore_card(card)
 		return
 	card.effect.request_play(card, self)
+
+func begin_aim(card: Card, callback: Callable, radius := 0.0, highlight := Callable()) -> void:
+	hand.restore_card(card)
+	GlobalCardGame.disable_hand.emit()
+	pending_card = card
+	cast_callback = callback
+	aimer = AimerScene.instantiate()
+	aimer.configure(card, radius, highlight, hand.touch_mode)
+	aimer.aim_finished.connect(_confirm_aim)
+	aimer.canceled.connect(cancel_aim)
+	GlobalAccess.world.add_child(aimer)
+	hide()
+	status.hide()
+	selection_active_changed.emit(true)
+
+func _confirm_aim(target: Vector2) -> void:
+	if not aimer:
+		return
+	var card := pending_card
+	var callback := cast_callback
+	cancel_aim()
+	if is_instance_valid(card) and card.get_parent() == hand.contents:
+		commit_card(card)
+		callback.call(target)
+
+func cancel_aim() -> void:
+	if not aimer:
+		return
+	_close_aim()
+	GlobalCardGame.enable_hand.emit()
+
+func _close_aim() -> void:
+	aimer.set_process_unhandled_input(false)
+	aimer.queue_free()
+	aimer = null
+	pending_card = null
+	cast_callback = Callable()
+	show()
+	selection_active_changed.emit(false)
+
+func _interrupt_card_input() -> void:
+	if aimer:
+		_close_aim()
+	cancel_selection()
 
 func commit_card(card: Card) -> void:
 	card.played.emit(card)
@@ -181,5 +247,5 @@ func show_status(message: String) -> void:
 	status_tween.tween_interval(2.4)
 	status_tween.tween_callback(status.hide)
 
-func _on_hand_card_played(card: Card) -> void:
-	discard_pile.add_card(card, card.global_position)
+func _on_hand_card_played(card: Card, start_position: Vector2) -> void:
+	discard_pile.add_card(card, start_position)

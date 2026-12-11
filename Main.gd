@@ -49,27 +49,13 @@ func _ready() -> void:
 	_transition_in();
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouse:
-		if event.device == InputEvent.DEVICE_ID_EMULATION:
-			# Godot dispatches the emulated mouse event before the matching touch.
-			_set_touch_mode(true)
-			if event is InputEventMouseButton and event.pressed:
-				suppress_emulated_mouse = not get_tree().paused and (
-					touch_joystick.contains(event.position) or card_game.hand.can_start_touch(event.position)
-				)
-			if suppress_emulated_mouse:
-				get_viewport().set_input_as_handled()
-				if event is InputEventMouseButton and not event.pressed:
-					suppress_emulated_mouse = false
-		elif event is InputEventMouseMotion or event is InputEventMouseButton:
-			if touch_joystick.finger == -1 and card_game.hand.touch_finger == -1:
-				_set_touch_mode(false)
+	if not is_node_ready():
 		return
-	if (event is InputEventScreenTouch or event is InputEventScreenDrag) and event.device != InputEvent.DEVICE_ID_EMULATION:
-		_set_touch_mode(true)
-		if not get_tree().paused and (
-			touch_joystick.handle_touch(event) or card_game.hand.handle_touch(event)
-		):
+	# Menus and aim own the next input, including Escape. Hand inspection
+	# pauses the area too, but still accepts a drag or a different card.
+	if card_game.aimer:
+		if event.is_action_pressed("ui_cancel"):
+			card_game.cancel_aim()
 			get_viewport().set_input_as_handled()
 		return
 	if card_game.selection:
@@ -77,16 +63,47 @@ func _input(event: InputEvent) -> void:
 			card_game.cancel_selection()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
-		if world_pause_count <= 0:
-			pause_game();
-		else:
-			resume_game();
+	if pause_menu.visible:
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+			resume_game()
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+		if card_game.hand.inspected_card:
+			card_game.hand.cancel_touch()
+		elif world_pause_count == 0:
+			pause_game()
+		get_viewport().set_input_as_handled()
+		return
+	if not card_game.hand.hand_enabled:
+		return
+	if event is InputEventMouse:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			_set_touch_mode(true)
+			if event is InputEventMouseButton and event.pressed:
+				suppress_emulated_mouse = (
+					touch_joystick.contains(event.position)
+					or card_game.hand.can_start_touch(event.position)
+					or card_game.hand.inspected_card != null
+				)
+			if suppress_emulated_mouse:
+				get_viewport().set_input_as_handled()
+				if event is InputEventMouseButton and not event.pressed:
+					suppress_emulated_mouse = false
+		elif touch_joystick.finger == -1 and card_game.hand.touch_finger == -1:
+			_set_touch_mode(false)
+			if not card_game.pile_busy and card_game.hand.handle_mouse(event):
+				get_viewport().set_input_as_handled()
+		return
+	if (event is InputEventScreenTouch or event is InputEventScreenDrag) and event.device != InputEvent.DEVICE_ID_EMULATION:
+		_set_touch_mode(true)
+		if (not card_game.pile_busy and card_game.hand.handle_touch(event)) or touch_joystick.handle_touch(event):
+			get_viewport().set_input_as_handled()
 
 func _set_touch_mode(enabled: bool) -> void:
 	touch_mode = enabled
 	touch_joystick.visible = touch_mode and not get_tree().paused
-	card_game.hand.set_touch_mode(enabled)
+	card_game.set_touch_mode(enabled)
 
 func _reset_touch_controls() -> void:
 	touch_joystick.reset()
@@ -96,6 +113,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
 		suppress_emulated_mouse = false
 		card_game.cancel_selection()
+		card_game.cancel_aim()
 		_reset_touch_controls()
 
 func _exit_tree() -> void:
@@ -118,7 +136,7 @@ func pause_world():
 	world_pause_count += 1;
 	get_tree().paused = true;
 	touch_joystick.hide()
-	_reset_touch_controls()
+	touch_joystick.reset()
 	
 func resume_world():
 	world_pause_count -= 1;

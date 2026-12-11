@@ -12,6 +12,12 @@ func request_play(card: Card, game: CardGame) -> void:
 	if id == "thunderbolt" and game.deck.contents.is_empty():
 		_reject(card, game, "Thunderbolt needs one card in the draw pile.")
 		return
+	if id == "thunderbolt":
+		game.begin_aim(card, _cast_targeted.bind(game, true), Thunderbolt.RADIUS)
+		return
+	if id == "dark_hole":
+		game.begin_aim(card, _cast_targeted.bind(game, false), DarkHole.PULL_RADIUS)
+		return
 	var discard_count := game.get_discard_pile_contents().size()
 	if id == "quick_bandage" and discard_count > 10:
 		_reject(card, game, "Quick Bandage needs 10 or fewer discarded cards.")
@@ -32,23 +38,22 @@ func request_play(card: Card, game: CardGame) -> void:
 			game.recover_oldest(discard_count)
 		"fast_feet":
 			GlobalAccess.world.player.boost_speed()
-		"thunderbolt":
-			game.discard_from_top_of_deck(1)
-			_start_aiming(true)
-		"dark_hole":
-			game.discard_hand()
-			_start_aiming(false)
 
 func _reject(card: Card, game: CardGame, message: String) -> void:
 	game.hand.restore_card(card)
 	game.show_status(message)
 
-func _start_aiming(is_thunderbolt: bool) -> void:
-	var aim := PointAndClickEffect.new()
-	var strike := Strike.new()
-	strike.is_thunderbolt = is_thunderbolt
-	aim.next_effect = strike
-	aim.execute(GlobalAccess.world)
+func _cast_targeted(target: Vector2, game: CardGame, is_thunderbolt: bool) -> void:
+	var attack: Node2D
+	if is_thunderbolt:
+		game.discard_from_top_of_deck(1)
+		attack = Thunderbolt.new()
+	else:
+		game.discard_hand()
+		attack = DarkHole.new()
+	var world := GlobalAccess.world
+	attack.position = world.to_local(target)
+	world.add_child(attack)
 
 func _choose_other(card: Card, id: String, game: CardGame) -> void:
 	var choices: Array[Card] = []
@@ -95,16 +100,3 @@ func _finish_selection(other: Card, card: Card, id: String, game: CardGame) -> v
 		for i in 5:
 			game.add_to_live_deck("fireball")
 		game.show_status("Added 5 Fireballs to the draw pile.")
-
-class Strike extends CardEffect:
-	var is_thunderbolt := false
-	var target: Vector2
-
-	func execute(world: Area) -> void:
-		var attack: Node2D
-		if is_thunderbolt:
-			attack = Thunderbolt.new()
-		else:
-			attack = DarkHole.new()
-		attack.position = world.to_local(target)
-		world.add_child(attack)

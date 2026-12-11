@@ -1,15 +1,10 @@
-class_name AimAndShootFireballEffect extends CardEffect
+class_name AimAndShootFireballEffect extends PointAndClickEffect
 
 func get_description() -> String:
 	return "Summons a fireball and shoots based on the player's aim"
 
-func execute(world : Area):
-	var point_and_click_effect : PointAndClickEffect = PointAndClickEffect.new() as PointAndClickEffect;
-	
-	var create_fireball_effect : CreateFireballEffect = CreateFireballEffect.new() as CreateFireballEffect;
-	point_and_click_effect.next_effect = create_fireball_effect;
-	
-	if next_effect:
-		create_fireball_effect.next_effect = next_effect;
-	
-	point_and_click_effect.execute(world);
+func cast_at(target: Vector2) -> void:
+	var fireball := CreateFireballEffect.new()
+	fireball.target = target
+	fireball.next_effect = next_effect
+	fireball.execute(GlobalAccess.world)

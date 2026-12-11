@@ -1,20 +1,132 @@
-[gd_scene load_steps=5 format=3 uid="uid://cj2ni6ca0ci5"]
+[gd_scene load_steps=6 format=3 uid="uid://cj2ni6ca0ci5"]
 
 [ext_resource type="Script" path="res://card_game/CardGame.gd" id="1_q7d6n"]
 [ext_resource type="PackedScene" uid="uid://x1v2pfqgxd7d" path="res://card_game/hand/Hand.tscn" id="2_qrhnp"]
 [ext_resource type="PackedScene" uid="uid://4tnlkd0gc7vf" path="res://card_game/deck/Deck.tscn" id="3_6yrxi"]
 [ext_resource type="PackedScene" uid="uid://xrnqm8q6wu6o" path="res://card_game/discard_pile/DiscardPile.tscn" id="4_n424s"]
 
+[sub_resource type="StyleBoxFlat" id="DetailStyle"]
+bg_color = Color(0.09, 0.14, 0.15, 0.98)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.64, 0.72, 0.55, 1)
+content_margin_left = 9.0
+content_margin_right = 8.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+
 [node name="CardGame" type="Node2D"]
 script = ExtResource("1_q7d6n")
 
+[node name="Tray" type="ColorRect" parent="."]
+offset_top = 229.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.09, 0.14, 0.15, 0.96)
+
+[node name="Trim" type="ColorRect" parent="Tray"]
+anchor_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.60, 0.68, 0.53, 1)
+
+[node name="ReadHint" type="ColorRect" parent="Tray"]
+offset_left = 174.0
+offset_top = -14.0
+offset_right = 306.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.09, 0.14, 0.15, 0.97)
+
+[node name="Label" type="Label" parent="Tray/ReadHint"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.87, 0.89, 0.80, 1)
+theme_override_font_sizes/font_size = 10
+text = "Hover a card to read"
+
+[node name="DiscardCount" type="Label" parent="Tray"]
+offset_left = 29.0
+offset_top = 5.0
+offset_right = 85.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.87, 0.89, 0.80, 1)
+theme_override_font_sizes/font_size = 10
+vertical_alignment = 1
+text = "Discard
+0"
+
+[node name="DrawCount" type="Label" parent="Tray"]
+offset_left = 395.0
+offset_top = 5.0
+offset_right = 446.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.87, 0.89, 0.80, 1)
+theme_override_font_sizes/font_size = 10
+vertical_alignment = 1
+horizontal_alignment = 2
+text = "Draw
+0"
+
+[node name="Detail" type="Panel" parent="."]
+visible = false
+offset_left = 75.0
+offset_top = 179.0
+offset_right = 405.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DetailStyle")
+
+[node name="Art" type="TextureRect" parent="Detail"]
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 43.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Detail"]
+offset_left = 48.0
+offset_top = 3.0
+offset_right = 235.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(1, 0.91, 0.66, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Hint" type="Label" parent="Detail"]
+offset_left = 225.0
+offset_top = 5.0
+offset_right = 322.0
+offset_bottom = 21.0
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.71, 0.83, 0.74, 1)
+theme_override_font_sizes/font_size = 10
+text = "Drag up to play"
+
+[node name="Effect" type="Label" parent="Detail"]
+offset_left = 48.0
+offset_top = 22.0
+offset_right = 323.0
+offset_bottom = 49.0
+vertical_alignment = 0
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+
 [node name="Deck" parent="." instance=ExtResource("3_6yrxi")]
-position = Vector2(432, 213)
+position = Vector2(462, 248)
+scale = Vector2(0.31, 0.31)
 
 [node name="DiscardPile" parent="." instance=ExtResource("4_n424s")]
-position = Vector2(36, 223)
+position = Vector2(16, 249)
+scale = Vector2(0.31, 0.31)
 
 [node name="Hand" parent="." instance=ExtResource("2_qrhnp")]
-position = Vector2(240, 270)
+position = Vector2(240, 249)
 
 [connection signal="card_played" from="Hand" to="." method="_on_hand_card_played"]
