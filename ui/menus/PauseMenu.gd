@@ -9,4 +9,4 @@ func _on_resume_button_pressed() -> void:
 
 func _on_button_pressed() -> void:
 	resume.emit();
-	get_tree().change_scene_to_file(main_menu_scene_path);
+	get_tree().change_scene_to_file.call_deferred(main_menu_scene_path)
