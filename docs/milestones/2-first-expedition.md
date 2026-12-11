@@ -1,6 +1,10 @@
-# Proposed milestone — a reason to go back
+# 2. First expedition — a reason to go back
 
-Make one complete expedition in the Mosswood region worth playing twice with different decks. A player should finish the first outing with a useful new card, an idea about where to use it, and a reason to go home. The second outing pays off that idea and offers another discovery.
+**Status: Candidate**
+
+Revisit this proposal after the [Mosswood polish playtest](1-mosswood-village-and-trail.md).
+
+Make one complete expedition in the Mosswood region worth playing twice with different decks. A player should finish the first outing with a useful new card, an idea about where to use it, and a reason to regroup at a library. The second outing pays off that idea and offers another discovery.
 
 ## One possible outing
 
@@ -12,7 +16,7 @@ This is an illustrative pitch drawn from the card and lore notes. The team can r
 
 | Moment | Evidence to collect |
 | --- | --- |
-| Preparing and leaving | From New Game, the player can equip a legal deck at a playmat, find a lead, and later find the route home. |
+| Preparing and leaving | From New Game, the player can equip a legal deck at a playmat, find a lead, and later find the route to a library. |
 | Enemy takes its turn | Let an attack miss while the enemy survives. Verify a draw pickup appears after the attempt. Collect it with room in hand and a card in the pile. Verify one card moves into the hand and health stays the same. |
 | Choosing a response | Open the hand during danger. Verify the player can read and choose while the action is paused, on both mouse and touch. |
 | Retreating with a find | Collect the first permanent reward and return while there is still a reason to come back. Save, reload, and equip it from the collection. Verify drawing and spending cards during a trip preserved ownership. |
@@ -23,6 +27,6 @@ A scripted run can establish that the doors, cards, saves, and controls work. In
 
 ## How the development team should use the milestone
 
-The designer owns the experience and its acceptance criteria. The artist and composer can invent assets around the interaction. The architect fits it into the existing world, card, and save systems. The implementer integrates it. QA plays the candidate, records what happened, and routes problems to the relevant role. After a passing change reaches the development branch, the planner uses that evidence to pick the next improvement. A clearer attack signal, a better sightline, or a shorter trip home can contribute more than another room.
+The designer owns the experience and its acceptance criteria. The artist and composer can invent assets around the interaction. The architect fits it into the existing world, card, and save systems. The implementer integrates it. QA plays the candidate, records what happened, and routes problems to the relevant role. After a passing change reaches the development branch, the planner uses that evidence to pick the next improvement. A clearer attack signal, a better sightline, or a shorter trip to a library can contribute more than another room.
 
 Stop when a complete loop can be played, the checks above have recorded outcomes, and the remaining subjective questions are ready for the creator to judge. Leave a playable build and a short account of the strongest moment, the weakest moment, and which design question deserves the next expedition.

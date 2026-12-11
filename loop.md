@@ -1,6 +1,6 @@
 # Development loop
 
-Start each session with the active entry in [milestones.md](milestones.md). It defines the experience to improve and how to judge it. Use the [design doc](docs/game-design.md) for gameplay intent and [AGENTS.md](AGENTS.md) for repository and delivery conventions.
+Start each session with the file marked **Status: Active** in [docs/milestones/](docs/milestones/). It defines the experience to improve and how to judge it. Use the [design doc](docs/game-design.md) for gameplay intent and [AGENTS.md](AGENTS.md) for repository and delivery conventions.
 
 1. **Resume the current iteration.** Check the working branch, open PR, latest feedback, and any proposal awaiting approval. Continue from its actual state. If the milestone is ready for review, bring the build back to Nathaniel.
 2. **Play the relevant stretch.** Start where a player would and observe one specific moment. Use recent playtest evidence when available. Describe what the player saw or did and which milestone criterion it affects. If you can only inspect scenes or code, label the suspected issue and say how to confirm it.
