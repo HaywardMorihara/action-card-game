@@ -58,10 +58,35 @@ func set_touch_mode(enabled: bool) -> void:
 func _show_inspection(card: Card) -> void:
 	$Detail.visible = card != null
 	if card:
+		_place_inspector()
 		$Tray/ReadHint.hide()
 		$Detail/Art.texture = card.card_image.texture
 		$Detail/Name.text = card.card_name
 		$Detail/Effect.text = card.card_description
+
+func _place_inspector() -> void:
+	var detail := $Detail as Panel
+	var tray := $Tray as ColorRect
+	var lower := Vector2((tray.size.x - detail.size.x) * 0.5, tray.position.y - detail.size.y - 1)
+	var upper := Vector2(tray.size.x - detail.size.x - 5, 30)
+	var lower_cover := _field_obstruction(Rect2(lower, detail.size))
+	var upper_cover := _field_obstruction(Rect2(upper, detail.size))
+	detail.position = upper if upper_cover < lower_cover else lower
+
+func _field_obstruction(panel: Rect2) -> float:
+	# Leave room for the character silhouette, a blob's tell and its landing mark.
+	var bounds := panel.grow(20)
+	var to_tray := get_global_transform_with_canvas().affine_inverse()
+	var world := GlobalAccess.world
+	var player := to_tray * world.player.get_global_transform_with_canvas().origin
+	if bounds.has_point(player):
+		return INF
+	var cost := 0.0
+	for foe: Node2D in world.get_node("Monsters").get_children():
+		var point := to_tray * foe.get_global_transform_with_canvas().origin
+		if bounds.has_point(point):
+			cost += 1.0 + maxf(0.0, 1.0 - point.distance_to(player) / 120.0)
+	return cost
 
 func can_draw() -> bool:
 	return not pile_busy and not aimer and not selection and _has_draw_room()
