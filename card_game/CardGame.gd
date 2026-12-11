@@ -63,6 +63,7 @@ func _show_inspection(card: Card) -> void:
 		$Detail/Art.texture = card.card_image.texture
 		$Detail/Name.text = card.card_name
 		$Detail/Effect.text = card.card_description
+		$Detail/Hint.text = "Drag up to aim" if card.effect is PointAndClickEffect else "Drag up to play"
 
 func _place_inspector() -> void:
 	var detail := $Detail as Panel
