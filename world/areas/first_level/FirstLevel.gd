@@ -62,6 +62,7 @@ func _on_monster_defeated() -> void:
 		exit_label.text = "Village east"
 		exit_label.modulate = Color(0.85, 1, 0.70)
 		await opening.finished
+		$VillageExit/OpenChime.play()
 		if at_gate:
 			_leave_for_village.call_deferred()
 
