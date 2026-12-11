@@ -49,9 +49,9 @@ position = Vector2(0, 106)
 [node name="Camera2D" parent="Player" index="2"]
 offset = Vector2(0, -12)
 limit_left = -365
-limit_top = -130
+limit_top = -126
 limit_right = 270
-limit_bottom = 246
+limit_bottom = 264
 
 [node name="Home" parent="Buildings" instance=ExtResource("2_home")]
 position = Vector2(1, -28)

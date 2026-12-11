@@ -5,9 +5,11 @@ const VILLAGE := "res://world/areas/starting_area/StartingArea.tscn"
 @onready var objective: Label = $LevelHUD/%Objective
 @onready var hearts: TextureProgressBar = $LevelHUD/%Hearts
 @onready var refill_button: Button = $LevelHUD/Refill
-@onready var exit_zone: Area2D = $VillageExit
 @onready var exit_label: Label = $VillageExit/Sign
+@onready var gate: Sprite2D = $VillageExit/Gate
+@onready var rail: CollisionShape2D = $VillageExit/Rail/CollisionShape2D
 
+var at_gate := false
 var enemies_remaining := 0
 var leaving := false
 var refilling := false
@@ -18,7 +20,7 @@ func _ready() -> void:
 	camera.limit_left = -24
 	camera.limit_right = 708
 	camera.limit_top = -16
-	camera.limit_bottom = 292
+	camera.limit_bottom = 345
 	var monsters := $Monsters.get_children()
 	enemies_remaining = monsters.size()
 	hearts.max_value = player.health
@@ -54,15 +56,21 @@ func _on_monster_defeated() -> void:
 	enemies_remaining -= 1
 	_update_objective()
 	if enemies_remaining == 0:
+		rail.set_deferred("disabled", true)
+		var opening := create_tween()
+		opening.tween_property(gate, "frame", gate.hframes - 1, 0.4).set_trans(Tween.TRANS_SINE)
 		exit_label.text = "Village east"
 		exit_label.modulate = Color(0.85, 1, 0.70)
-		if exit_zone.overlaps_body(player):
+		await opening.finished
+		if at_gate:
 			_leave_for_village.call_deferred()
 
 func _update_objective() -> void:
 	hearts.value = player.health
 	if enemies_remaining == 0:
-		objective.text = "Trail clear   /   Village east"
+		objective.text = "Trail clear!  Village lies east"
+	elif at_gate:
+		objective.text = "Clear the blobs to open the gate"
 	elif enemies_remaining == 1:
 		objective.text = "1 blob"
 	else:
@@ -70,7 +78,14 @@ func _update_objective() -> void:
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body == player:
+		at_gate = true
+		_update_objective()
 		_leave_for_village.call_deferred()
+
+func _on_exit_body_exited(body: Node2D) -> void:
+	if body == player:
+		at_gate = false
+		_update_objective()
 
 func _leave_for_village() -> void:
 	if leaving or enemies_remaining > 0 or player.current_state == Player.PlayerState.DEAD:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4]
+[gd_scene load_steps=14 format=4]
 
 [ext_resource type="PackedScene" path="res://world/areas/Area.tscn" id="1_area"]
 [ext_resource type="Script" path="res://world/areas/first_level/FirstLevel.gd" id="2_level"]
@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" path="res://world/areas/mosswood/CopperleafFalls.tscn" id="10_falls"]
 [ext_resource type="PackedScene" path="res://world/areas/mosswood_audio/TrailBrook.tscn" id="11_brook"]
 [ext_resource type="Texture2D" path="res://world/areas/mosswood/copperleaf-trail.png" id="Terrain"]
+[ext_resource type="Texture2D" path="res://world/areas/first_level/lantern_gate.png" id="GateArt"]
+
+[sub_resource type="RectangleShape2D" id="GateRail"]
+size = Vector2(5, 52)
 
 [sub_resource type="RectangleShape2D" id="HorizontalEdge"]
 size = Vector2(644, 16)
@@ -76,6 +80,7 @@ y_sort_enabled = true
 [node name="Blob1" parent="Monsters" instance=ExtResource("4_blob")]
 position = Vector2(430, 143)
 default_speed = 32.0
+forages_at_rest = true
 
 [node name="Blob2" parent="Monsters" instance=ExtResource("4_blob")]
 position = Vector2(280, 119)
@@ -94,6 +99,21 @@ collision_mask = 2
 position = Vector2(0, 0)
 shape = SubResource("ExitShape")
 
+[node name="Gate" type="Sprite2D" parent="VillageExit"]
+position = Vector2(3, 0)
+texture = ExtResource("GateArt")
+hframes = 9
+centered = false
+offset = Vector2(-7, -47)
+
+[node name="Rail" type="StaticBody2D" parent="VillageExit"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VillageExit/Rail"]
+position = Vector2(3, 0)
+shape = SubResource("GateRail")
+
 [node name="Sign" type="Label" parent="VillageExit"]
 offset_left = -44.0
 offset_top = -91.0
@@ -110,7 +130,7 @@ horizontal_alignment = 1
 
 [node name="LevelHUD" parent="." instance=ExtResource("8_hud")]
 
-
 [connection signal="body_entered" from="VillageExit" to="." method="_on_exit_body_entered"]
+[connection signal="body_exited" from="VillageExit" to="." method="_on_exit_body_exited"]
 
 [editable path="Player"]
