@@ -12,6 +12,7 @@ var can_talk := true
 func _ready() -> void:
 	$Speech/Margin/Content/Speaker.text = resident_name
 	$Speech/Margin/Content/Greeting.text = greeting
+	_update_talk_label()
 	GlobalCardGame.disable_hand.connect(_suspend_talk)
 	GlobalCardGame.enable_hand.connect(_resume_talk)
 
@@ -34,11 +35,21 @@ func _toggle_greeting() -> void:
 		_close_greeting()
 	else:
 		speech.show()
-		talk_button.text = "Close"
+		_update_talk_label()
 
 func _close_greeting() -> void:
 	speech.hide()
-	talk_button.text = "Talk"
+	_update_talk_label()
+
+func _update_talk_label() -> void:
+	var caption := "Close" if speech.visible else "Talk"
+	if not DisplayServer.is_touchscreen_available():
+		for binding in InputMap.action_get_events("talk"):
+			if binding is InputEventKey:
+				var key := DisplayServer.keyboard_get_keycode_from_physical(binding.physical_keycode)
+				caption += " [%s]" % OS.get_keycode_string(key)
+				break
+	talk_button.text = caption
 
 func _suspend_talk() -> void:
 	can_talk = false
