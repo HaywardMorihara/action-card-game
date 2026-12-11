@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="AudioStream" path="res://world/areas/mosswood_audio/brook.ogg" id="1_brook"]
+
+[node name="TrailBrook" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_brook")
+volume_db = -12.0
+autoplay = true
+max_distance = 245.0
+attenuation = 1.3
+panning_strength = 0.9

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://world/areas/mosswood_audio/gate_chime.ogg" id="1_sound"]
+[ext_resource type="Script" path="res://world/areas/mosswood_audio/GateChime.gd" id="2_script"]
+
+[sub_resource type="CircleShape2D" id="ApproachRadius"]
+radius = 88.0
+
+[node name="GateChime" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_sound")
+volume_db = -9.0
+max_distance = 185.0
+panning_strength = 0.75
+script = ExtResource("2_script")
+
+[node name="Approach" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Approach"]
+shape = SubResource("ApproachRadius")
+
+[node name="Breeze" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_entered" from="Approach" to="." method="_on_approach_body_entered"]
+[connection signal="timeout" from="Breeze" to="." method="_on_breeze_timeout"]
