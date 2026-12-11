@@ -24,10 +24,23 @@ const main_menu_scene_path : String = "res://ui/menus/MainMenu.tscn" as String;
 var world_pause_count := 0;
 var touch_mode := false
 var suppress_emulated_mouse := false
+var web_canvas: JavaScriptObject
+var web_window: JavaScriptObject
+var web_input_callback: JavaScriptObject
 
 func _ready() -> void:
 	_set_touch_mode(DisplayServer.is_touchscreen_available())
-	get_viewport().size_changed.connect(_reset_touch_controls)
+	get_viewport().size_changed.connect(_on_viewport_resized)
+	if OS.has_feature("web"):
+		web_canvas = JavaScriptBridge.get_interface("document").getElementById("canvas")
+		if web_canvas:
+			# Godot 4.3 Web converts touchcancel into a regular touch release.
+			# Capture the cancellation before it reaches the engine's canvas listener.
+			web_input_callback = JavaScriptBridge.create_callback(_on_web_input_interrupted)
+			web_canvas.addEventListener("touchcancel", web_input_callback, true)
+			# A letterboxed Web canvas can resize while its logical viewport stays fixed.
+			web_window = JavaScriptBridge.get_interface("window")
+			web_window.addEventListener("resize", web_input_callback)
 	# Card Effect Signals
 	GlobalCardGame.execute.connect(_on_execute_call_card_effect);
 	# CardGame Signals
@@ -52,6 +65,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_node_ready():
+		return
+	if event is InputEventScreenTouch and event.canceled:
+		_interrupt_input()
+		get_viewport().set_input_as_handled()
 		return
 	# Menus and aim own the next input, including Escape. Hand inspection
 	# pauses the area too, but still accepts a drag or a different card.
@@ -111,14 +128,35 @@ func _reset_touch_controls() -> void:
 	touch_joystick.reset()
 	card_game.hand.cancel_touch()
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
-		suppress_emulated_mouse = false
-		card_game.cancel_selection()
+func _on_viewport_resized() -> void:
+	if card_game.aimer and card_game.aimer.touch_finger != -1:
 		card_game.cancel_aim()
-		_reset_touch_controls()
+	suppress_emulated_mouse = false
+	_reset_touch_controls()
+
+func _on_web_input_interrupted(args: Array) -> void:
+	if args[0].type == "resize":
+		_on_viewport_resized()
+	else:
+		_interrupt_input()
+
+func _interrupt_input() -> void:
+	suppress_emulated_mouse = false
+	card_game.cancel_selection()
+	card_game.cancel_aim()
+	_reset_touch_controls()
+
+func _notification(what: int) -> void:
+	if (what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT) and is_node_ready():
+		_interrupt_input()
 
 func _exit_tree() -> void:
+	if web_canvas:
+		web_canvas.removeEventListener("touchcancel", web_input_callback, true)
+		web_window.removeEventListener("resize", web_input_callback)
+		web_input_callback = null
+		web_window = null
+		web_canvas = null
 	GlobalAccess.touch_movement = Vector2.ZERO
 
 func _on_pause_menu_resume() -> void:
