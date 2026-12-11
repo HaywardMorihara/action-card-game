@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4]
+[gd_scene load_steps=12 format=4]
 
 [ext_resource type="PackedScene" path="res://world/areas/Area.tscn" id="1_area"]
 [ext_resource type="Script" path="res://world/areas/first_level/FirstLevel.gd" id="2_level"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://world/objects/trees/Tree1.tscn" id="5_tree"]
 [ext_resource type="PackedScene" path="res://world/objects/outdoor/SignPost.tscn" id="6_sign"]
 [ext_resource type="PackedScene" path="res://world/objects/outdoor/FenceHorizontal.tscn" id="7_fence"]
+
+[ext_resource type="PackedScene" path="res://world/areas/first_level/TrailHUD.tscn" id="8_hud"]
 
 [sub_resource type="RectangleShape2D" id="HorizontalEdge"]
 size = Vector2(644, 16)
@@ -222,25 +224,6 @@ theme_override_constants/shadow_offset_y = 1
 text = "Village locked"
 horizontal_alignment = 1
 
-[node name="LevelHUD" type="CanvasLayer" parent="."]
-
-[node name="Objective" type="Label" parent="LevelHUD"]
-offset_left = 9.0
-offset_top = 6.0
-mouse_filter = 2
-theme_override_colors/font_shadow_color = Color(0.05, 0.12, 0.05, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-
-[node name="Refill" type="Button" parent="LevelHUD"]
-visible = false
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -128.0
-offset_top = 7.0
-offset_right = -9.0
-offset_bottom = 32.0
-text = "Refill hand"
+[node name="LevelHUD" parent="." instance=ExtResource("8_hud")]
 
 [connection signal="body_entered" from="VillageExit" to="." method="_on_exit_body_entered"]
-[connection signal="pressed" from="LevelHUD/Refill" to="." method="_on_refill_pressed"]

@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://world/areas/first_level/hearts_empty.png" id="1_empty"]
+[ext_resource type="Texture2D" path="res://world/areas/first_level/hearts_full.png" id="2_full"]
+
+[sub_resource type="StyleBoxFlat" id="StatusPlate"]
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+bg_color = Color(0.088, 0.15, 0.15, 0.96)
+border_width_bottom = 1
+border_color = Color(0.56, 0.59, 0.42, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="RefillPlate"]
+bg_color = Color(0.15, 0.25, 0.22, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.82, 0.68, 0.44, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+corner_detail = 1
+
+[node name="LevelHUD" type="CanvasLayer"]
+
+[node name="Plate" type="PanelContainer" parent="."]
+offset_left = 5.0
+offset_top = 5.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StatusPlate")
+
+[node name="Row" type="HBoxContainer" parent="Plate"]
+layout_mode = 2
+theme_override_constants/separation = 6
+mouse_filter = 2
+
+[node name="Hearts" type="TextureProgressBar" parent="Plate/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 3.0
+value = 3.0
+texture_under = ExtResource("1_empty")
+texture_progress = ExtResource("2_full")
+
+[node name="Rule" type="ColorRect" parent="Plate/Row"]
+custom_minimum_size = Vector2(1, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.43, 0.49, 0.42, 1)
+
+[node name="Objective" type="Label" parent="Plate/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "3 blobs"
+
+[node name="Refill" type="Button" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -91.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 31.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_styles/normal = SubResource("RefillPlate")
+text = "Refill hand"

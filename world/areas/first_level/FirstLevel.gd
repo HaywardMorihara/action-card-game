@@ -2,13 +2,13 @@ extends Area
 
 const VILLAGE := "res://world/areas/starting_area/StartingArea.tscn"
 
-@onready var objective: Label = $LevelHUD/Objective
+@onready var objective: Label = $LevelHUD/%Objective
+@onready var hearts: TextureProgressBar = $LevelHUD/%Hearts
 @onready var refill_button: Button = $LevelHUD/Refill
 @onready var exit_zone: Area2D = $VillageExit
 @onready var exit_label: Label = $VillageExit/Sign
 
 var enemies_remaining := 0
-var enemy_count := 0
 var leaving := false
 var refilling := false
 
@@ -20,8 +20,9 @@ func _ready() -> void:
 	camera.limit_top = -16
 	camera.limit_bottom = 292
 	var monsters := $Monsters.get_children()
-	enemy_count = monsters.size()
-	enemies_remaining = enemy_count
+	enemies_remaining = monsters.size()
+	hearts.max_value = player.health
+	refill_button.pressed.connect(_on_refill_pressed)
 	for monster: Monster in monsters:
 		monster.defeated.connect(_on_monster_defeated)
 	player.health_changed.connect(_update_objective)
@@ -53,18 +54,19 @@ func _on_monster_defeated() -> void:
 	enemies_remaining -= 1
 	_update_objective()
 	if enemies_remaining == 0:
-		exit_label.text = "Village open"
+		exit_label.text = "Village east"
 		exit_label.modulate = Color(0.85, 1, 0.70)
 		if exit_zone.overlaps_body(player):
 			_leave_for_village.call_deferred()
 
 func _update_objective() -> void:
-	var goal := "Blobs left %d" % enemies_remaining
+	hearts.value = player.health
 	if enemies_remaining == 0:
-		goal = "Trail clear. Head east to the village."
-	objective.text = "Mosswood Trail   Health %d\n%s" % [player.health, goal]
-	if enemies_remaining == enemy_count:
-		objective.text += "\nDrag a card out, then aim."
+		objective.text = "Trail clear   /   Village east"
+	elif enemies_remaining == 1:
+		objective.text = "1 blob"
+	else:
+		objective.text = "%d blobs" % enemies_remaining
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body == player:
