@@ -46,8 +46,7 @@ func _update_talk_label() -> void:
 	if not DisplayServer.is_touchscreen_available():
 		for binding in InputMap.action_get_events("talk"):
 			if binding is InputEventKey:
-				var key := DisplayServer.keyboard_get_keycode_from_physical(binding.physical_keycode)
-				caption += " [%s]" % OS.get_keycode_string(key)
+				caption += " (%s)" % OS.get_keycode_string(binding.physical_keycode)
 				break
 	talk_button.text = caption
 
