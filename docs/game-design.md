@@ -2,6 +2,14 @@
 
 Give the player a moment when they find a card and think of a place they want to revisit. They prepare a deck, go back, try their idea, and discover something worth bringing home. This is the adventure that exploration, collection, and combat should support.
 
+**Build a deck → adventure → solve problems → get new cards → retreat and modify the deck → adventure again.** The trip home completes the loop. A player who goes home because they just had a better idea for their deck has made progress.
+
+| Design question | Where to look |
+| --- | --- |
+| What decisions should a deck, an enemy attack, and a reward create? | [Expeditions and card play](expeditions-and-cards.md) |
+| Why do these cards exist, who wants them, and what should a place feel like? | [World, story, and creative direction](world-and-story.md) |
+| What would demonstrate the whole idea in the existing game? | [First expedition playtest](first-expedition.md) |
+
 ## The rhythm of an expedition
 
 The alpha notes describe four feelings. Town and deck editing offer calm. Landmarks and hidden places invite awe. Drawing from your deck and opening a pack create anticipation. Managing a limited hand offers a puzzle. Give each feeling room to happen. A quiet return to a library can be the moment when a player realizes what their last expedition earned them.
@@ -26,17 +34,13 @@ The world notes sketch a young card master with a starter deck and a compendium 
 
 The map notes start from familiar places such as Pittsford and imagine seasonal regions, ruins, a map the player can annotate, and landmarks that lead the eye. The art notes propose 16×16 characters, an Endesga-16 palette, subdued backgrounds and foregrounds readable through color and value. Spindle and Moonlighter were visual references. These give artists a starting point. Original art, animation, sound and music can make a reveal feel exciting, a town feel safe, or an enemy’s intention easier to read.
 
-## The draw question
+## What guides development now
 
-The aim is the cadence of taking turns inside a live world. The alpha proposed that an enemy attack produces a draw pickup, with a hand cap to discourage farming. The prototype retrospective says chasing draw pickups made the opponent’s turn feel unreliable. One player reported 23/25 health, one mandrake root in hand, and no draw within reach. Another felt that spending health to obtain options punished them twice. Others enjoyed the tension of deck-as-health. The alpha explored separate health, even a one-health experiment. The hand pause received repeated positive feedback.
+Keep health separate from the deck. Opening the hand pauses the action. An enemy attempts an attack, leaves a draw pickup afterward, and collecting the pickup lets the player draw from their own deck. The enemy can miss and live. This gives a player with a poor hand another chance while preserving a decision about going for the pickup. Delivery details and balance are playtest questions. Deck-as-health is a shelved prototype experiment.
 
-Nathaniel’s current hypothesis is that an enemy *attempting* an attack should create the next draw opportunity. Timing, delivery, and balance are open. A useful comparison would be an automatic draw after a clearly signaled attack attempt versus a pickup after the same event. Try each with a full hand, an unhelpful hand, multiple enemies, and an exploration puzzle with no enemies nearby. Observe whether the player can predict the next opportunity, whether dodging still feels worthwhile, whether waiting around is dominant, and whether an expedition can recover from an unlucky hand. Distinguish an intended return to prepare a better deck from a player merely waiting for something to do.
+The aim is a world worth spending years making and exploring. The alpha notes describe a personal project where trying ideas is part of the pleasure. Give the team freedom to invent places, card effects, characters, art, music, and small moments of polish. Keep an idea when it improves an actual choice or experience. Cut or revise even a favorite idea if players consistently miss the experience it was meant to create.
 
-## A candidate first milestone
-
-Build one complete discovery loop in the existing region. Let the player notice an intriguing obstacle, discover a card elsewhere, prepare a deck at a playmat, and use the new effect on the obstacle to reach a second discovery. Give that effect a second plausible application in an encounter, so the player can invent a use beyond opening the route. Give the team creative ownership of the obstacle, card, encounter, art, and sound.
-
-For a playtest, watch whether someone remembers the earlier location after finding the card, whether they can explain their deck change, and whether their experiment produces a consequence they understand. Verify the route from New Game through the second reward. This is a proposed milestone. The historical alpha scope also included a partial map, one boss, dialogue, more card types, art, and a tutorial. Broader story, a shop, and a full map were longer-term ideas.
+The original alpha included a partial map, one boss, dialogue, more card types, art, and a tutorial. The shop, full map, and broader story were longer-term ambitions. The proposed [first expedition](first-expedition.md) makes one complete circuit playable and gives the team evidence for what deserves to grow next.
 
 ## Original design notes
 
