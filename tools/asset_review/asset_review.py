@@ -24,6 +24,13 @@ PALETTE = {tuple(bytes.fromhex(s)) for s in (
 
 def documented_dimensions(relative_path: str):
     """Return the fixed size for the pack's intentionally non-16px sheets."""
+    area_sizes = {
+        'area_feedback/thunderbolt_windup.png': (804, 201),
+        'area_feedback/dark_hole_pull.png': (235, 235),
+        'area_feedback/dark_hole_core_range.png': (51, 51),
+    }
+    if relative_path in area_sizes:
+        return area_sizes[relative_path]
     if relative_path == 'ui/aim_cursor.png':
         return (25, 25)  # one static mouse pointer with its hotspot at (12, 12)
     if relative_path == 'cards/card_template_60x84.png':
@@ -43,6 +50,13 @@ def documented_dimensions(relative_path: str):
 
 def default_frame_size(relative_path: str, width: int, height: int):
     """Pick a useful first slice; the gallery still permits manual changes."""
+    area_cells = {
+        'area_feedback/thunderbolt_windup.png': (201, 201),
+        'area_feedback/dark_hole_pull.png': (235, 235),
+        'area_feedback/dark_hole_core_range.png': (51, 51),
+    }
+    if relative_path in area_cells:
+        return area_cells[relative_path]
     if relative_path == 'cards/card_template_60x84.png':
         return (60, 84)
     if relative_path.startswith('cards/'):

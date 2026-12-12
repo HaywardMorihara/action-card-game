@@ -104,6 +104,9 @@ class AssetReviewTests(unittest.TestCase):
             'card_effects/dark_hole_core.png': ((128, 32), (32, 32)),
             'interactive_states/playmat_saved.png': ((160, 21), (32, 21)),
             'terrain/grass_earth.png': ((128, 384), (16, 16)),
+            'area_feedback/thunderbolt_windup.png': ((804, 201), (201, 201)),
+            'area_feedback/dark_hole_pull.png': ((235, 235), (235, 235)),
+            'area_feedback/dark_hole_core_range.png': ((51, 51), (51, 51)),
         }
         for path, (size, _) in samples.items():
             target = self.root / path
@@ -118,6 +121,22 @@ class AssetReviewTests(unittest.TestCase):
         items = {item['path']: item for item in json.loads(payload)}
         for path, (_, expected) in samples.items():
             self.assertEqual((items[path]['cell_width'], items[path]['cell_height']), expected, path)
+
+    def test_area_feedback_dimensions_are_enforced(self):
+        area = self.root / 'area_feedback'
+        area.mkdir()
+        samples = {'thunderbolt_windup.png': (804, 201),
+                   'dark_hole_pull.png': (235, 235),
+                   'dark_hole_core_range.png': (51, 51)}
+        for name, size in samples.items():
+            Image.new('RGBA', size, (99, 198, 77, 255)).save(area / name)
+        result = self.run_tool('validate')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn('do not align', result.stdout)
+        Image.new('RGBA', (803, 201), (99, 198, 77, 255)).save(area / 'thunderbolt_windup.png')
+        result = self.run_tool('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('expected 804x201', result.stdout)
 
 
 if __name__ == '__main__':

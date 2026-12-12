@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/area_feedback/PixelAreaCue.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/area_feedback/thunderbolt_windup.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/area_feedback/dark_hole_pull.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/area_feedback/dark_hole_core_range.png" id="4"]
+
+[node name="PixelAreaCue" type="Node2D"]
+top_level = true
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Thunderbolt" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Pull" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3")
+
+[node name="Core" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4")

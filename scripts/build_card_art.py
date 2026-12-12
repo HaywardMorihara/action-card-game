@@ -37,6 +37,11 @@ def background(theme, style=0):
 def glow(d,x,y,color=7):
     line(d,[(x,y-2),(x,y+2)],color); line(d,[(x-2,y),(x+2,y)],color)
 
+def return_arrow(d, x, y):
+    # An open left-pointing return path, distinct from a medical plus.
+    line(d, [(x+5,y),(x+6,y+1),(x+6,y+3),(x+5,y+4),(x+1,y+4)], 7)
+    line(d, [(x+3,y+2),(x+1,y+4),(x+3,y+6)], 7)
+
 def bolt(d,points,base=14,light=13):
     poly(d,points,base)
     line(d,[points[0],points[2]],light)
@@ -75,12 +80,12 @@ im,d=background((3,4,2),3); bottle(d,5); poly(d,[(13,13),(10,17),(11,20),(14,21)
 # One forward-leaning boot and speed marks.
 im,d=background((10,9,8),4); line(d,[(2,10),(8,10)],8); line(d,[(1,14),(7,14)],8); line(d,[(3,18),(8,18)],7); poly(d,[(11,5),(18,5),(18,16),(22,18),(23,21),(21,23),(10,23),(8,21),(10,17)],2); poly(d,[(12,6),(17,6),(17,17),(20,19),(21,21),(10,21),(11,17)],0); rect(d,(10,22,22,23),1); line(d,[(12,9),(16,9)],7); images['fast_feet']=im
 # A glass syringe at a diagonal with a clearly visible needle.
-im,d=background((10,11,12),5); line(d,[(18,7),(23,2)],12); line(d,[(5,23),(8,20)],13,2); poly(d,[(7,18),(16,9),(20,13),(11,22)],12); poly(d,[(9,18),(16,11),(18,13),(11,20)],14); line(d,[(15,7),(21,13)],13,2); line(d,[(5,19),(9,23)],12,2); images['injection']=im
+im,d=background((10,11,12),5); line(d,[(18,7),(23,2)],12); line(d,[(5,23),(8,20)],13,2); poly(d,[(7,18),(16,9),(20,13),(11,22)],12); poly(d,[(9,18),(16,11),(18,13),(11,20)],14); line(d,[(15,7),(21,13)],13,2); line(d,[(5,19),(9,23)],12,2); rect(d,(2,3,6,9),12); rect(d,(3,4,5,8),15); rect(d,(5,5,9,11),13); rect(d,(6,6,8,10),15); images['injection']=im
 # Mandrake: crown, face, two root legs.
 im,d=background((10,9,8),0); leaves(d,13,13); poly(d,[(9,12),(17,12),(18,18),(16,20),(18,24),(15,24),(13,21),(11,24),(8,24),(10,19),(8,17)],0); rect(d,(10,14,11,15),2); rect(d,(15,14,16,15),2); line(d,[(12,18),(14,18)],1); images['mandrake_root']=im
-im,d=background((10,9,8),4); rect(d,(10,3,16,5),2); rect(d,(11,6,15,9),12); poly(d,[(10,9),(16,9),(20,15),(19,21),(16,24),(10,24),(7,21),(6,15)],12); poly(d,[(8,16),(18,16),(17,21),(15,22),(10,22),(9,21)],8); rect(d,(9,12,10,17),13); glow(d,22,8,7); images['potion']=im
+im,d=background((10,9,8),4); rect(d,(10,3,16,5),2); rect(d,(11,6,15,9),12); poly(d,[(10,9),(16,9),(20,15),(19,21),(16,24),(10,24),(7,21),(6,15)],12); poly(d,[(8,16),(18,16),(17,21),(15,22),(10,22),(9,21)],8); rect(d,(9,12,10,17),13); return_arrow(d,19,5); images['potion']=im
 # Bandage roll across a soft pale square of cloth.
-im,d=background((2,1,0),3); rect(d,(3,11,23,18),12); rect(d,(4,10,22,17),13); rect(d,(10,11,16,17),0); rect(d,(11,12,15,16),7); rect(d,(6,12,6,12),1); rect(d,(8,15,8,15),1); rect(d,(19,12,19,12),1); rect(d,(21,15,21,15),1); glow(d,21,6,7); images['quick_bandage']=im
+im,d=background((2,1,0),3); rect(d,(3,11,23,18),12); rect(d,(4,10,22,17),13); rect(d,(10,11,16,17),0); rect(d,(11,12,15,16),7); rect(d,(6,12,6,12),1); rect(d,(8,15,8,15),1); rect(d,(19,12,19,12),1); rect(d,(21,15,21,15),1); return_arrow(d,18,3); images['quick_bandage']=im
 # Two distinct stacked cards and a sweeping arrow for rearranging a hand.
 im,d=background((10,11,12),5); poly(d,[(4,5),(12,4),(14,16),(6,17)],0); poly(d,[(6,7),(11,6),(12,14),(7,15)],1); poly(d,[(10,9),(18,9),(18,21),(10,21)],12); rect(d,(12,11,16,18),15); line(d,[(5,21),(9,24),(17,25),(22,22)],7,2); poly(d,[(18,18),(25,18),(24,25)],7); images['regroup']=im
 # Three narrow separate strikes distinguish thunderbolt from lightning_bolt.
