@@ -18,3 +18,11 @@ Review of the 16-pixel expansion, December 12, 2026. These notes describe an ind
 | The boss attack poses touched the frame edges and varied in volume. | Added margins and tapered silhouettes, balanced the poses, and rechecked the resulting animation. |
 
 The [Godot showcase](../tools/asset_showcase/README.md) and [sheet inspector](../tools/asset_review/README.md) make these assets reviewable. The [coverage inventory](asset-coverage.md) distinguishes source sheets from images currently used by game scenes. Remaining checks include integration with actual animations and effects, gameplay timing and contrast, accessible UI behavior, collision/navigation, mouse/touch input, and visual acceptance. The broader game design leaves future cast and area content open.
+
+## Checks after the review
+
+A clean standalone Godot 4.3 project loaded the showcase, all 12 terrain TileSets, both modular TileSets, the character and boss SpriteFrames, and the four effect/ambient/UI SpriteFrames sets. Mechanical checks covered 47 terrain masks across four variants, modular joins and atlas regions, animation frame bounds and timing, palette and alpha, and weather wraparound. The 17 grid-alignment warnings from the sheet inspector are the intentionally 54 × 58 card art/template and padded 18 × 18 player frames.
+
+In an isolated temporary game copy, all 14 existing card art files were replaced with the corresponding pack illustrations. From New Game, the tester walked to the home playmat and opened the deck editor. Fireball and Lightning Bolt were visible in the starting hand, trunk, and deck at the expected size; mouse hover and an emulated touch tap raised a card and displayed its description. No browser console or page errors were observed. The other 12 cards were not in that default collection, and touch dragging, casting, and a physical device were not tested. The temporary substitutions were not applied to the live game.
+
+The independent Web showcase was also tested with a mouse across its six views and the boss toggle, facing, actions, and replay. This establishes that the review interface works; it does not establish gameplay collision, visual hierarchy in every level, or creator approval. See [asset coverage](asset-coverage.md) for the remaining integration work and open content scope.

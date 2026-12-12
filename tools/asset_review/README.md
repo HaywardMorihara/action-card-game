@@ -30,3 +30,5 @@ godot --headless --path . --script res://scripts/verify_pack_spriteframes.gd
 ```
 
 The terrain check covers all normalized masks and variations; the modular check covers configured architecture and structure cells; the SpriteFrames check compares names, bounds, timing, and loop settings with the manifest.
+
+Run `python3 -m unittest discover -s tools/asset_review -p 'test_*.py'` for the tooling regression tests and the game-card coverage check. The latter is skipped in the standalone pack because the game's card registry and template are not included there.
