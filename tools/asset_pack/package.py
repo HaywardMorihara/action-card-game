@@ -20,6 +20,9 @@ config_version=5
 config/name="ACG Pixel Asset Pack"
 run/main_scene="res://tools/asset_showcase/AssetShowcase.tscn"
 
+[autoload]
+PackFont="*res://tools/asset_pack/standalone_font.gd"
+
 [display]
 window/size/viewport_width=480
 window/size/viewport_height=270
@@ -29,7 +32,6 @@ window/stretch/mode="viewport"
 
 [gui]
 fonts/dynamic_fonts/use_oversampling=false
-theme/custom_font="res://assets/art/asset_packs/rpg_asset_pack_v2.0/fonts/yoster-island/yoster.ttf"
 
 [rendering]
 textures/canvas_textures/default_texture_filter=0

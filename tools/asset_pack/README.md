@@ -10,4 +10,6 @@ The exporter needs Python, Pillow, and Git. It includes the original pack, expan
 
 The exporter rejects a dirty working tree and any included files that Git does not track, including ignored files, so its file contents and GitHub links identify the same commit. For a disposable preview only, pass `--allow-dirty`; it warns that links still point to HEAD and may not match uncommitted contents. Python cache files are ignored by this check. The builder does not publish anything.
 
-Run `python3 -m unittest discover -s tools/asset_pack -p 'test_*.py'` to verify the clean/dirty provenance guard.
+The generated project initializes its bundled Yoster font at runtime. This avoids loading its import cache before the first editor import; it does not change the live game's theme. After importing the extracted project, run `godot --headless --path . --script res://tools/asset_pack/check_standalone_font.gd` inside it to check both default and fallback fonts.
+
+Run `python3 -m unittest discover -s tools/asset_pack -p 'test_*.py'` to verify the clean/dirty provenance guard and the standalone font files and configuration in a generated archive.

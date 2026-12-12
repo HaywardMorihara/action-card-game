@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/pickup_feedback/draw_label_dark.png" id="1"]
+
+[node name="DrawLabelDark" type="Sprite2D"]
+texture_filter = 1
+z_index = 1
+texture = ExtResource("1")

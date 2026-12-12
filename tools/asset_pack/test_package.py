@@ -1,9 +1,11 @@
 """Regression checks for package provenance against a real temporary Git repo."""
 import subprocess
+import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
 from pathlib import Path
-from package import repository_snapshot, untracked_inputs
+from package import ROOT, repository_snapshot, untracked_inputs
 
 class PackageSnapshotTests(unittest.TestCase):
     def setUp(self):
@@ -47,5 +49,18 @@ class PackageSnapshotTests(unittest.TestCase):
         self.assertFalse(dirty)
         self.assertEqual(untracked_inputs(self.root, [Path('asset.txt'), Path('ignored.png')]),
                          [Path('ignored.png')])
+
+    def test_standalone_archive_bundles_runtime_font_initializer(self):
+        archive = self.root / 'pack.zip'
+        subprocess.run([sys.executable, str(ROOT / 'tools/asset_pack/package.py'),
+                        str(archive), '--allow-dirty'], cwd=ROOT, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with ZipFile(archive) as pack:
+            project = pack.read('project.godot').decode()
+            self.assertIn('PackFont="*res://tools/asset_pack/standalone_font.gd"', project)
+            self.assertNotIn('theme/custom_font=', project)
+            self.assertIn('tools/asset_pack/standalone_font.gd', pack.namelist())
+            self.assertIn('tools/asset_pack/check_standalone_font.gd', pack.namelist())
+            self.assertIn('assets/art/asset_packs/rpg_asset_pack_v2.0/fonts/yoster-island/yoster.ttf', pack.namelist())
 
 if __name__ == '__main__': unittest.main()

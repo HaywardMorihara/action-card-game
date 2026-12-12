@@ -11,7 +11,7 @@ Do not replace a game texture based on its filename alone. Three known assets us
 | Asset | Supplied archive | Current game | Pack option |
 | --- | --- | --- | --- |
 | Autumn grass/pathway | 944 × 16 strip | 128 × 128 atlas | Use [the reconstructed game layout](game_layouts/README.md) when the existing game TileSet is required. The historical strip is unchanged. |
-| Autumn leaves | 8 × 4 | 8 × 8 | The original strip is preserved; the later game asset is not included as a substitute. Check the particle consumer and rights before using it. |
+| Autumn leaves | 8 × 4 | 8 × 8 | Use the [source-derived particle texture](game_layouts/README.md#falling-leaf-particle-texture), which matches the current game pixels. The original strip is preserved. |
 | Pumpkin / jack-o’-lantern | 32 × 16, two frames | 48 × 16, three frames | The supplied sheet does not include the third frame used by the current jack-o’-lantern. The later frame’s redistribution terms have not been established; a separately drawn [four-frame alternative](expansion/interactive_states/README.md) requires its own animation setup. |
 
 The original archive’s CC0 notice applies to the supplied archive. Later game files and repository source copies are separate; their terms were not established by that notice. The original archive also does not contain every image used by the current game, including the current ruins barriers and snowflake.
@@ -43,10 +43,12 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 - [Boss blob animations](expansion/boss/README.md): original idle/move sheet and supplemental four-facing actions and adapter.
 - [Gameplay sprites](expansion/gameplay/README.md): a cache, differentiated rewards, garden and seal states, and effects.
 - [Interactive feedback](expansion/interactive_states/README.md): optional playmat, pickup and independently authored jack-o’-lantern states.
+- [Pickup feedback](expansion/pickup_feedback/README.md): an optional rejection cue and light-ground lettering overlay for the supplied draw pickup.
 - [Cards](expansion/cards/README.md): alternate 54 × 58 illustrations for all 14 registered card IDs and the existing 60 × 84 card template.
 - [UI](expansion/ui/README.md): panel states, an optional Godot Button Theme and bounded information panel, and a target reticle.
 - [Ambient loops](expansion/ambient/README.md): water, grass, leaves, snowfall and fireflies.
 - [Village architecture](expansion/architecture/README.md): modular roofs, walls, floors and furniture, with an assembled reference, [Godot TileSet](expansion/architecture/GODOT_TILESET.md), and [assembly and collision guidance](expansion/architecture/ASSEMBLY_AND_COLLISION.md).
+- [Interior boundaries](expansion/interior_boundaries/README.md): matching side walls, south wall and a visual exit for the interior kit, with a non-colliding Godot TileSet.
 - [Cave and ruin structures](expansion/structures/README.md): cliffs, stairs, entrances, walls, gates and paving, with a [Godot TileSet](expansion/structures/GODOT_TILESET.md).
 - [Card action feedback](expansion/card_effects/README.md): draw, recover, banish, ingredient mix, movement, vortex and rejection cues.
 
