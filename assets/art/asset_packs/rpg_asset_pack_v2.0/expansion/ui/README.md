@@ -35,3 +35,18 @@ All rectangles must be in the same **logical viewport pixel coordinates** as the
 Recompute screen-space rectangles and call `present` again when the text, selected card, target, camera, viewport, scaling or any protected region moves. Call `dismiss()` on deselection or aiming cancellation. If multiple panels may coexist, include each visible panel's `displayed_rect()` in the others' exclusions. Input passes through, but a visually covered object can still be obscured: reserve meaningful gameplay areas, not just clickable controls. This resource does not calculate game HUD bounds, track objects, manage focus or input, select targets, or guarantee a layout without integration and playtesting.
 
 Run `BoundedInfoPreview.tscn` at 480 × 270 and use **Show Hint / Show Card** or Space to switch between representative card and aiming cases. It uses pack art and illustrative fixed exclusions, not live game coordinates. Its cards extend below the viewport to reflect the current game's low hand placement seen in the baseline review; the clipped bottoms in this fixture are intentional to that comparison, not an approval of the live hand layout. `godot --headless --path . --script res://scripts/check_bounded_info_panel.gd` checks the placement contract, hidden no-fit result, input passthrough, font fallback and example layouts. Review actual rendered text and touch behavior in the consuming scene, including long/localized descriptions and resizing.
+
+## Optional mouse cursor
+
+`aim_cursor.png` is a separately authored 25 × 25 static pointer for mouse aiming, with its marked hotspot at **(12, 12)** in image pixels. It is not the four-cell animated `target_reticle.png` and does not change the current game's cursor art. Install it only while aiming, then restore the default on completion or cancellation:
+
+```gdscript
+var cursor := preload("res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/aim_cursor.png")
+Input.set_custom_mouse_cursor(cursor, Input.CURSOR_ARROW, Vector2(12, 12))
+# On completion or cancellation:
+Input.set_custom_mouse_cursor(null)
+```
+
+The existing game's 25 × 25 cursor also uses a (12, 12) hotspot. At the tested 2× Web viewport, the real card-to-aim flow with this alternate cursor selected the red blob at its reported center; the browser exposed a (12, 12) CSS cursor hotspot. The reviewer also checked a synthetic cursor overlay over game backgrounds. The cursor covers much of a small target and its native appearance on other platforms and display scaling remains unverified. Review contrast and targeting on the intended devices; touch aiming uses a separate flow and needs no cursor.
+
+Regenerate with `python3 scripts/build_aim_cursor.py`; verify pixels, palette, alpha and hotspot with `python3 scripts/check_aim_cursor.py` after Godot import. In the full game checkout, `godot --headless --path . --script res://tools/asset_review/test_aimer.gd` checks the existing cursor dimensions and touch tap/drag behavior; it skips when the game UI is absent from a standalone pack. The browser aim check is still required to verify the platform's actual hotspot mapping.

@@ -4,6 +4,7 @@ signal aim_finished(target : Vector2)
 
 const aimer_cursor : Resource = preload("res://ui/aimer.png");
 
+const CURSOR_HOTSPOT := Vector2(12, 12)
 const TAP_THRESHOLD := 8.0
 
 var touch_finger := -1
@@ -13,7 +14,7 @@ var touch_dragged := false
 func _ready() -> void:
 	if DisplayServer.is_touchscreen_available():
 		$TouchHint/Label.show()
-	Input.set_custom_mouse_cursor(aimer_cursor)
+	Input.set_custom_mouse_cursor(aimer_cursor, Input.CURSOR_ARROW, CURSOR_HOTSPOT)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.device == InputEvent.DEVICE_ID_EMULATION:

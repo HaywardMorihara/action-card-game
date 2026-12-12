@@ -24,6 +24,8 @@ PALETTE = {tuple(bytes.fromhex(s)) for s in (
 
 def documented_dimensions(relative_path: str):
     """Return the fixed size for the pack's intentionally non-16px sheets."""
+    if relative_path == 'ui/aim_cursor.png':
+        return (25, 25)  # one static mouse pointer with its hotspot at (12, 12)
     if relative_path == 'cards/card_template_60x84.png':
         return (120, 84)
     if relative_path.startswith('cards/') and relative_path.endswith('.png'):

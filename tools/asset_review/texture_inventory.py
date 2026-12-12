@@ -19,7 +19,7 @@ ADAPTATIONS = {
        'Alternate 54x58 illustration; not pixel-identical.') for name in CARDS},
     'card_game/cards/fireball/fireball_card.png': ('expansion/cards/fireball.png', 'Alternate 54x58 illustration; not pixel-identical.'),
     'card_game/cards/lightning_bolt/lightning_bolt_card.png': ('expansion/cards/lightning_bolt.png', 'Alternate 54x58 illustration; not pixel-identical.'),
-    'ui/aimer.png': ('expansion/ui/target_reticle.png', 'Four 16x16 animation cells; current 25x25 mouse cursor and hotspot need adaptation.'),
+    'ui/aimer.png': ('expansion/ui/aim_cursor.png', 'Optional 25x25 alternative, centered hotspot (12,12); not pixel-identical to the game cursor.'),
     'world/areas/prototype/RuinsBarriers.png': ('expansion/terrain_supplements/ruins_barriers_tileset.tres', 'Optional authored TileSet preserves the first 12 atlas coordinates and collision layer.'),
     'world/objects/outdoor/pumpkin.png': ('expansion/interactive_states/jack_o_lantern_flicker.png', 'Original pack has first two game frames; separate four-frame flicker requires scene animation changes.'),
     'world/decoratives/christmas/snowflake.png': ('expansion/ambient/snow_particle_16.png', 'Authored 16x16 particle; centered fleck rotates differently from original, so review in the target scene.'),

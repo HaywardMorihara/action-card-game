@@ -9,7 +9,7 @@ The current known non-identical alternatives are:
 | Consumer image | Packed source and scope |
 | --- | --- |
 | Fourteen registered card illustrations | `expansion/cards/` has an authored 54 × 58 illustration for each ID. Selection and presentation in the game still need integration. |
-| `ui/aimer.png` | `expansion/ui/target_reticle.png` is an animated 16 × 16 alternative, not the current 25 × 25 cursor; adapt its frame and hotspot. |
+| `ui/aimer.png` | `expansion/ui/aim_cursor.png` is an optional 25 × 25 alternative with hotspot `(12, 12)`, distinct from the live cursor artwork. The separate `target_reticle.png` supplies an animated 16 × 16 in-world reticle. |
 | `world/areas/prototype/RuinsBarriers.png` | `expansion/terrain_supplements/ruins_barriers_tileset.tres` is a separately drawn optional TileSet preserving the first twelve atlas coordinates and collision layer. |
 | `world/objects/outdoor/pumpkin.png` | The supplied pack contains the first two original 16 × 16 frames. `expansion/interactive_states/jack_o_lantern_flicker.png` supplies a separate four-frame lantern; update the scene and timing to use it. |
 | `world/decoratives/christmas/snowflake.png` | `expansion/ambient/snow_particle_16.png` is a separately drawn 16 × 16 individual particle. Its centered fleck rotates differently from the original; review motion in the target scene. |

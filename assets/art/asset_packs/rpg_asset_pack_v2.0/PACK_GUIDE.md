@@ -45,7 +45,7 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 - [Interactive feedback](expansion/interactive_states/README.md): optional playmat, pickup and independently authored jack-o’-lantern states.
 - [Pickup feedback](expansion/pickup_feedback/README.md): an optional rejection cue and light-ground lettering overlay for the supplied draw pickup.
 - [Cards](expansion/cards/README.md): alternate 54 × 58 illustrations for all 14 registered card IDs and the existing 60 × 84 card template.
-- [UI](expansion/ui/README.md): panel states, an optional Godot Button Theme and bounded information panel, and a target reticle.
+- [UI](expansion/ui/README.md): panel states, an optional Godot Button Theme and bounded information panel, an animated reticle and a mouse-aim cursor.
 - [Ambient effects](expansion/ambient/README.md): water, grass, leaves, snowfall and firefly loops, plus an optional single snow particle.
 - [Village architecture](expansion/architecture/README.md): modular roofs, walls, floors and furniture, with an assembled reference, [Godot TileSet](expansion/architecture/GODOT_TILESET.md), and [assembly and collision guidance](expansion/architecture/ASSEMBLY_AND_COLLISION.md).
 - [Interior boundaries](expansion/interior_boundaries/README.md): matching side walls, south wall and a visual exit for the interior kit, with a non-colliding Godot TileSet.

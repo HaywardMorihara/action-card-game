@@ -45,13 +45,16 @@ class AssetReviewTests(unittest.TestCase):
         cards = self.root / 'cards'
         characters = self.root / 'characters'
         interactives = self.root / 'interactive_states'
+        ui = self.root / 'ui'
         cards.mkdir()
         characters.mkdir()
         interactives.mkdir()
+        ui.mkdir()
         for path, size in ((cards / 'fireball.png', (54, 58)),
                            (cards / 'card_template_60x84.png', (120, 84)),
                            (characters / 'player_cast.png', (72, 72)),
-                           (interactives / 'playmat_focus.png', (128, 21))):
+                           (interactives / 'playmat_focus.png', (128, 21)),
+                           (ui / 'aim_cursor.png', (25, 25))):
             Image.new('RGBA', size, (99, 198, 77, 255)).save(path)
         result = self.run_tool('validate')
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -60,6 +63,11 @@ class AssetReviewTests(unittest.TestCase):
         result = self.run_tool('validate')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('expected 54x58', result.stdout)
+        Image.new('RGBA', (54, 58), (99, 198, 77, 255)).save(cards / 'fireball.png')
+        Image.new('RGBA', (24, 25), (99, 198, 77, 255)).save(ui / 'aim_cursor.png')
+        result = self.run_tool('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('expected 25x25', result.stdout)
 
     def test_project_import_metadata_must_bind_to_the_actual_image(self):
         (self.root / 'project.godot').write_text('config_version=5\n', encoding='utf-8')
