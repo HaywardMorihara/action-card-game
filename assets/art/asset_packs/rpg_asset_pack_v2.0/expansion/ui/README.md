@@ -15,3 +15,23 @@ All five `StyleBoxTexture` resources have 8px texture and content margins with t
 Open `ThemePreview.tscn` and run the current scene at the game's 480 × 270 viewport. Its top row displays static samples, including focus over a pressed base; its lower row has real Buttons for tab focus, mouse hover and press, plus a disabled Button. This is an opt-in visual fixture, not a change to the live menus. The bundled font does not contain every Unicode glyph (for example `/` and `×`); use a font with the required coverage or provide a fallback for localized text. Check real labels, scaling, focus, contrast and input on the target devices. The automated center-color contrast measurement is not a complete accessibility or device test.
 
 Regenerate the textures with `python3 scripts/build_ui_art.py` and the Theme with `python3 scripts/build_ui_theme.py`. After Godot import, run `godot --headless --path . --script res://scripts/check_ui_theme.gd` to check the five texture mappings, margins, tiling, focus center behavior, center text contrast, preview font glyphs, keyboard focus and real Button inheritance. Review the actual preview visually as well.
+
+## Optional bounded information panel
+
+`BoundedInfoPanel.tscn` is a small, opaque, high-contrast panel for a card description or aiming instruction. It is an opt-in source resource; the live game's card and aiming scenes are unchanged. It uses white text on dark teal, a duplicated [Yoster Island font](../../fonts/yoster-island/README.md) with the explicitly bundled [DejaVu Sans fallback](../../fonts/dejavu-sans/README.md) for missing glyphs such as `%`. System-font fallback is disabled. The panel wraps text and ignores mouse and touch events. The 12px colors have an 11.79:1 center contrast ratio; that measurement does not establish readability or accessibility on every display. Messages containing characters absent from both bundled fonts are rejected and hidden with `last_failure == "unsupported_glyph"`; provide and test an appropriate licensed font for additional languages or symbols before use.
+
+Mount the scene at the full viewport origin in a screen-space `CanvasLayer` with no additional transforms. After the node is ready, call:
+
+```gdscript
+var avoid: Array[Rect2] = [hud_rect, hand_rect, pickup_label_rect, important_target_rect]
+var shown: bool = info_panel.present("Tap a target", anchor_rect, safe_viewport_rect, avoid)
+if not shown:
+    # Choose an app-specific fallback, such as a paused detail view.
+    pass
+```
+
+All rectangles must be in the same **logical viewport pixel coordinates** as the panel, not world or physical-device coordinates. `anchor_rect` is protected automatically; `safe_viewport_rect` must already account for device safe areas. The host must supply every other region that should remain unobscured, including moving HUD elements, hand, pickup labels, touch controls, other panels and gameplay targets. Negative-size anchor/exclusion rectangles are normalized; an invalid or too-small safe area is rejected. The panel checks a finite list of nearby and edge candidates and may return `false` even if an unsearched position exists. On failure it hides any previous message and clears `displayed_rect()` rather than placing over a supplied exclusion. `last_failure` reports `unsupported_glyph`, `no_fit`, `invalid_width`, or `not_ready_empty_or_invalid_area`; the caller owns the fallback behavior.
+
+Recompute screen-space rectangles and call `present` again when the text, selected card, target, camera, viewport, scaling or any protected region moves. Call `dismiss()` on deselection or aiming cancellation. If multiple panels may coexist, include each visible panel's `displayed_rect()` in the others' exclusions. Input passes through, but a visually covered object can still be obscured: reserve meaningful gameplay areas, not just clickable controls. This resource does not calculate game HUD bounds, track objects, manage focus or input, select targets, or guarantee a layout without integration and playtesting.
+
+Run `BoundedInfoPreview.tscn` at 480 × 270 and use **Show Hint / Show Card** or Space to switch between representative card and aiming cases. It uses pack art and illustrative fixed exclusions, not live game coordinates. `godot --headless --path . --script res://scripts/check_bounded_info_panel.gd` checks the placement contract, hidden no-fit result, input passthrough, font fallback and example layouts. Review actual rendered text and touch behavior in the consuming scene, including long/localized descriptions and resizing.

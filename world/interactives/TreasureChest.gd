@@ -26,7 +26,19 @@ func _exit_interaction() -> void:
 	open_button.hide();
 
 func _on_button_pressed() -> void:
+	if has_been_opened:
+		open_button.hide();
+		return;
+	if GlobalState.treasure_chest_data.has_been_found(id):
+		has_been_opened = true;
+		frame = opened_frame;
+		open_button.hide();
+		return;
+	if not CardDictionary.is_valid(card_id):
+		push_error("Invalid card_id for chest %s: %s" % [id, card_id]);
+		return;
 	has_been_opened = true;
+	GlobalState.trunk_data.add(card_id);
 	GlobalState.treasure_chest_data.mark_as_found(id);
 	open_button.hide();
 	animation_player.play("opening");

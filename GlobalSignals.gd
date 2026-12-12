@@ -6,4 +6,5 @@ signal scene_transition_to(next_scene_path : String);
 signal player_lost;
 
 # GUI
+# Presentation only: the caller records card ownership before emitting.
 signal card_obtained(card : Card);

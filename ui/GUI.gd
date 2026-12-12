@@ -17,5 +17,4 @@ func _on_card_obtained(card : Card) -> void:
 	await get_tree().create_timer(2.0).timeout;
 	card.scale_to(start_card_scale);
 	card.move_to_global_pos(Vector2.ZERO);
-	GlobalState.trunk_data.add(CardDictionary.get_card_id(card));
 	card.queue_free();

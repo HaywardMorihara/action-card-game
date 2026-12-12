@@ -66,3 +66,13 @@ godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v
 ```
 
 The final check skips only when the game area is absent from a standalone package; a present but invalid or incompatible scene fails. The chest adapter test exercises its visual state transitions, not game persistence.
+
+
+The chest reward persistence regression requires the full game checkout and writes a save. After importing with Godot 4.3, run it with a disposable user data directory:
+
+```sh
+TEST_DATA_DIR="$(mktemp -d)"
+XDG_DATA_HOME="$TEST_DATA_DIR" ACG_CHEST_TEST_DATA_DIR="$TEST_DATA_DIR" godot --headless --path . --script res://tools/asset_review/test_chest_reward.gd
+```
+
+The test skips before touching saves if the game world is absent, as in the standalone pack; a present world with a missing chest scene fails. In the full checkout it rejects a missing or mismatched data directory. It exercises real chest and playmat signals and the GUI reveal, including save/reload while the reveal is in flight and duplicate presses; it is not an end-to-end mouse or touch playtest.
