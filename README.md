@@ -61,7 +61,7 @@ In a new Cloud workspace, configure an HTTP preview for port 3000, set `PREVIEW_
 
 ## Project documentation
 
-Read the [art style guide](docs/art-style.md) and [asset pack guide](assets/art/asset_packs/rpg_asset_pack_v2.0/PACK_GUIDE.md) for the original 16-pixel direction and reusable sheets.
+Read the [art style guide](docs/art-style.md), [asset pack guide](assets/art/asset_packs/rpg_asset_pack_v2.0/PACK_GUIDE.md), and [coverage inventory](docs/asset-coverage.md) for the 16-pixel direction, reusable sheets, and their relationship to the game.
 
 Read the [game design brief](docs/game-design.md) for the player experience, prototype lessons, and open design questions.
 

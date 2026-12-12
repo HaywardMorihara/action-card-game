@@ -1,0 +1,25 @@
+# Blob action animation sheets
+
+This is an alternate 16 × 16 red blob, drawn to echo the original blob's red body, orange highlight, and tiny eyes. It is separate from the supplied original (`entities/monsters/blob/blob-1.png`) and from the blob already used by `BlobMonster.tscn`. No original pixels or scenes are replaced. The shapes have transparent backgrounds and use Endesga 16 colors with no antialiasing. Inspect on the intended scene background before integration.
+
+Each PNG is arranged with a frame in each 16 × 16 cell, no margins or spacing. Rows, top to bottom, face **down, left, right, up**. The back-facing row deliberately has no eyes. The ground/contact line is at pixel y=14 when grounded; movement and the attack lunge lift the body inside the same cell. Frame counts and suggested timing:
+
+| Sheet | Columns | Durations (seconds, left to right) | Playback |
+| --- | ---: | --- | --- |
+| `blob_idle.png` | 4 | 0.2, 0.2, 0.2, 0.2 | loop |
+| `blob_move.png` | 4 | 0.1, 0.1, 0.1, 0.1 | loop |
+| `blob_attack.png` | 5 | 0.3, 0.25, 0.1, 0.15, 0.2 | once: anticipate, rise, lunge, land, recover |
+| `blob_hit.png` | 3 | 0.1, 0.1, 0.1 | once |
+| `blob_death.png` | 5 | 0.1, 0.2, 0.2, 0.2, 0.1 | once; last frame is transparent |
+
+For Godot 4, `blob_sprite_frames.tres` defines these rows as named animations such as `move_down`, `attack_left`, and `death_up`. Assign it to an `AnimatedSprite2D` and use nearest-neighbor texture filtering. The resource does not add movement, damage, hitboxes, invulnerability, or transitions between animations; the game's controller must trigger those and decide when the enemy disappears. Adapt the lunge to the game's actual attack motion and telegraph duration; the visible motion cues don't move the collision shape.
+
+Regenerate the PNGs and the Godot resource from the repository root with `python3 scripts/build_blob_actions.py` (requires Pillow). The script is the editable source. This is an alternate animation set, not a full cast of new monsters or a replacement for player/NPC action animations.
+
+## Player action and Rowan conversation sheets
+
+These are supplemental poses. They do not replace or modify the original player animation or the Rowan scene. `player_cast.png` and `player_hit.png` use 18 × 18 cells, matching the 41-cell player strip in `world/player/player-spritesheet.png`: the drawing is within the inner 16 × 16 area and the outside pixel is transparent. Rows top to bottom are down, left, right and up. Each has four columns: rest, anticipation/recoil, action/follow-through, rest. The original player's semi-transparent ground shadow is deliberately omitted; add a separate shadow if desired. Suggested cast durations are 0.10, 0.15, 0.20 and 0.15 seconds; hit durations are 0.05, 0.10, 0.10 and 0.10 seconds. Both play once.
+
+`rowan_talk.png` uses 16 × 16 cells, matching the existing static `npc-1.png` used for Rowan in Mosswood Village. Its four rows are down, left, right and up. The existing back-facing black hair, red top and blue trousers inform the new directional drawings. Columns are rest, small gesture, raised gesture, rest. Suggested durations are 0.5, 0.2, 0.4 and 0.5 seconds, played once. The first frame can serve as a static idle in each direction; this is not a walk cycle.
+
+For Godot 4, `player_action_frames.tres` supplies `cast_down`, `hit_left`, and the other named directions; `rowan_talk_frames.tres` supplies `talk_down`, etc. These resources contain art and timing only: switch from the existing player's idle/walk/death animations explicitly and return to the appropriate idle when done. Dialogue, controls and actual damage remain in game code. Regenerate these sheets and resources with `python3 scripts/build_people_actions.py` (Pillow required). As with the blob, check the gestures and reactions at gameplay zoom before integration.
