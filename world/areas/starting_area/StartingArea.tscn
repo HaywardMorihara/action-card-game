@@ -1,5 +1,6 @@
-[gd_scene load_steps=13 format=4 uid="uid://0ps1tte43oov"]
+[gd_scene load_steps=14 format=4 uid="uid://0ps1tte43oov"]
 
+[ext_resource type="Script" path="res://world/areas/starting_area/StartingArea.gd" id="11_square"]
 [ext_resource type="PackedScene" uid="uid://vwhxvbmn0g7j" path="res://world/areas/Area.tscn" id="1_16vk4"]
 [ext_resource type="TileSet" uid="uid://bsgcw3h0ohwd1" path="res://world/areas/tiles/OutdoorGrassAndPathwayTileSet.tres" id="2_6tbea"]
 [ext_resource type="PackedScene" uid="uid://pkgy5wv8bhms" path="res://world/buildings/house_1/House1Enterable.tscn" id="3_ihjjx"]
@@ -18,6 +19,7 @@ size = Vector2(24, 80)
 
 [node name="StartingArea" instance=ExtResource("1_16vk4")]
 area_id = "starting_area"
+script = ExtResource("11_square")
 
 [node name="Ground" parent="." index="0"]
 use_parent_material = true
