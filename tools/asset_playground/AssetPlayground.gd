@@ -21,6 +21,12 @@ const DIRECTIONS := ["down", "left", "right", "up"]
 const IDLE := [0, 22, 26, 18]
 const WALK := [[15, 16, 17, 14], [7, 8, 9, 6], [11, 12, 13, 10], [19, 20, 21, 18]]
 const SPEED := 100.0
+const FALLBACK_KEYS := {
+	"move_left": [KEY_A, KEY_LEFT],
+	"move_right": [KEY_D, KEY_RIGHT],
+	"move_up": [KEY_W, KEY_UP],
+	"move_down": [KEY_S, KEY_DOWN],
+}
 
 var room_index := 0
 var facing := 0
@@ -52,9 +58,11 @@ var left_exit_label: Label
 var right_exit_label: Label
 var debug_overlay: Node2D
 var room_epoch := 0
+var created_input_actions: Array[StringName] = []
 
 
 func _ready() -> void:
+	_ensure_movement_actions()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	floor_layer = _layer(GROUNDS[0])
 	building_layer = _layer(ARCHITECTURE)
@@ -96,6 +104,27 @@ func _ready() -> void:
 	add_child(debug_overlay)
 	_make_hud()
 	_set_room(0, Vector2(45, 150))
+
+
+func _ensure_movement_actions() -> void:
+	# The game has its own mappings; a standalone exported pack may not.
+	# Never replace or augment an action that already exists in the host project.
+	for action_name: String in FALLBACK_KEYS:
+		if InputMap.has_action(action_name):
+			continue
+		InputMap.add_action(action_name, 0.5)
+		created_input_actions.append(StringName(action_name))
+		for keycode: int in FALLBACK_KEYS[action_name]:
+			var event := InputEventKey.new()
+			event.physical_keycode = keycode
+			InputMap.action_add_event(action_name, event)
+
+
+func _exit_tree() -> void:
+	for action_name: StringName in created_input_actions:
+		if InputMap.has_action(action_name):
+			InputMap.erase_action(action_name)
+	created_input_actions.clear()
 
 
 func _layer(tiles: TileSet) -> TileMapLayer:

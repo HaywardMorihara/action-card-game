@@ -43,6 +43,7 @@ python3 scripts/check_player_animation_parity.py
 python3 scripts/check_pack_footprints.py
 godot --headless --path . --script res://scripts/check_pack_clearance.gd
 godot --headless --path . --script res://tools/asset_playground/check_playground.gd
+godot --headless --path . --script res://tools/asset_playground/check_standalone_inputs.gd
 ```
 
-The layout and player-parity checks compare against the live game when its files are present and explicitly skip that comparison in the standalone pack. The footprint check similarly verifies the live player capsule when available. The clearance and playable-scene physics use review fixtures rather than level-specific collision.
+The layout and player-parity checks compare against the live game when its files are present and explicitly skip that comparison in the standalone pack. The footprint check similarly verifies the live player capsule when available. The clearance and playable-scene physics use review fixtures rather than level-specific collision. The input check simulates all fallback movement keys and verifies cleanup and host-binding preservation.
