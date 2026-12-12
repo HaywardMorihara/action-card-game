@@ -85,3 +85,5 @@ GODOT_BIN=godot python3 tools/asset_review/check_draw_physics.py
 ```
 
 Set `GODOT_BIN` to the Godot 4.3 executable if it is not on `PATH`. The wrapper uses temporary XDG directories and treats engine errors as failures even if Godot returns exit code zero. It checks selection and pickup ordering, full and empty piles, CardGame detachment, and a real Lightning Strike and dropped pickup. It skips when the game world is absent, and fails when the world exists but the pickup scene is missing. It does not replace mouse/touch or level-transition playtesting.
+
+For a read-only comparison of literal game texture paths against decoded pack PNGs, run `python3 tools/asset_review/texture_inventory.py --check` in the full checkout. See [the texture inventory](TEXTURE_INVENTORY.md) for the mapping and its reachability, dynamic-reference and integration limits. This check skips in the standalone pack, which has no game sources.
