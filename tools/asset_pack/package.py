@@ -38,7 +38,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 '''
 README='''# ACG 16-pixel asset pack
 
-Open `project.godot` in Godot 4.3 Standard and run the project to inspect the independent showcase. The game itself is not included. The reusable images, Aseprite source copies, animation resources, TileSets, and detailed guide are in `assets/art/asset_packs/rpg_asset_pack_v2.0/`. Import the project before running the sample; use nearest-neighbor filtering and review collision, sorting, timing, interactions, and contrast in your own scenes.
+Open `project.godot` in Godot 4.3 Standard and run the project to inspect the independent showcase. To exercise the separate collision and interaction fixture, open `tools/asset_playground/AssetPlayground.tscn` and run the current scene. The game itself is not included. The reusable images, Aseprite source copies, animation resources, TileSets, and detailed guide are in `assets/art/asset_packs/rpg_asset_pack_v2.0/`. Import the project before running the sample; use nearest-neighbor filtering and review collision, sorting, timing, interactions, and contrast in your own scenes.
 
 `tools/asset_review/` provides a validator and an offline gallery generator; `sheets.html` is a generated interactive gallery for this snapshot. `scripts/` contains the editable builders and checks. Python builders and gallery need Pillow. The supplied original archive's CC0 notice is in the pack's original README; new additions are separate repository work.
 
@@ -46,7 +46,7 @@ The documentation describes the full game's existing assets and open design. Lin
 '''
 
 def files():
-    for folder in (PACK,Path('tools/asset_review'),Path('tools/asset_showcase'),Path('tools/asset_pack')):
+    for folder in (PACK,Path('tools/asset_review'),Path('tools/asset_showcase'),Path('tools/asset_playground'),Path('tools/asset_pack')):
         for p in sorted((ROOT/folder).rglob('*')):
             if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc': yield p.relative_to(ROOT)
     yield from DOCS

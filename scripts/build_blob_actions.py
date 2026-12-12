@@ -120,3 +120,8 @@ for kind,(count,speed,durations,loop) in animations.items():
         lines += ['],', f'"loop": {str(loop).lower()},', f'"name": &"{kind}_{direction}",', f'"speed": {speed}.0', '},']
 lines += [']', '']
 (OUT/'blob_sprite_frames.tres').write_text('\n'.join(lines))
+# Optional white shadow mask; tint black at half opacity and place under actor.
+shadow=Image.new('RGBA',(16,16));d=ImageDraw.Draw(shadow)
+d.rectangle((2,14,13,14),fill=C['white'])
+d.rectangle((3,15,12,15),fill=C['white'])
+shadow.save(OUT/'blob_action_shadow.png')

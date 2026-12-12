@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +21,56 @@ PALETTE = {tuple(bytes.fromhex(s)) for s in (
     'e4a672', 'b86f50', '743f39', '3f2832', '9e2835', 'e53b44',
     'fb922b', 'ffe762', '63c64d', '327345', '193d3f', '4f6781',
     'afbfd2', 'ffffff', '2ce8f4', '0484d1')}
+
+def documented_dimensions(relative_path: str):
+    """Return the fixed size for the pack's intentionally non-16px sheets."""
+    if relative_path == 'cards/card_template_60x84.png':
+        return (120, 84)
+    if relative_path.startswith('cards/') and relative_path.endswith('.png'):
+        return (54, 58)
+    if relative_path in ('characters/player_cast.png', 'characters/player_hit.png'):
+        return (72, 72)  # four 18px padded frames in four direction rows
+    if relative_path == 'characters/player_action_shadow.png':
+        return (18, 18)  # separate shadow for the padded player cell
+    return None
+
+def default_frame_size(relative_path: str, width: int, height: int):
+    """Pick a useful first slice; the gallery still permits manual changes."""
+    if relative_path == 'cards/card_template_60x84.png':
+        return (60, 84)
+    if relative_path.startswith('cards/'):
+        return (54, 58)
+    if relative_path in ('characters/player_cast.png', 'characters/player_hit.png',
+                         'characters/player_action_shadow.png'):
+        return (18, 18)
+    if relative_path.startswith('boss/'):
+        return (80, 80)
+    if relative_path == 'card_frames.png':
+        return (32, 48)
+    if relative_path == 'card_effects/dark_hole_core.png':
+        return (32, 32)
+    if relative_path.startswith('ui/panel_'):
+        return (48, 48)
+    if relative_path == 'architecture/composition_example.png':
+        return (width, height)
+    if width % 16 or height % 16:
+        return (width, height)
+    return (16, 16)
+
+def import_metadata_issue(path: Path, pack: Path):
+    """Check source binding when a Godot project root can be identified."""
+    metadata = path.with_name(path.name + '.import')
+    if not metadata.is_file():
+        return None  # Missing files are reported separately.
+    project = next((parent for parent in (pack.resolve(), *pack.resolve().parents)
+                    if (parent / 'project.godot').is_file()), None)
+    if project is None:
+        return None  # A standalone image directory has no res:// root to compare.
+    expected = path.resolve().relative_to(project).as_posix()
+    match = re.search(r'^source_file="res://([^"]+)"\s*$', metadata.read_text(encoding='utf-8'), re.MULTILINE)
+    if not match or match.group(1) != expected:
+        return f'Godot import source does not match res://{expected}'
+    return None
 
 
 def discover(pack: Path):
@@ -39,16 +90,20 @@ def inspect(path: Path, pack: Path):
     colors = set(pixels)
     opaque = {rgba[:3] for rgba in colors if rgba[3] == 255}
     alpha = {rgba[3] for rgba in colors}
+    cell_width, cell_height = default_frame_size(path.relative_to(pack).as_posix(), image.width, image.height)
     return {
         'path': path.relative_to(pack).as_posix(),
         'width': image.width,
         'height': image.height,
+        'cell_width': cell_width,
+        'cell_height': cell_height,
         'colors': len(opaque),
         'transparent': 0 in alpha,
         'partial_alpha': sorted(alpha - {0, 255}),
         'off_palette': sorted('#%02x%02x%02x' % rgb for rgb in opaque - PALETTE),
         'empty': alpha == {0},
         'import_exists': path.with_name(path.name + '.import').is_file(),
+        'import_issue': import_metadata_issue(path, pack),
     }
 
 
@@ -69,7 +124,12 @@ def validate(args):
             issues.append('colors outside Endesga 16: ' + ', '.join(item['off_palette']))
         if item['empty']:
             issues.append('entire sheet is transparent')
-        if item['width'] % 16 or item['height'] % 16:
+        if item['import_issue']:
+            issues.append(item['import_issue'])
+        expected_size = documented_dimensions(item['path'])
+        if expected_size and (item['width'], item['height']) != expected_size:
+            issues.append(f'dimensions {item["width"]}x{item["height"]}; expected {expected_size[0]}x{expected_size[1]}')
+        elif expected_size is None and (item['width'] % 16 or item['height'] % 16):
             print(f"WARN {item['path']}: dimensions {item['width']}x{item['height']} do not align to a 16-pixel grid; check intended layout")
             warnings += 1
         for issue in issues:
@@ -121,7 +181,7 @@ const number=id=>Math.max(0,Math.floor(Number(el(id).value)||0));
 function geometry(){let w=Math.max(1,number('fw')), h=Math.max(1,number('fh')), m=number('margin'), s=number('spacing'); let cols=Math.max(0,Math.floor((image.width-2*m+s)/(w+s))),rows=Math.max(0,Math.floor((image.height-2*m+s)/(h+s)));return {w,h,m,s,cols,rows,total:cols*rows}}
 function draw(){if(!image.complete||!image.naturalWidth)return; const g=geometry();let i=number('index'); el('index').max=Math.max(0,g.total-1);el('end').max=Math.max(0,g.total-1); i=Math.min(i,Math.max(0,g.total-1));el('index').value=i;frame.width=g.w;frame.height=g.h;let scale=Math.min(12,192/Math.max(g.w,g.h));frame.style.width=(g.w*scale)+'px';frame.style.height=(g.h*scale)+'px';let c=frame.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,g.w,g.h);if(g.total){let x=g.m+(i%g.cols)*(g.w+g.s),y=g.m+Math.floor(i/g.cols)*(g.h+g.s);c.drawImage(image,x,y,g.w,g.h,0,0,g.w,g.h);el('frameinfo').textContent=`Frame ${i} of ${g.total-1}; source (${x}, ${y}), ${g.w} × ${g.h} pixels.`}else el('frameinfo').textContent='No complete frame fits these dimensions.';}
 function stop(){playing=false;clearInterval(timer);timer=null;el('play').textContent='Play'}
-function select(i){stop(); current=i; const a=assets[i];let token=++loadToken;el('name').textContent=a.path;el('meta').textContent=`${a.width} × ${a.height} pixels · ${a.colors} opaque colors · ${a.transparent?'has transparency':'opaque'} · ${a.import_exists?'Godot import metadata present':'Godot import metadata missing'}`;el('issues').textContent=[a.off_palette.length?'Outside palette: '+a.off_palette.join(', '):'',a.partial_alpha.length?'Contains partial alpha':'',a.empty?'Sheet is empty':''].filter(Boolean).join(' · ');let single=(a.width%16!==0||a.height%16!==0);el('fw').value=single?a.width:(a.path.endsWith('card_frames.png')?32:16);el('fh').value=single?a.height:(a.path.endsWith('card_frames.png')?48:16);el('margin').value=0;el('spacing').value=0;el('index').value=0;const next=new Image();next.onload=()=>{if(token!==loadToken)return;image=next;sheet.width=image.width;sheet.height=image.height;sheet.style.width=(image.width*4)+'px';sheet.style.maxWidth='none';sheet.style.height=(image.height*4)+'px';let c=sheet.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,image.width,image.height);c.drawImage(image,0,0);const g=geometry();el('end').value=Math.max(0,g.total-1);draw()};next.src=a.data;renderList()}
+function select(i){stop(); current=i; const a=assets[i];let token=++loadToken;el('name').textContent=a.path;el('meta').textContent=`${a.width} × ${a.height} pixels · ${a.colors} opaque colors · ${a.transparent?'has transparency':'opaque'} · ${a.import_exists?'Godot import metadata present':'Godot import metadata missing'}`;el('issues').textContent=[a.off_palette.length?'Outside palette: '+a.off_palette.join(', '):'',a.partial_alpha.length?'Contains partial alpha':'',a.empty?'Sheet is empty':'',a.import_issue||''].filter(Boolean).join(' · ');el('fw').value=a.cell_width;el('fh').value=a.cell_height;el('margin').value=0;el('spacing').value=0;el('index').value=0;const next=new Image();next.onload=()=>{if(token!==loadToken)return;image=next;sheet.width=image.width;sheet.height=image.height;sheet.style.width=(image.width*4)+'px';sheet.style.maxWidth='none';sheet.style.height=(image.height*4)+'px';let c=sheet.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,image.width,image.height);c.drawImage(image,0,0);const g=geometry();el('end').value=Math.max(0,g.cols-1);draw()};next.src=a.data;renderList()}
 function renderList(){const q=el('filter').value.toLowerCase();list.replaceChildren();assets.forEach((a,i)=>{if(!a.path.toLowerCase().includes(q))return;let b=document.createElement('button');b.type='button';b.textContent=a.path;b.setAttribute('aria-current',String(i===current));b.onclick=()=>select(i);list.appendChild(b)})}
 for(const id of ['fw','fh','margin','spacing','index','end'])el(id).addEventListener('input',()=>{stop();draw()});el('filter').addEventListener('input',renderList);el('bg').addEventListener('change',()=>{el('sheetbox').style.background=el('bg').value;el('framebox').style.background=el('bg').value});el('play').onclick=()=>{if(playing){stop();return}const g=geometry();if(!g.total)return;let start=number('index'),end=Math.min(number('end'),g.total-1);if(end<start)end=start;playing=true;el('play').textContent='Stop';timer=setInterval(()=>{let i=number('index');el('index').value=i>=end?start:i+1;draw()},Math.max(20,number('ms')))};select(0);
 </script></body></html>'''

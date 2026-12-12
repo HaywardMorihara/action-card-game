@@ -41,6 +41,36 @@ class AssetReviewTests(unittest.TestCase):
         (self.root / 'single.png.import').write_text('placeholder', encoding='utf-8')
         self.assertEqual(self.run_tool('validate', '--require-imports').returncode, 0)
 
+    def test_documented_card_and_player_sizes_are_enforced(self):
+        cards = self.root / 'cards'
+        characters = self.root / 'characters'
+        cards.mkdir()
+        characters.mkdir()
+        for path, size in ((cards / 'fireball.png', (54, 58)),
+                           (cards / 'card_template_60x84.png', (120, 84)),
+                           (characters / 'player_cast.png', (72, 72))):
+            Image.new('RGBA', size, (99, 198, 77, 255)).save(path)
+        result = self.run_tool('validate')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn('do not align', result.stdout)
+        Image.new('RGBA', (53, 58), (99, 198, 77, 255)).save(cards / 'fireball.png')
+        result = self.run_tool('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('expected 54x58', result.stdout)
+
+    def test_project_import_metadata_must_bind_to_the_actual_image(self):
+        (self.root / 'project.godot').write_text('config_version=5\n', encoding='utf-8')
+        image = self.root / 'sample.png'
+        Image.new('RGBA', (16, 16), (99, 198, 77, 255)).save(image)
+        metadata = self.root / 'sample.png.import'
+        metadata.write_text('[deps]\nsource_file="res://wrong.png"\n', encoding='utf-8')
+        result = self.run_tool('validate', '--require-imports')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('does not match res://sample.png', result.stdout)
+        metadata.write_text('[deps]\nsource_file="res://sample.png"\n', encoding='utf-8')
+        result = self.run_tool('validate', '--require-imports')
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_gallery_embeds_image_and_escapes_script_terminator(self):
         Image.new('RGBA', (16, 16), (99, 198, 77, 255)).save(self.root / 'a<.png')
         output = self.root.parent / 'review.html'
@@ -53,6 +83,29 @@ class AssetReviewTests(unittest.TestCase):
         item = json.loads(payload)[0]
         self.assertEqual(item['path'], 'a<.png')
         self.assertTrue(item['data'].startswith('data:image/png;base64,'))
+
+    def test_gallery_defaults_to_documented_frame_sizes(self):
+        samples = {
+            'cards/fireball.png': ((54, 58), (54, 58)),
+            'cards/card_template_60x84.png': ((120, 84), (60, 84)),
+            'characters/player_cast.png': ((72, 72), (18, 18)),
+            'boss/boss_attack.png': ((400, 80), (80, 80)),
+            'card_effects/dark_hole_core.png': ((128, 32), (32, 32)),
+            'terrain/grass_earth.png': ((128, 384), (16, 16)),
+        }
+        for path, (size, _) in samples.items():
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            Image.new('RGBA', size, (99, 198, 77, 255)).save(target)
+        output = self.root.parent / 'slices.html'
+        self.addCleanup(lambda: output.unlink(missing_ok=True))
+        result = self.run_tool('gallery', str(output))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        html = output.read_text(encoding='utf-8')
+        payload = re.search(r'<script type="application/json" id="assets">(.*?)</script>', html).group(1)
+        items = {item['path']: item for item in json.loads(payload)}
+        for path, (_, expected) in samples.items():
+            self.assertEqual((items[path]['cell_width'], items[path]['cell_height']), expected, path)
 
 
 if __name__ == '__main__':

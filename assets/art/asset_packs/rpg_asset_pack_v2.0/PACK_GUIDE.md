@@ -1,8 +1,19 @@
 # RPG asset pack and 16-pixel expansion
 
-The original v2.0 archive files are preserved in their original folders. The separate `expansion/`, `source/`, and `fonts/` folders were added in this repository. See its [README](README.md) for its CC0 notice and original author. The same original sprites also exist alongside scenes under `world/`; changing this copy will not change those scenes. The expansion is new work made for this repository. It is a starting library, not a claim that every future character, area, animation or card has been designed. No game scenes have been rewired to use it.
+The original v2.0 archive files are preserved in their original folders. The separate `expansion/`, `source/`, `game_layouts/`, and `fonts/` folders were added in this repository. See its [README](README.md) for its CC0 notice and original author. Related sprites also exist alongside scenes under `world/`, but some have different pixel layouts despite sharing a name. Do not replace game textures by filename without checking dimensions, frames, and atlas coordinates; changing this pack copy will not change those scenes. The expansion is new work made for this repository. It is a starting library, not a claim that every future character, area, animation or card has been designed. No game scenes have been rewired to use it.
 
 All expansion PNGs have transparent backgrounds where appropriate and use only the 16 colors in [the style guide](../../../../docs/art-style.md), with no antialiasing. Grid cells are 16 × 16 pixels unless stated otherwise. Coordinates and frame numbers below are zero-based, left to right. Godot's project default uses nearest-neighbor filtering. Set sprite frame regions or atlas tiles explicitly; do not scale the source image with a smoothing filter.
+
+## Original archive versus current game layouts
+
+Do not replace a game texture based on its filename alone. Two known same-name assets differ in dimensions:
+
+| Asset | Supplied archive | Current game | Pack option |
+| --- | --- | --- | --- |
+| Autumn grass/pathway | 944 × 16 strip | 128 × 128 atlas | Use [the reconstructed game layout](game_layouts/README.md) when the existing game TileSet is required. The historical strip is unchanged. |
+| Autumn leaves | 8 × 4 | 8 × 8 | The original strip is preserved; the later game asset is not included as a substitute. Check the particle consumer and rights before using it. |
+
+The original archive’s CC0 notice applies to the supplied archive. Later game files and repository source copies are separate; their terms were not established by that notice. The original archive also does not contain every image used by the current game, including the current ruins barriers and snowflake.
 
 ## Expansion sheets
 
@@ -21,7 +32,7 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 
 ## Further expansion and review
 
-[Editable original sources](source/README.md) collect matching Aseprite files from the game repository. The standalone showcase uses the game’s [Yoster Island font](fonts/yoster-island/README.md), with its own license.
+[Editable original sources](source/README.md) collect matching Aseprite files from the game repository. The [game-layout autumn atlas](game_layouts/README.md) is reconstructed from the supplied CC0 strip and matches the current game’s 128 × 128 layout. The standalone showcase uses the game’s [Yoster Island font](fonts/yoster-island/README.md), with its own license.
 
 - [Terrain](expansion/terrain/README.md): twelve eight-neighbor transition atlases, matching ground strips, mask mapping and a Godot lookup helper.
 - [Character animations](expansion/characters/README.md): directional blob actions, player actions and Rowan motion, with Godot `SpriteFrames` resources.
@@ -30,11 +41,11 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 - [Cards](expansion/cards/README.md): alternate 54 × 58 illustrations for all 14 registered card IDs and the existing 60 × 84 card template.
 - [UI](expansion/ui/README.md): panel states and a target reticle.
 - [Ambient loops](expansion/ambient/README.md): water, grass, leaves, snowfall and fireflies.
-- [Village architecture](expansion/architecture/README.md): modular roofs, walls, floors and furniture, with an assembled reference and [Godot TileSet](expansion/architecture/GODOT_TILESET.md).
+- [Village architecture](expansion/architecture/README.md): modular roofs, walls, floors and furniture, with an assembled reference, [Godot TileSet](expansion/architecture/GODOT_TILESET.md), and [assembly and collision guidance](expansion/architecture/ASSEMBLY_AND_COLLISION.md).
 - [Cave and ruin structures](expansion/structures/README.md): cliffs, stairs, entrances, walls, gates and paving, with a [Godot TileSet](expansion/structures/GODOT_TILESET.md).
 - [Card action feedback](expansion/card_effects/README.md): draw, recover, banish, ingredient mix, movement, vortex and rejection cues.
 
-Use the [asset review tool](../../../../tools/asset_review/README.md) to inspect sheets on different backgrounds, preview animation frames, and check palette and import metadata. The independent [Godot showcase](../../../../tools/asset_showcase/README.md) composes the terrain, props, blob and card art at the game viewport size. The [coverage inventory](../../../../docs/asset-coverage.md) maps assets to the actual game and tracks integration gaps; [review notes](../../../../docs/asset-review-notes.md) record the critique and revisions. New work remains separate from game scenes until reviewed in context.
+Use the [asset review tool](../../../../tools/asset_review/README.md) to inspect sheets on different backgrounds, preview animation frames, and check palette and import metadata. The independent [Godot showcase](../../../../tools/asset_showcase/README.md) composes the terrain, props, blob and card art at the game viewport size. A separate [playable acceptance scene](../../../../tools/asset_playground/README.md) exercises representative TileMaps, test collision and animations; its interaction and physics are fixtures rather than game implementation. The [coverage inventory](../../../../docs/asset-coverage.md) maps assets to the actual game and tracks integration gaps; [review notes](../../../../docs/asset-review-notes.md) record the critique and revisions. New work remains separate from game scenes until reviewed in context.
 
 ## What remains
 

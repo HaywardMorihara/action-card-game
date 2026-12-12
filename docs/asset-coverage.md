@@ -43,6 +43,8 @@ The pack also contains [alternate player, Rowan and blob action frames](../asset
 
 ## Areas and terrain
 
+The supplied autumn strip is 944 × 16, while the game uses a 128 × 128 layout; [a source-derived game-layout atlas](../assets/art/asset_packs/rpg_asset_pack_v2.0/game_layouts/README.md) now matches it. The supplied autumn leaves are 8 × 4 while the game leaves are 8 × 8. Treat these as distinct layouts, not interchangeable same-name files.
+
 The pack provides [eight-neighbor 47-mask terrain atlases](../assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/README.md) for twelve material pairs. They are not assigned to the existing area scenes.
 
 [AreaRegistry.gd](../world/areas/GlobalAreaRegistry.gd) lists the area IDs. The current New Game route includes [Mosswood Village](../world/areas/starting_area/StartingArea.tscn), [Mosswood Trail](../world/areas/first_level/FirstLevel.tscn), and [Grassland Ruins](../world/areas/prototype/PrototypeArea.tscn). These scenes use [OutdoorGrassAndPathwayTileSet.tres](../world/areas/tiles/OutdoorGrassAndPathwayTileSet.tres); the ruins also use [RuinsBarriers.tres](../world/areas/prototype/RuinsBarriers.tres). Existing houses, trees, signs, fences, bench and lamp are separate scenes under `world/`. The registered [demo](../world/areas/demo/DemoArea.tscn), [autumn](../world/areas/autumn/AutumnArea.tscn), and [Christmas](../world/areas/christmas/ChristmasArea.tscn) scenes have their own existing seasonal combinations. [InteriorTileSet.tres](../world/areas/tiles/InteriorTileSet.tres) supplies existing interior tiles.

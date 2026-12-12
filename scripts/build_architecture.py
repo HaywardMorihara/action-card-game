@@ -45,11 +45,11 @@ def facade(side,lower=False,kind='plain'):
   rect(d,(3,0,12,9),12);rect(d,(5,0,10,7),11);rect(d,(7,0,7,7),12)
   rect(d,(5,4,10,4),13);rect(d,(2,9,13,10),0)
  if kind=='door_top':
-  rect(d,(3,3,12,15),0);rect(d,(4,4,11,15),2);rect(d,(5,5,10,15),1)
-  rect(d,(5,6,10,7),0);rect(d,(6,8,9,12),11);rect(d,(7,9,8,11),12)
+  rect(d,(1,3,14,15),0);rect(d,(2,4,13,15),2);rect(d,(3,5,12,15),1)
+  rect(d,(4,6,11,7),0);rect(d,(6,8,9,12),11);rect(d,(7,9,8,11),12)
  if kind=='door_bottom':
-  rect(d,(3,0,12,13),0);rect(d,(4,0,11,12),2);rect(d,(5,0,10,11),1)
-  rect(d,(8,4,9,5),7);rect(d,(3,13,12,15),12)
+  rect(d,(1,0,14,13),0);rect(d,(2,0,13,12),2);rect(d,(3,0,12,11),1)
+  rect(d,(10,4,11,5),7);rect(d,(1,13,14,15),12)
  if kind=='sign':
   rect(d,(5,2,10,3),0);rect(d,(3,4,12,10),1);rect(d,(4,5,11,9),0)
   rect(d,(6,6,9,8),13);rect(d,(7,7,8,7),11)
@@ -79,9 +79,9 @@ def wall(side,kind='plain',lower=False):
  if kind=='window_bottom':
   rect(d,(4,0,11,4),12);rect(d,(5,0,10,3),15);rect(d,(7,0,7,3),13);rect(d,(3,5,12,6),0)
  if kind=='door_top':
-  rect(d,(4,3,11,15),0);rect(d,(5,4,10,15),1)
+  rect(d,(1,3,14,15),0);rect(d,(2,4,13,15),1)
  if kind=='door_bottom':
-  rect(d,(4,0,11,12),0);rect(d,(5,0,10,12),1);rect(d,(8,3,9,4),7);rect(d,(4,12,11,12),12)
+  rect(d,(1,0,14,12),0);rect(d,(2,0,13,12),1);rect(d,(10,3,11,4),7);rect(d,(1,12,14,15),12)
  return im
 
 def floor(typ,variant=0):

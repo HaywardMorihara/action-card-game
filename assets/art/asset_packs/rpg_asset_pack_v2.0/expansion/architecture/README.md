@@ -2,7 +2,7 @@
 
 These 16 × 16 grid pieces are source art for the original 16-pixel direction. They do not modify any of the current game's scenes or the 32-pixel Mosswood milestone. PNGs use Endesga 16 and full transparency for empty pixels; draw with nearest-neighbor filtering at integer scale. Coordinates below are **column, row**, zero-based. Empty cells are transparent. The sheets have no padding between cells.
 
-The included [Godot TileSet](GODOT_TILESET.md) exposes these cells with documented source IDs.
+The included [Godot TileSet](GODOT_TILESET.md) exposes these cells with documented source IDs. See [assembly and collision starting points](ASSEMBLY_AND_COLLISION.md) for doorway clearance, sort origins and suggested grounded footprints.
 
 ## Exterior (`exterior.png`, 9 × 3 cells)
 

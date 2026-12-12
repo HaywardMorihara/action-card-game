@@ -54,11 +54,11 @@ def player_pose(direction,action,phase):
     d.line((9,11,14,10),fill=C['E'],width=2);d.rectangle((14,9,16,10),fill=C['B'])
  elif action=='hit' and phase in (1,2):
   # Keep feet planted while the upper body recoils and settles.
-  upper=im.crop((0,0,18,14)); lower=im.crop((0,14,18,18))
+  upper=im.crop((0,0,18,13 if phase==1 else 14)); lower=im.crop((0,14,18,18))
   if phase==1:
    # A brief warm hair/sleeve flash, using palette colors only.
    px=upper.load()
-   for yy in range(14):
+   for yy in range(upper.height):
     for xx in range(18):
      if px[xx,yy] == C['A']: px[xx,yy]=C['F']
      elif px[xx,yy] == C['D']: px[xx,yy]=C['E']
@@ -233,3 +233,18 @@ def player_complete():
  lines += [']','']
  (OUT/'player_complete_frames.tres').write_text('\n'.join(lines))
 player_complete()
+
+# White palette mask for an optional independent action shadow. With a black
+# 50%-opacity modulate and the actor in front, it reproduces the original
+# neutral frames' baked floor shadows without partial alpha in this PNG.
+shadow=Image.new('RGBA',(18,18)); d=ImageDraw.Draw(shadow)
+d.point([(6,14),(11,14)],fill=C['H'])
+d.rectangle((4,15,13,16),fill=C['H'])
+d.rectangle((6,17,11,17),fill=C['H'])
+shadow.save(OUT/'player_action_shadow.png')
+# Rowan's original back-facing NPC likewise bakes a small half-opacity shadow.
+# This mask works with the separately rendered directional/talk/motion art.
+shadow=Image.new('RGBA',(16,16));d=ImageDraw.Draw(shadow)
+d.rectangle((5,14,10,14),fill=C['H'])
+d.rectangle((6,15,9,15),fill=C['H'])
+shadow.save(OUT/'rowan_shadow.png')

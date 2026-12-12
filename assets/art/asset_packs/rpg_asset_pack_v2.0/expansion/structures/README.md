@@ -1,6 +1,6 @@
 # Cave, cliff and ruin structures
 
-These transparent PNGs use the Endesga 16 palette and a 16 × 16 grid. Source patterns are in `scripts/build_structure_expansion.py`; regenerate with Python and Pillow, and run `python3 scripts/check_structure_expansion.py` to check dimensions, palette and modular joins. There is no antialiasing; display at an integer scale with nearest-neighbor filtering. Each 16px cell or whole prop is a source image region. The included [Godot TileSet](GODOT_TILESET.md) configures the visual atlas cells; it does not configure scenes or collision.
+These transparent PNGs use the Endesga 16 palette and a 16 × 16 grid. Source patterns are in `scripts/build_structure_expansion.py`; regenerate with Python and Pillow, and run `python3 scripts/check_structure_expansion.py` to check dimensions, palette and modular joins. There is no antialiasing; display at an integer scale with nearest-neighbor filtering. Each 16px cell or whole prop is a source image region. The included [Godot TileSet](GODOT_TILESET.md) configures the visual atlas cells; it does not configure scenes or collision. See [assembly and collision starting points](../architecture/ASSEMBLY_AND_COLLISION.md) for openings and suggested ground-contact footprints.
 
 | File | Dimensions | Layout and intended use |
 | --- | --- | --- |
