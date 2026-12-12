@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4]
+[gd_scene load_steps=12 format=4]
 
 [ext_resource type="PackedScene" path="res://world/areas/Area.tscn" id="1_area"]
 [ext_resource type="Script" path="res://world/areas/first_level/FirstLevel.gd" id="2_level"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://world/objects/trees/Tree1.tscn" id="5_tree"]
 [ext_resource type="PackedScene" path="res://world/objects/outdoor/SignPost.tscn" id="6_sign"]
 [ext_resource type="PackedScene" path="res://world/objects/outdoor/FenceHorizontal.tscn" id="7_fence"]
+[ext_resource type="StyleBoxFlat" path="res://ui/FieldPanel.tres" id="8_panel"]
 
 [sub_resource type="RectangleShape2D" id="HorizontalEdge"]
 size = Vector2(644, 16)
@@ -26,7 +27,7 @@ tile_map_data = PackedByteArray("AAD7//z/AQAEAAAAAAD8//z/AQAFAAAAAAD9//z/AQAGAAA
 tile_set = ExtResource("3_tiles")
 
 [node name="Player" parent="." index="2"]
-position = Vector2(76, 147)
+position = Vector2(564, 148)
 health = 3
 damage_cooldown = 1.0
 
@@ -192,15 +193,15 @@ position = Vector2(485, 203)
 position = Vector2(544, 88)
 
 [node name="Blob1" parent="Monsters" index="0" instance=ExtResource("4_blob")]
-position = Vector2(213, 143)
+position = Vector2(427, 143)
 default_speed = 32.0
 
 [node name="Blob2" parent="Monsters" index="1" instance=ExtResource("4_blob")]
-position = Vector2(366, 101)
+position = Vector2(343, 128)
 default_speed = 39.0
 
 [node name="Blob3" parent="Monsters" index="2" instance=ExtResource("4_blob")]
-position = Vector2(483, 170)
+position = Vector2(191, 170)
 default_speed = 45.0
 
 [node name="VillageExit" type="Area2D" parent="."]
@@ -212,13 +213,13 @@ collision_mask = 2
 shape = SubResource("ExitShape")
 
 [node name="Sign" type="Label" parent="VillageExit"]
-offset_left = -70.0
-offset_top = -37.0
-offset_right = 70.0
+offset_left = -55.0
+offset_top = -54.0
+offset_right = 55.0
+offset_bottom = -32.0
 mouse_filter = 2
-theme_override_colors/font_shadow_color = Color(0.05, 0.12, 0.05, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
+theme_type_variation = &"SmallText"
+theme_override_styles/normal = ExtResource("8_panel")
 text = "Village locked"
 horizontal_alignment = 1
 
@@ -228,9 +229,8 @@ horizontal_alignment = 1
 offset_left = 9.0
 offset_top = 6.0
 mouse_filter = 2
-theme_override_colors/font_shadow_color = Color(0.05, 0.12, 0.05, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
+theme_type_variation = &"SmallText"
+theme_override_styles/normal = ExtResource("8_panel")
 
 [node name="Refill" type="Button" parent="LevelHUD"]
 visible = false

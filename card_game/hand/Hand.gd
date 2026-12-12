@@ -102,6 +102,10 @@ func _rebalance():
 		var x_diff = - (hand_width / 2) + (hand_width / (num_cards_in_hand + 1)) * (i + 1);
 		new_pos.x += x_diff;
 		cards_in_hand[i].resting_position = Vector2(x_diff, 0);
+		# Keep the description between the discard and draw piles, even for outer cards.
+		var label: Label = cards_in_hand[i].card_description_label
+		var left: float = -hand_width / 2.0 - x_diff
+		label.position.x = roundf(clampf(-label.size.x / 2, left, left + hand_width - label.size.x))
 		if cards_in_hand[i] == touch_card and dragging:
 			continue
 		if cards_in_hand[i] == inspected_card:
@@ -206,6 +210,7 @@ func handle_touch(event: InputEvent) -> bool:
 		if not dragging and event.position.distance_to(touch_origin) >= DRAG_THRESHOLD:
 			_clear_inspection()
 			dragging = true
+			touch_card.set_drag_preview(true)
 			touch_card.z_index = 2
 		if dragging:
 			touch_card.global_position = get_canvas_transform().affine_inverse() * event.position
@@ -214,6 +219,7 @@ func handle_touch(event: InputEvent) -> bool:
 
 func cancel_touch() -> void:
 	if is_instance_valid(touch_card) and dragging:
+		touch_card.set_drag_preview(false)
 		_return_card(touch_card)
 	touch_card = null
 	touch_finger = -1
@@ -228,6 +234,7 @@ func _finish_touch(viewport_position: Vector2, canceled: bool) -> void:
 	dragging = false
 	if not is_instance_valid(card) or card.get_parent() != contents:
 		return
+	card.set_drag_preview(false)
 	if canceled:
 		_return_card(card)
 		_clear_inspection()

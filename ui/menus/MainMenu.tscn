@@ -71,6 +71,44 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Exit"
 
+[node name="Credits" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -45.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Artist" type="Label" parent="Credits"]
+layout_mode = 2
+theme_type_variation = &"SmallText"
+text = "Environment art by Schwarnhild"
+horizontal_alignment = 1
+
+[node name="Packs" type="HBoxContainer" parent="Credits"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Village" type="LinkButton" parent="Credits/Packs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "Summer Village"
+uri = "https://schwarnhild.itch.io/summer-village"
+
+[node name="Plains" type="LinkButton" parent="Credits/Packs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "Summer Plains"
+uri = "https://schwarnhild.itch.io/summer-plains-tileset-and-asset-pack-32x32-pixels"
+
 [connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

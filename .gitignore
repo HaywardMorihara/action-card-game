@@ -1,2 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
+
+# Schwarnhild's licensed sheets. Keep the adjacent Godot import settings.
+/assets/summer/*.png
+**/summer_village_v1.0*/
+**/summer_plains_v1.0*/
+summer_village*.zip
+summer_plains*.zip

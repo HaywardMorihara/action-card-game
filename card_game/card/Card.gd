@@ -11,10 +11,9 @@ signal move_finished
 
 @onready var card_image : Sprite2D = $CardImage as Sprite2D;
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D as CollisionShape2D;
-@onready var card_description_label : RichTextLabel = $CardDescription as RichTextLabel;
+@onready var card_description_label: Label = $CardDescription
 
 var animation_move_speed : float = 0.1
-var hover_scale : float = 2.0
 var hover_displacement : float = 16.0
 
 var resting_position: Vector2
@@ -24,8 +23,13 @@ var is_hovered_over := false
 var is_card_selected := false
 
 func _ready() -> void:
-	card_description_label.text = card_description;
-	card_description_label.hide();
+	card_description_label.text = card_description
+	# Measure before wrapping so short descriptions fit their contents.
+	var width := card_description_label.get_minimum_size().x
+	card_description_label.custom_minimum_size.x = minf(width, card_description_label.size.x)
+	card_description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_description_label.reset_size()
+	card_description_label.position.y = collision_shape.shape.get_rect().position.y - 5 - card_description_label.size.y
 
 func play():
 	assert(effect, "Card effect must be set in order to play it!")
@@ -76,13 +80,12 @@ func enable_hover() -> void:
 func hover() -> void:
 	if not position.is_equal_approx(resting_position):
 		return
-#	scale_to(hover_scale);
 	move_to_local_pos(resting_position + Vector2(0, -hover_displacement));
 	is_hovered_over = true;
-	_display_card_description();
+	card_description_label.show()
 
 func unhover() -> void:
-	_hide_card_description();
+	card_description_label.hide()
 	is_hovered_over = false;
 	move_to_local_pos(resting_position);
 
@@ -96,20 +99,30 @@ func _input(event):
 	if event.is_action_pressed("player_select"):
 		var hand := get_parent().get_parent() as Hand
 		if is_hovered_over and hand and hand.hand_enabled and not hand.touch_mode:
-			is_card_selected = true
-			scale_to(hover_scale);
+			_set_mouse_drag(true)
 	if event.is_action_released("player_select"):
 		if is_card_selected:
-			is_card_selected = false;
-			scale_to(1.0);
+			_set_mouse_drag(false)
 			if _overlaps_with_hand():
+				card_description_label.visible = is_hovered_over
 				move_to_local_pos(resting_position);
 			else:
 				play();
 
+func set_drag_preview(active: bool) -> void:
+	if active:
+		card_description_label.hide()
+	modulate.a = 0.7 if active else 1.0
+
+func _set_mouse_drag(active: bool) -> void:
+	is_card_selected = active
+	set_drag_preview(active)
+	# Preserve the original mouse drop tolerance without enlarging the artwork.
+	var target := Vector2(2, 2) if active else Vector2.ONE
+	create_tween().tween_property(collision_shape, "scale", target, animation_move_speed)
+
 func cancel_mouse_drag() -> void:
-	is_card_selected = false
-	scale_to(1.0)
+	_set_mouse_drag(false)
 	unhover()
 
 func _on_mouse_entered() -> void:
@@ -124,9 +137,3 @@ func _overlaps_with_hand() -> bool:
 		if oa is Hand:
 			return true;
 	return false
-
-func _display_card_description() -> void:
-	card_description_label.show();
-
-func _hide_card_description() -> void:
-	card_description_label.hide();

@@ -1,5 +1,6 @@
 extends Area
 
+const TrailEntrance := preload("res://world/areas/first_level/TrailEntrance.gd")
 const VILLAGE := "res://world/areas/starting_area/StartingArea.tscn"
 
 @onready var objective: Label = $LevelHUD/Objective
@@ -19,6 +20,7 @@ func _ready() -> void:
 	camera.limit_right = 708
 	camera.limit_top = -16
 	camera.limit_bottom = 292
+	TrailEntrance.new().arrange(self)
 	var monsters := $Monsters.get_children()
 	enemy_count = monsters.size()
 	enemies_remaining = enemy_count
@@ -59,10 +61,10 @@ func _on_monster_defeated() -> void:
 			_leave_for_village.call_deferred()
 
 func _update_objective() -> void:
-	var goal := "Blobs left %d" % enemies_remaining
+	var goal := "Blobs %d" % enemies_remaining
 	if enemies_remaining == 0:
-		goal = "Trail clear. Head east to the village."
-	objective.text = "Mosswood Trail   Health %d\n%s" % [player.health, goal]
+		goal = "Clear! Head east."
+	objective.text = "Mosswood Trail   •   Health %d   •   %s" % [player.health, goal]
 	if enemies_remaining == enemy_count:
 		objective.text += "\nDrag a card out, then aim."
 
