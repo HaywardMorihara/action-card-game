@@ -23,7 +23,7 @@ Action Card Game is a top-down pixel-art adventure made in Godot 4.3. Move in re
 
 ## Run locally
 
-Install **Godot 4.3 Standard**. To see the Mosswood review sample, install the Summer sheets below before importing the project. Open `project.godot` in the editor and press **F5**. To launch it from a terminal, run these commands in the repository root.
+Install **Godot 4.3 Standard**. To see the Mosswood route, install the Summer sheets below before importing the project. Open `project.godot` in the editor and press **F5**. To launch it from a terminal, run these commands in the repository root.
 
 ```sh
 godot --headless --path . --editor --import
@@ -34,7 +34,7 @@ On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-s
 
 ### Mosswood art setup
 
-The western crossing uses Schwarnhild’s standard 32×32 packs. Download [Summer Village](https://schwarnhild.itch.io/summer-village) and [Summer Plains](https://schwarnhild.itch.io/summer-plains-tileset-and-asset-pack-32x32-pixels). Keep both ZIPs outside the checkout. From the project root, use Python 3 to copy the eight required PNGs unchanged, then import them with Godot 4.3.
+Mosswood uses Schwarnhild’s standard 32×32 packs. Download [Summer Village](https://schwarnhild.itch.io/summer-village) and [Summer Plains](https://schwarnhild.itch.io/summer-plains-tileset-and-asset-pack-32x32-pixels). Keep both ZIPs outside the checkout. From the project root, use Python 3 to copy the eight required PNGs unchanged, then import them with Godot 4.3.
 
 ```sh
 python3 scripts/import_summer.py ~/Downloads/summer_village_v1.0.zip ~/Downloads/summer_plains_v1.0_standard.zip
@@ -43,7 +43,7 @@ godot --headless --path . --editor --import
 
 The licenses allow use in games and prohibit redistribution of the assets. See each pack page and its included license. Keep the archives, sheets, and exported game data out of Git. Only the Godot `.import` settings belong in `assets/summer/` under version control.
 
-[SummerRoad](world/areas/mosswood/SummerRoad.gd) builds the shared lane from the original atlas, using the gap in the fence as the origin. [StartingArea](world/areas/starting_area/StartingArea.gd) and [TrailEntrance](world/areas/first_level/TrailEntrance.gd) place scenery around the existing area transitions. Without all eight imported sheets, the game logs a warning and retains its original scenery. Check for the red market stall west of Rowan in **New Game** before exporting a visual review build.
+[SummerRoad](world/areas/mosswood/SummerRoad.gd) builds the shared lane from the original atlas, using the gap in the fence as the origin. [StartingArea](world/areas/starting_area/StartingArea.gd) and [MosswoodTrail](world/areas/first_level/MosswoodTrail.gd) place the market, woodland, river crossing and campsite around that lane. Without all eight imported sheets, the game logs a warning and retains its original scenery. Check for the red market stall west of Rowan in **New Game** before exporting a visual review build.
 
 ## Export and deploy the Web build
 

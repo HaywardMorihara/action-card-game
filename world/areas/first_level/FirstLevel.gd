@@ -1,6 +1,6 @@
 extends Area
 
-const TrailEntrance := preload("res://world/areas/first_level/TrailEntrance.gd")
+const MosswoodTrail := preload("res://world/areas/first_level/MosswoodTrail.gd")
 const VILLAGE := "res://world/areas/starting_area/StartingArea.tscn"
 
 @onready var objective: Label = $LevelHUD/Objective
@@ -20,7 +20,7 @@ func _ready() -> void:
 	camera.limit_right = 708
 	camera.limit_top = -16
 	camera.limit_bottom = 292
-	TrailEntrance.new().arrange(self)
+	MosswoodTrail.new().arrange(self)
 	var monsters := $Monsters.get_children()
 	enemy_count = monsters.size()
 	enemies_remaining = enemy_count
@@ -32,6 +32,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not leaving:
 		refill_button.visible = _can_refill()
+		var sign_right := exit_label.get_global_transform_with_canvas().origin.x + exit_label.size.x
+		exit_label.visible = sign_right <= get_viewport_rect().size.x
 
 func _can_refill() -> bool:
 	var card_game := GlobalAccess.card_game

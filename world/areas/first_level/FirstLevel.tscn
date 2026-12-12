@@ -201,7 +201,7 @@ position = Vector2(343, 128)
 default_speed = 39.0
 
 [node name="Blob3" parent="Monsters" index="2" instance=ExtResource("4_blob")]
-position = Vector2(191, 170)
+position = Vector2(216, 143)
 default_speed = 45.0
 
 [node name="VillageExit" type="Area2D" parent="."]
