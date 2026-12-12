@@ -107,6 +107,11 @@ class AssetReviewTests(unittest.TestCase):
             'area_feedback/thunderbolt_windup.png': ((804, 201), (201, 201)),
             'area_feedback/dark_hole_pull.png': ((235, 235), (235, 235)),
             'area_feedback/dark_hole_core_range.png': ((51, 51), (51, 51)),
+            'dark_hole_visual/arms.png': ((1656, 207), (207, 207)),
+            'dark_hole_visual/core.png': ((51, 51), (51, 51)),
+            'strike/bolt.png': ((195, 105), (65, 105)),
+            'strike/impact.png': ((102, 17), (17, 17)),
+            'strike/pulse_100.png': ((1206, 201), (201, 201)),
         }
         for path, (size, _) in samples.items():
             target = self.root / path
@@ -137,6 +142,41 @@ class AssetReviewTests(unittest.TestCase):
         result = self.run_tool('validate')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('expected 804x201', result.stdout)
+
+    def test_dark_hole_visual_dimensions_are_enforced(self):
+        area = self.root / 'dark_hole_visual'
+        area.mkdir()
+        Image.new('RGBA', (1656, 207), (99, 198, 77, 255)).save(area / 'arms.png')
+        Image.new('RGBA', (51, 51), (99, 198, 77, 255)).save(area / 'core.png')
+        result = self.run_tool('validate')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn('do not align', result.stdout)
+        Image.new('RGBA', (1655, 207), (99, 198, 77, 255)).save(area / 'arms.png')
+        result = self.run_tool('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('expected 1656x207', result.stdout)
+        Image.new('RGBA', (1656, 207), (99, 198, 77, 255)).save(area / 'arms.png')
+        Image.new('RGBA', (50, 51), (99, 198, 77, 255)).save(area / 'core.png')
+        result = self.run_tool('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('expected 51x51', result.stdout)
+
+    def test_strike_dimensions_are_enforced(self):
+        area = self.root / 'strike'
+        area.mkdir()
+        sizes = {'bolt.png': (195, 105), 'impact.png': (102, 17),
+                 'pulse_100.png': (1206, 201)}
+        for name, size in sizes.items():
+            Image.new('RGBA', size, (99, 198, 77, 255)).save(area / name)
+        result = self.run_tool('validate')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn('do not align', result.stdout)
+        for name, (width, height) in sizes.items():
+            Image.new('RGBA', (width - 1, height), (99, 198, 77, 255)).save(area / name)
+            result = self.run_tool('validate')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(f'expected {width}x{height}', result.stdout)
+            Image.new('RGBA', (width, height), (99, 198, 77, 255)).save(area / name)
 
 
 if __name__ == '__main__':

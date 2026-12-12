@@ -28,6 +28,11 @@ def documented_dimensions(relative_path: str):
         'area_feedback/thunderbolt_windup.png': (804, 201),
         'area_feedback/dark_hole_pull.png': (235, 235),
         'area_feedback/dark_hole_core_range.png': (51, 51),
+        'dark_hole_visual/arms.png': (1656, 207),
+        'dark_hole_visual/core.png': (51, 51),
+        'strike/bolt.png': (195, 105),
+        'strike/impact.png': (102, 17),
+        'strike/pulse_100.png': (1206, 201),
     }
     if relative_path in area_sizes:
         return area_sizes[relative_path]
@@ -54,6 +59,11 @@ def default_frame_size(relative_path: str, width: int, height: int):
         'area_feedback/thunderbolt_windup.png': (201, 201),
         'area_feedback/dark_hole_pull.png': (235, 235),
         'area_feedback/dark_hole_core_range.png': (51, 51),
+        'dark_hole_visual/arms.png': (207, 207),
+        'dark_hole_visual/core.png': (51, 51),
+        'strike/bolt.png': (65, 105),
+        'strike/impact.png': (17, 17),
+        'strike/pulse_100.png': (201, 201),
     }
     if relative_path in area_cells:
         return area_cells[relative_path]
