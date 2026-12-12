@@ -5,4 +5,4 @@
 [node name="Pickup" type="Area2D" groups=["pickups"]]
 script = ExtResource("1_03p4d")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered" flags=1]
