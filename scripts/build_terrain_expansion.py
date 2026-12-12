@@ -74,6 +74,10 @@ def verify_edges():
 # noise. Each triplet is (x offset, y offset, palette index). The muted marks
 # evoke blades, pebbles and ripples while leaving generous quiet space.
 MOTIFS = {
+    9: [ [(0,0,8),(1,1,8),(1,2,8),(2,0,8)],
+         [(0,1,10),(1,1,8),(2,0,8)] ],
+    5: [ [(0,1,6),(1,1,6),(2,1,6),(3,1,6),(4,0,7),(5,0,7),(2,2,4)],
+         [(0,1,4),(1,0,6),(2,0,6),(3,0,6),(4,1,6),(5,1,7)] ],
     8: [ [(0,0,9),(1,1,9),(1,2,9),(2,0,9)],
          [(0,0,9),(0,1,9),(1,2,9),(2,1,9)],
          [(0,0,9),(0,1,9),(1,1,9),(2,0,9)],
@@ -122,7 +126,7 @@ def paint_edge_clump(im, occupancy, material, rng):
     if not candidates:
         return
     x,y=rng.choice(candidates)
-    accent={8:9, 6:1, 13:12, 10:9, 15:14}[material]
+    accent={8:9, 9:8, 5:6, 6:1, 13:12, 10:9, 15:14}[material]
     px=im.load(); px[x,y]=RGB[accent]
     for dx,dy in rng.sample([(1,0),(-1,0),(0,1),(0,-1)],4):
         xx,yy=x+dx,y+dy
@@ -130,14 +134,28 @@ def paint_edge_clump(im, occupancy, material, rng):
             px[xx,yy]=RGB[accent]
             break
 
-def draw(mask, foreground, background, fg_accents, bg_accents, salt):
+def paint_molten(im, occupancy, rng):
+    # Red crust and yellow highlights cross a brighter orange pool. Keep the
+    # material edge uniform and all marks within the occupied lava region.
+    motifs=[[(0,0,5),(1,0,5),(2,0,5),(3,1,7),(4,1,7)],
+            [(0,1,4),(1,1,5),(2,1,5),(3,0,7),(4,0,7)]]
+    for _ in range(3):
+        x,y=rng.randint(2,9),rng.randint(2,11)
+        motif=rng.choice(motifs)
+        if all(occupancy[y+dy][x+dx] for dx,dy,_ in motif):
+            for dx,dy,color in motif: im.putpixel((x+dx,y+dy),RGB[color])
+
+def draw(mask, foreground, background, fg_accents, bg_accents, salt, molten=False):
     s=shape(mask)
     im=Image.new('RGBA',(16,16),RGB[background]); px=im.load()
     for y in range(16):
         for x in range(16):
             if s[y][x]: px[x,y]=RGB[foreground]
     rng=random.Random(salt*1000+mask)
-    if mask == 255:
+    if molten:
+        paint_molten(im,s,rng)
+        paint_edge_clump(im,s,foreground,rng)
+    elif mask == 255:
         if salt % 4 in (0,2):
             paint_motifs(im,s,foreground,True,rng,force=True,motif_index=salt//2)
     else:
@@ -156,6 +174,11 @@ PAIRS={
     'cave_stone': (10,11,[9],[12]),
     'water_sand': (15,7,[14],[0]),
     'water_stone': (15,11,[14],[12]),
+    'forest_earth': (9,0,[8],[1]),
+    'marsh_water': (9,10,[8],[11]),
+    'water_grass': (15,8,[14],[9]),
+    'snow_stone': (13,11,[12,14],[12]),
+    'lava_cave': (6,10,[5,7],[9,11]),
 }
 
 def build():
@@ -165,13 +188,15 @@ def build():
         atlas=Image.new('RGBA',(128,384),(0,0,0,0))
         for variant in range(4):
             for i,mask in enumerate(MASKS):
-                atlas.paste(draw(mask,fg,bg,fa,ba,index*4+variant+1),((i%8)*16,(variant*6+i//8)*16))
+                atlas.paste(draw(mask,fg,bg,fa,ba,index*4+variant+1,name=='lava_cave'),((i%8)*16,(variant*6+i//8)*16))
         atlas.save(OUT/(name+'.png'))
     materials = {
         'grass': (8, [9]), 'earth': (0, [1]),
         'autumn': (6, [1, 7]), 'snow': (13, [12, 14]),
         'stone': (11, [12]), 'cave': (10, [9]),
         'water': (15, [14]), 'sand': (7, [0]),
+        'forest': (9, [8,10]), 'lava': (6, [5,7]),
+        'marshwater': (10, [11]),
     }
     for j, (name, (color, accents)) in enumerate(materials.items()):
         variants=Image.new('RGBA',(64,16),(0,0,0,0))
@@ -179,8 +204,10 @@ def build():
             tile=Image.new('RGBA',(16,16),RGB[color]); px=tile.load()
             rng=random.Random(17000+j*23+i)
             occupancy=[[True]*16 for _ in range(16)]
-            if i >= 2:
+            if i >= 2 and name != 'lava':
                 paint_motifs(tile,occupancy,color,True,rng,force=True,motif_index=i)
+            if name == 'lava':
+                paint_molten(tile,occupancy,rng)
             variants.paste(tile,(i*16,0))
         variants.save(OUT/(name+'_ground.png'))
     meta={'cell_size':[16,16],'columns':8,'rows':24,'variant_count':4,'rows_per_variant':6,'bit_order':dict(zip(['N','NE','E','SE','S','SW','W','NW'],BITS)),

@@ -214,6 +214,11 @@
     "grass_stone",
     "cave_stone",
     "water_sand",
-    "water_stone"
+    "water_stone",
+    "forest_earth",
+    "marsh_water",
+    "water_grass",
+    "snow_stone",
+    "lava_cave"
   ]
 }

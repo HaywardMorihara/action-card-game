@@ -1,0 +1,21 @@
+# Cave, cliff and ruin structures
+
+These transparent PNGs use the Endesga 16 palette and a 16 × 16 grid. Source patterns are in `scripts/build_structure_expansion.py`; regenerate with Python and Pillow, and run `python3 scripts/check_structure_expansion.py` to check dimensions, palette and modular joins. There is no antialiasing; display at an integer scale with nearest-neighbor filtering. Each 16px cell or whole prop is a source image region. The included [Godot TileSet](GODOT_TILESET.md) configures the visual atlas cells; it does not configure scenes or collision.
+
+| File | Dimensions | Layout and intended use |
+| --- | --- | --- |
+| `cliff_grass.png`, `cliff_cave.png` and their `_alt1`, `_alt2` | 48 × 48 each | Nine 16 × 16 cells arranged as a 3 × 3 modular vertical face. Row 0 has the surface cap, row 1 is the repeating face, and row 2 meets lower ground. Columns 0 and 2 are the ends, column 1 repeats. Grass and dark cave versions differ in cap color. Each alternate has compatible joins and different sparse markings; mix individual cells to reduce repetition. |
+| `ruin_wall.png` and `_alt1`, `_alt2` | 48 × 48 each | Same 3 × 3 layout as the cliffs, with stone cap, repeating wall and base. The sheet depicts a wall seen from the south; it is not a full four-facing building kit. |
+| `ruin_stairs.png` | 48 × 48 | One fixed 3 × 3-cell stairway with a 40px-wide central tread and landings at y=0–3 and y=45–47. It spans a three-tile-tall face: align its top and bottom with the top and bottom of that face. Leave a passable route and connect elevation logic separately. |
+| `cave_entrance.png` | 48 × 48 | One fixed 3 × 3-cell entrance. Place over a matching cliff or wall with the threshold at y=47 and aligned to the lower ground; the artwork is transparent around the rock mass. The dark opening is 23px across at the threshold, enough for a 16px character when the collision opening is chosen accordingly. |
+| `ruin_gate.png` | 48 × 48 | One fixed 3 × 3-cell gate. The center is transparent so the route behind remains visible. Its two pillar feet are at y=43–46. |
+| `ruin_columns.png` | 32 × 32 | Two 16 × 32 sprites side by side: intact column at x=0, broken column at x=16. Anchor the bottom at the ground contact point. |
+| `ruin_floor.png` | 64 × 16 | Four interchangeable 16 × 16 paving cells. Cell 0 is plain; cells 1–3 have sparse worn marks. All outer edges share the same base color. |
+
+## Assembly
+
+For the three modular 3 × 3 sheets, make an atlas source for each color/variant and define all nine 16 × 16 cells. For an N × M rectangle, where N and M are at least 2, use column 0 for the left, 2 for the right, 1 between; use row 0 for the top, 2 for the bottom, 1 between. Mix the three matching variants per cell; they have identical material colors along every join. Compose the face first. Draw fixed entrances or stairs above it, with the entrance threshold and stair bottom at the face's bottom edge. The stair top must meet the upper ground. Place terrain and decorative sprites around the composition afterward. If the face is taller than 48px, use a stair asset sized for that rise or add intermediate landings; repeating this fixed stair vertically without an intervening landing is not a designed transition.
+
+A Godot setup can put each 3 × 3 image into a `TileSetAtlasSource` with 16 × 16 regions, then use the `[column, row]` described above as its atlas coordinate. Use separate sources for the variants. Fixed structures can be `Sprite2D` or `AtlasTexture` regions. Give them suitable y-sort origins and z-order for the intended level; draw actors in front of doorways at their ground contact point. Configure collision shapes, navigation, stair transitions, lighting and interaction areas in the scene. These PNGs do not implement entering a cave, changing elevation, or collision, and a visual opening alone does not make a route passable.
+
+The cave opening and stair width have been visually compared with the game's 16px player in an example three-tile-high cliff. Test the actual actor collision and camera in each level. Use the terrain transition sheets for walkable foreground, and use authored props and varied terrain cells for scene detail; the repeating face cells are deliberately quiet behind characters and cards.

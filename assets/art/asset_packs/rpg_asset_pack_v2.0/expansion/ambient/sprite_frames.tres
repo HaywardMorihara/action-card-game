@@ -1,0 +1,438 @@
+[gd_resource type="SpriteFrames" load_steps=55 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/water_loop.png" id="water_loop"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/marsh_reeds.png" id="marsh_reeds"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/grass_wind.png" id="grass_wind"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/autumn_leaves.png" id="autumn_leaves"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/snowfall.png" id="snowfall"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ambient/fireflies.png" id="fireflies"]
+
+[sub_resource type="AtlasTexture" id="water_loop_0"]
+atlas = ExtResource("water_loop")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_loop_1"]
+atlas = ExtResource("water_loop")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_loop_2"]
+atlas = ExtResource("water_loop")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_loop_3"]
+atlas = ExtResource("water_loop")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="marsh_reeds_0"]
+atlas = ExtResource("marsh_reeds")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="marsh_reeds_1"]
+atlas = ExtResource("marsh_reeds")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="marsh_reeds_2"]
+atlas = ExtResource("marsh_reeds")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="marsh_reeds_3"]
+atlas = ExtResource("marsh_reeds")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="grass_wind_0"]
+atlas = ExtResource("grass_wind")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="grass_wind_1"]
+atlas = ExtResource("grass_wind")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="grass_wind_2"]
+atlas = ExtResource("grass_wind")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="grass_wind_3"]
+atlas = ExtResource("grass_wind")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_0"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_1"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_2"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_3"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_4"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_5"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_6"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_7"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_8"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_9"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_10"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_11"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_12"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_13"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_14"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="autumn_leaves_15"]
+atlas = ExtResource("autumn_leaves")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_0"]
+atlas = ExtResource("snowfall")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_1"]
+atlas = ExtResource("snowfall")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_2"]
+atlas = ExtResource("snowfall")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_3"]
+atlas = ExtResource("snowfall")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_4"]
+atlas = ExtResource("snowfall")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_5"]
+atlas = ExtResource("snowfall")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_6"]
+atlas = ExtResource("snowfall")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_7"]
+atlas = ExtResource("snowfall")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_8"]
+atlas = ExtResource("snowfall")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_9"]
+atlas = ExtResource("snowfall")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_10"]
+atlas = ExtResource("snowfall")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_11"]
+atlas = ExtResource("snowfall")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_12"]
+atlas = ExtResource("snowfall")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_13"]
+atlas = ExtResource("snowfall")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_14"]
+atlas = ExtResource("snowfall")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="snowfall_15"]
+atlas = ExtResource("snowfall")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireflies_0"]
+atlas = ExtResource("fireflies")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireflies_1"]
+atlas = ExtResource("fireflies")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireflies_2"]
+atlas = ExtResource("fireflies")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireflies_3"]
+atlas = ExtResource("fireflies")
+region = Rect2(48, 0, 16, 16)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("water_loop_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_loop_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_loop_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_loop_3")
+},
+],
+"loop": true,
+"name": &"water_loop",
+"speed": 3.33333333333
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("marsh_reeds_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("marsh_reeds_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("marsh_reeds_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("marsh_reeds_3")
+},
+],
+"loop": true,
+"name": &"marsh_reeds",
+"speed": 4
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("grass_wind_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("grass_wind_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("grass_wind_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("grass_wind_3")
+},
+],
+"loop": true,
+"name": &"grass_wind",
+"speed": 5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_8")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_9")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_10")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_11")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_12")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_13")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_14")
+},
+{
+"duration": 1.0,
+"texture": SubResource("autumn_leaves_15")
+},
+],
+"loop": true,
+"name": &"autumn_leaves",
+"speed": 4
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_8")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_9")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_10")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_11")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_12")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_13")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_14")
+},
+{
+"duration": 1.0,
+"texture": SubResource("snowfall_15")
+},
+],
+"loop": true,
+"name": &"snowfall",
+"speed": 5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("fireflies_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireflies_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireflies_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireflies_3")
+},
+],
+"loop": true,
+"name": &"fireflies",
+"speed": 2.5
+},
+]

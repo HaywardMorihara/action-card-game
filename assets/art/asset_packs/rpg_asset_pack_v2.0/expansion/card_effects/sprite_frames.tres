@@ -1,0 +1,318 @@
+[gd_resource type="SpriteFrames" load_steps=40 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/card_draw.png" id="card_draw"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/card_recover.png" id="card_recover"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/card_banish.png" id="card_banish"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/ingredient_mix.png" id="ingredient_mix"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/speed_dust.png" id="speed_dust"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/dark_hole_core.png" id="dark_hole_core"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/card_effects/action_rejected.png" id="action_rejected"]
+
+[sub_resource type="AtlasTexture" id="card_draw_0"]
+atlas = ExtResource("card_draw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_draw_1"]
+atlas = ExtResource("card_draw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_draw_2"]
+atlas = ExtResource("card_draw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_draw_3"]
+atlas = ExtResource("card_draw")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_draw_4"]
+atlas = ExtResource("card_draw")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_recover_0"]
+atlas = ExtResource("card_recover")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_recover_1"]
+atlas = ExtResource("card_recover")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_recover_2"]
+atlas = ExtResource("card_recover")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_recover_3"]
+atlas = ExtResource("card_recover")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_recover_4"]
+atlas = ExtResource("card_recover")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_banish_0"]
+atlas = ExtResource("card_banish")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_banish_1"]
+atlas = ExtResource("card_banish")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_banish_2"]
+atlas = ExtResource("card_banish")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_banish_3"]
+atlas = ExtResource("card_banish")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="card_banish_4"]
+atlas = ExtResource("card_banish")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="ingredient_mix_0"]
+atlas = ExtResource("ingredient_mix")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="ingredient_mix_1"]
+atlas = ExtResource("ingredient_mix")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="ingredient_mix_2"]
+atlas = ExtResource("ingredient_mix")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="ingredient_mix_3"]
+atlas = ExtResource("ingredient_mix")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="ingredient_mix_4"]
+atlas = ExtResource("ingredient_mix")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="speed_dust_0"]
+atlas = ExtResource("speed_dust")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="speed_dust_1"]
+atlas = ExtResource("speed_dust")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="speed_dust_2"]
+atlas = ExtResource("speed_dust")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="speed_dust_3"]
+atlas = ExtResource("speed_dust")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="dark_hole_core_0"]
+atlas = ExtResource("dark_hole_core")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="dark_hole_core_1"]
+atlas = ExtResource("dark_hole_core")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="dark_hole_core_2"]
+atlas = ExtResource("dark_hole_core")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="dark_hole_core_3"]
+atlas = ExtResource("dark_hole_core")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="action_rejected_0"]
+atlas = ExtResource("action_rejected")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="action_rejected_1"]
+atlas = ExtResource("action_rejected")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="action_rejected_2"]
+atlas = ExtResource("action_rejected")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="action_rejected_3"]
+atlas = ExtResource("action_rejected")
+region = Rect2(48, 0, 16, 16)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("card_draw_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_draw_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_draw_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_draw_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_draw_4")
+},
+],
+"loop": false,
+"name": &"card_draw",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("card_recover_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_recover_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_recover_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_recover_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_recover_4")
+},
+],
+"loop": false,
+"name": &"card_recover",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("card_banish_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_banish_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_banish_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_banish_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("card_banish_4")
+},
+],
+"loop": false,
+"name": &"card_banish",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("ingredient_mix_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("ingredient_mix_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("ingredient_mix_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("ingredient_mix_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("ingredient_mix_4")
+},
+],
+"loop": false,
+"name": &"ingredient_mix",
+"speed": 8.33333333333
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("speed_dust_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("speed_dust_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("speed_dust_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("speed_dust_3")
+},
+],
+"loop": true,
+"name": &"speed_dust",
+"speed": 8.33333333333
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("dark_hole_core_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("dark_hole_core_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("dark_hole_core_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("dark_hole_core_3")
+},
+],
+"loop": true,
+"name": &"dark_hole_core",
+"speed": 6.66666666667
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("action_rejected_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("action_rejected_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("action_rejected_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("action_rejected_3")
+},
+],
+"loop": false,
+"name": &"action_rejected",
+"speed": 8.33333333333
+},
+]

@@ -1,9 +1,9 @@
 extends SceneTree
 
 func _initialize() -> void:
-	var base := "res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/characters/"
-	var paths := ["blob_sprite_frames.tres", "player_action_frames.tres", "rowan_talk_frames.tres"]
-	var totals := [20, 8, 4]
+	var base := "res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/"
+	var paths := ["characters/blob_sprite_frames.tres", "characters/player_action_frames.tres", "characters/rowan_talk_frames.tres", "characters/rowan_motion_frames.tres", "characters/player_complete_frames.tres", "boss/boss_blob_frames.tres"]
+	var totals := [20, 8, 4, 8, 17, 5]
 	var frame_count := 0
 	for i in range(paths.size()):
 		var frames := load(base + paths[i]) as SpriteFrames
@@ -18,5 +18,5 @@ func _initialize() -> void:
 				if frame == null or frame.atlas == null or frame.region.position.x < 0 or frame.region.position.y < 0 or frame.region.end.x > frame.atlas.get_width() or frame.region.end.y > frame.atlas.get_height():
 					push_error("Bad frame: " + animation); quit(1); return
 				frame_count += 1
-	print("PASS: 32 directional animations and ", frame_count, " in-bounds frames with positive timing")
+	print("PASS: 62 animations and ", frame_count, " in-bounds frames with positive timing")
 	quit(0)

@@ -13,10 +13,20 @@ Open the generated HTML file in a browser. It embeds the images, so it can be op
 
 These checks do not establish style quality, seam correctness, animation timing, collision, licensing, or in-game readability. Inspect the images in the gallery and in a real level at gameplay zoom; use the project-specific test and export process before release.
 
-After importing with Godot 4.3, also verify the directional SpriteFrames resources:
+After importing with Godot 4.3, also verify the character and boss SpriteFrames resources:
 
 ```sh
 godot --headless --path . --script res://tools/asset_review/test_animation_resources.gd
 ```
 
 This checks the animation counts, positive timing and atlas bounds; it does not judge whether the poses communicate their intended actions.
+
+For the other packaged resources, run:
+
+```sh
+godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/test_tilesets.gd
+godot --headless --path . --script res://scripts/check_modular_tilesets.gd
+godot --headless --path . --script res://scripts/verify_pack_spriteframes.gd
+```
+
+The terrain check covers all normalized masks and variations; the modular check covers configured architecture and structure cells; the SpriteFrames check compares names, bounds, timing, and loop settings with the manifest.

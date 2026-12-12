@@ -1,0 +1,535 @@
+[gd_resource type="SpriteFrames" load_steps=61 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/cache_open.png" id="cache_open"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/reward_draw.png" id="reward_draw"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/reward_heal.png" id="reward_heal"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/reward_new_card.png" id="reward_new_card"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/garden_states.png" id="garden_states"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/seal_states.png" id="seal_states"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/water_cast.png" id="water_cast"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/lightning_strike.png" id="lightning_strike"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/hit_impact.png" id="hit_impact"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/heal_glimmer.png" id="heal_glimmer"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/gameplay/attack_telegraph.png" id="attack_telegraph"]
+
+[sub_resource type="AtlasTexture" id="cache_closed_0"]
+atlas = ExtResource("cache_open")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_opening_0"]
+atlas = ExtResource("cache_open")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_opening_1"]
+atlas = ExtResource("cache_open")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_opening_2"]
+atlas = ExtResource("cache_open")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_opening_3"]
+atlas = ExtResource("cache_open")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_opening_4"]
+atlas = ExtResource("cache_open")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cache_open_0"]
+atlas = ExtResource("cache_open")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_draw_0"]
+atlas = ExtResource("reward_draw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_draw_1"]
+atlas = ExtResource("reward_draw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_draw_2"]
+atlas = ExtResource("reward_draw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_draw_3"]
+atlas = ExtResource("reward_draw")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_heal_0"]
+atlas = ExtResource("reward_heal")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_heal_1"]
+atlas = ExtResource("reward_heal")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_heal_2"]
+atlas = ExtResource("reward_heal")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_heal_3"]
+atlas = ExtResource("reward_heal")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_new_card_0"]
+atlas = ExtResource("reward_new_card")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_new_card_1"]
+atlas = ExtResource("reward_new_card")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_new_card_2"]
+atlas = ExtResource("reward_new_card")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="reward_new_card_3"]
+atlas = ExtResource("reward_new_card")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="garden_seed_0"]
+atlas = ExtResource("garden_states")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="garden_dry_sprout_0"]
+atlas = ExtResource("garden_states")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="garden_watered_sprout_0"]
+atlas = ExtResource("garden_states")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="garden_flower_0"]
+atlas = ExtResource("garden_states")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="seal_closed_0"]
+atlas = ExtResource("seal_states")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="seal_flash_0"]
+atlas = ExtResource("seal_states")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="seal_open_0"]
+atlas = ExtResource("seal_states")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_0"]
+atlas = ExtResource("water_cast")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_1"]
+atlas = ExtResource("water_cast")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_2"]
+atlas = ExtResource("water_cast")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_3"]
+atlas = ExtResource("water_cast")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_4"]
+atlas = ExtResource("water_cast")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="water_cast_5"]
+atlas = ExtResource("water_cast")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lightning_strike_0"]
+atlas = ExtResource("lightning_strike")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lightning_strike_1"]
+atlas = ExtResource("lightning_strike")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lightning_strike_2"]
+atlas = ExtResource("lightning_strike")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lightning_strike_3"]
+atlas = ExtResource("lightning_strike")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lightning_strike_4"]
+atlas = ExtResource("lightning_strike")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="hit_impact_0"]
+atlas = ExtResource("hit_impact")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="hit_impact_1"]
+atlas = ExtResource("hit_impact")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="hit_impact_2"]
+atlas = ExtResource("hit_impact")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="hit_impact_3"]
+atlas = ExtResource("hit_impact")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="heal_glimmer_0"]
+atlas = ExtResource("heal_glimmer")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="heal_glimmer_1"]
+atlas = ExtResource("heal_glimmer")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="heal_glimmer_2"]
+atlas = ExtResource("heal_glimmer")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="heal_glimmer_3"]
+atlas = ExtResource("heal_glimmer")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="attack_telegraph_0"]
+atlas = ExtResource("attack_telegraph")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="attack_telegraph_1"]
+atlas = ExtResource("attack_telegraph")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="attack_telegraph_2"]
+atlas = ExtResource("attack_telegraph")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="attack_telegraph_3"]
+atlas = ExtResource("attack_telegraph")
+region = Rect2(48, 0, 16, 16)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("cache_closed_0")
+},
+],
+"loop": false,
+"name": &"cache_closed",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("cache_opening_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("cache_opening_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("cache_opening_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("cache_opening_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("cache_opening_4")
+},
+],
+"loop": false,
+"name": &"cache_opening",
+"speed": 8.33333333333
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("cache_open_0")
+},
+],
+"loop": false,
+"name": &"cache_open",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("reward_draw_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_draw_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_draw_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_draw_3")
+},
+],
+"loop": true,
+"name": &"reward_draw",
+"speed": 5.55555555556
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("reward_heal_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_heal_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_heal_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_heal_3")
+},
+],
+"loop": true,
+"name": &"reward_heal",
+"speed": 5.55555555556
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("reward_new_card_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_new_card_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_new_card_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("reward_new_card_3")
+},
+],
+"loop": true,
+"name": &"reward_new_card",
+"speed": 5.55555555556
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("garden_seed_0")
+},
+],
+"loop": false,
+"name": &"garden_seed",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("garden_dry_sprout_0")
+},
+],
+"loop": false,
+"name": &"garden_dry_sprout",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("garden_watered_sprout_0")
+},
+],
+"loop": false,
+"name": &"garden_watered_sprout",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("garden_flower_0")
+},
+],
+"loop": false,
+"name": &"garden_flower",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("seal_closed_0")
+},
+],
+"loop": false,
+"name": &"seal_closed",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("seal_flash_0")
+},
+],
+"loop": false,
+"name": &"seal_flash",
+"speed": 6.66666666667
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("seal_open_0")
+},
+],
+"loop": false,
+"name": &"seal_open",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("water_cast_5")
+},
+],
+"loop": false,
+"name": &"water_cast",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("lightning_strike_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lightning_strike_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lightning_strike_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lightning_strike_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lightning_strike_4")
+},
+],
+"loop": false,
+"name": &"lightning_strike",
+"speed": 12.5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("hit_impact_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("hit_impact_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("hit_impact_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("hit_impact_3")
+},
+],
+"loop": false,
+"name": &"hit_impact",
+"speed": 12.5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("heal_glimmer_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("heal_glimmer_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("heal_glimmer_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("heal_glimmer_3")
+},
+],
+"loop": true,
+"name": &"heal_glimmer",
+"speed": 6.66666666667
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("attack_telegraph_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("attack_telegraph_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("attack_telegraph_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("attack_telegraph_3")
+},
+],
+"loop": true,
+"name": &"attack_telegraph",
+"speed": 8.33333333333
+},
+]

@@ -1,0 +1,434 @@
+{
+  "pack": "assets/art/asset_packs/rpg_asset_pack_v2.0/expansion",
+  "sets": {
+    "ui": [
+      {
+        "name": "target_reticle",
+        "sheet": "target_reticle",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.15,
+        "loop": true
+      }
+    ],
+    "ambient": [
+      {
+        "name": "water_loop",
+        "sheet": "water_loop",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.3,
+        "loop": true
+      },
+      {
+        "name": "marsh_reeds",
+        "sheet": "marsh_reeds",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.25,
+        "loop": true
+      },
+      {
+        "name": "grass_wind",
+        "sheet": "grass_wind",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.2,
+        "loop": true
+      },
+      {
+        "name": "autumn_leaves",
+        "sheet": "autumn_leaves",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "seconds": 0.25,
+        "loop": true
+      },
+      {
+        "name": "snowfall",
+        "sheet": "snowfall",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "seconds": 0.2,
+        "loop": true
+      },
+      {
+        "name": "fireflies",
+        "sheet": "fireflies",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.4,
+        "loop": true
+      }
+    ],
+    "card_effects": [
+      {
+        "name": "card_draw",
+        "sheet": "card_draw",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seconds": 0.1,
+        "loop": false
+      },
+      {
+        "name": "card_recover",
+        "sheet": "card_recover",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seconds": 0.1,
+        "loop": false
+      },
+      {
+        "name": "card_banish",
+        "sheet": "card_banish",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seconds": 0.1,
+        "loop": false
+      },
+      {
+        "name": "ingredient_mix",
+        "sheet": "ingredient_mix",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seconds": 0.12,
+        "loop": false
+      },
+      {
+        "name": "speed_dust",
+        "sheet": "speed_dust",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.12,
+        "loop": true
+      },
+      {
+        "name": "dark_hole_core",
+        "sheet": "dark_hole_core",
+        "size": 32,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.15,
+        "loop": true
+      },
+      {
+        "name": "action_rejected",
+        "sheet": "action_rejected",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.12,
+        "loop": false
+      }
+    ],
+    "gameplay": [
+      {
+        "name": "cache_closed",
+        "sheet": "cache_open",
+        "size": 16,
+        "indices": [
+          0
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "cache_opening",
+        "sheet": "cache_open",
+        "size": 16,
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "seconds": 0.12,
+        "loop": false
+      },
+      {
+        "name": "cache_open",
+        "sheet": "cache_open",
+        "size": 16,
+        "indices": [
+          5
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "reward_draw",
+        "sheet": "reward_draw",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.18,
+        "loop": true
+      },
+      {
+        "name": "reward_heal",
+        "sheet": "reward_heal",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.18,
+        "loop": true
+      },
+      {
+        "name": "reward_new_card",
+        "sheet": "reward_new_card",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.18,
+        "loop": true
+      },
+      {
+        "name": "garden_seed",
+        "sheet": "garden_states",
+        "size": 16,
+        "indices": [
+          0
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "garden_dry_sprout",
+        "sheet": "garden_states",
+        "size": 16,
+        "indices": [
+          1
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "garden_watered_sprout",
+        "sheet": "garden_states",
+        "size": 16,
+        "indices": [
+          2
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "garden_flower",
+        "sheet": "garden_states",
+        "size": 16,
+        "indices": [
+          3
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "seal_closed",
+        "sheet": "seal_states",
+        "size": 16,
+        "indices": [
+          0
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "seal_flash",
+        "sheet": "seal_states",
+        "size": 16,
+        "indices": [
+          1
+        ],
+        "seconds": 0.15,
+        "loop": false
+      },
+      {
+        "name": "seal_open",
+        "sheet": "seal_states",
+        "size": 16,
+        "indices": [
+          2
+        ],
+        "seconds": 1,
+        "loop": false
+      },
+      {
+        "name": "water_cast",
+        "sheet": "water_cast",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "seconds": 0.1,
+        "loop": false
+      },
+      {
+        "name": "lightning_strike",
+        "sheet": "lightning_strike",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seconds": 0.08,
+        "loop": false
+      },
+      {
+        "name": "hit_impact",
+        "sheet": "hit_impact",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.08,
+        "loop": false
+      },
+      {
+        "name": "heal_glimmer",
+        "sheet": "heal_glimmer",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.15,
+        "loop": true
+      },
+      {
+        "name": "attack_telegraph",
+        "sheet": "attack_telegraph",
+        "size": 16,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.12,
+        "loop": true
+      }
+    ]
+  }
+}

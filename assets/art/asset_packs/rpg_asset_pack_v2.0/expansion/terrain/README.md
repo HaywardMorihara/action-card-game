@@ -1,6 +1,6 @@
 # 16 × 16 terrain transitions
 
-Seven opaque 47-tile 8-neighbor atlases, plus matching four-variant ground rows, use the Endesga 16 palette. Each atlas is 128 × 384 pixels: 8 columns by 24 rows, with four 8 × 6 blocks of 16 × 16 cells. Each block contains the same 47 masks with a different texture variation. The eighth cell of each block’s final row (column 7, rows 5, 11, 17, 23) is transparent and unused. The file name is **foreground_background**: for `grass_earth.png`, grass is the connected terrain and earth is its surrounding material.
+Twelve opaque 47-tile 8-neighbor atlases, plus matching four-variant ground rows, use the Endesga 16 palette. Each atlas is 128 × 384 pixels: 8 columns by 24 rows, with four 8 × 6 blocks of 16 × 16 cells. Each block contains the same 47 masks with a different texture variation. The eighth cell of each block’s final row (column 7, rows 5, 11, 17, 23) is transparent and unused. The file name is **foreground_background**: for `grass_earth.png`, grass is the connected terrain and earth is its surrounding material.
 
 | Atlas | Foreground | Surrounding material | Typical use |
 | --- | --- | --- | --- |
@@ -11,6 +11,11 @@ Seven opaque 47-tile 8-neighbor atlases, plus matching four-variant ground rows,
 | `cave_stone.png` | dark cave floor | stone | cave recesses |
 | `water_sand.png` | water | sand | ponds and shores |
 | `water_stone.png` | water | stone | channels and pools |
+| `forest_earth.png` | deep green | earth | forest or jungle clearings |
+| `marsh_water.png` | deep green | dark marsh water | marsh islands; layer `../ambient/marsh_reeds.png` for reeds |
+| `water_grass.png` | water | grass | riverbanks and ponds |
+| `snow_stone.png` | snow | stone | mountain snow and ruins |
+| `lava_cave.png` | lava | dark cave | volcanic pools |
 
 The separate `*_ground.png` strips have four 16 × 16 variants of each material. They are opaque; use a background ground tile below or beside the transition atlas. For a water pool, place `water_sand` tiles for the water cells and fill other cells with `sand_ground`. The full foreground cell (mask 255) can be interspersed with the four water ground variants. Transition atlases are static; water has no animated waves or transparency, and collision remains the responsibility of the level.
 
@@ -36,6 +41,6 @@ for cell: Vector2i in region:
         $TileMapLayer.set_cell(cell, 1, Vector2i(variant, 0))
 ```
 
-Keep `cells` as the source of truth; when editing the map, recalculate the changed cell and its eight neighbors. Never pass background cells to the transition lookup. To regenerate the seven resource files after changing `atlas.json`, run `python3 assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/generate_tilesets.py`. Import the project in Godot 4.3, then run `godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/test_tilesets.gd` to check source IDs, tile counts, mask coverage, and a `TileMapLayer` cell round-trip.
+Keep `cells` as the source of truth; when editing the map, recalculate the changed cell and its eight neighbors. Never pass background cells to the transition lookup. To regenerate the twelve resource files after changing `atlas.json`, run `python3 assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/generate_tilesets.py`. Import the project in Godot 4.3, then run `godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/test_tilesets.gd` to check source IDs, tile counts, mask coverage, and a `TileMapLayer` cell round-trip.
 
-Rebuild with `python3 scripts/build_terrain_expansion.py` (requires Pillow). The builder exhaustively checks all 4,096 local occupancy patterns for matching foreground/background material along adjacent horizontal edges; the geometry is rotationally symmetric, so this also covers vertical edges. It checks geometry rather than gameplay collision or aesthetic composition. Review the tiles with characters and props at gameplay zoom before integrating them into a level.
+Rebuild with `python3 scripts/build_terrain_expansion.py` (requires Pillow). The builder exhaustively checks all 4,096 local occupancy patterns for matching foreground/background material along adjacent horizontal edges; the geometry is rotationally symmetric, so this also covers vertical edges. Run `python3 scripts/check_terrain_art.py` to check the actual atlas boundary colors, all masks, variants, and unused cells. These checks do not cover gameplay collision or aesthetic composition. Review the tiles with characters and props at gameplay zoom before integrating them into a level.

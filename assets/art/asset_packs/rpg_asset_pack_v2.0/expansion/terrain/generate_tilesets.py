@@ -18,6 +18,11 @@ BACKGROUNDS = {
     'cave_stone': 'stone',
     'water_sand': 'sand',
     'water_stone': 'stone',
+    'forest_earth': 'earth',
+    'marsh_water': 'marshwater',
+    'water_grass': 'grass',
+    'snow_stone': 'stone',
+    'lava_cave': 'cave',
 }
 
 

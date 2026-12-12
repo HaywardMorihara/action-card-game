@@ -3,7 +3,7 @@ extends SceneTree
 
 const PATH := "res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain/"
 const Terrain = preload(PATH + "TerrainAutotile.gd")
-const SETS := ["grass_earth", "autumn_earth", "snow_earth", "grass_stone", "cave_stone", "water_sand", "water_stone"]
+const SETS := ["grass_earth", "autumn_earth", "snow_earth", "grass_stone", "cave_stone", "water_sand", "water_stone", "forest_earth", "marsh_water", "water_grass", "snow_stone", "lava_cave"]
 
 
 func _initialize() -> void:
@@ -45,7 +45,7 @@ func _initialize() -> void:
 			_fail(asset_name + ": TileMapLayer cell round-trip failed")
 			return
 		layer.free()
-	print("PASS: seven TileSets, 188 transition cells + four ground cells each; all 256 masks and four variants resolve, with no collision/navigation.")
+	print("PASS: twelve TileSets, 188 transition cells + four ground cells each; all 256 masks and four variants resolve, with no collision/navigation.")
 	quit(0)
 
 

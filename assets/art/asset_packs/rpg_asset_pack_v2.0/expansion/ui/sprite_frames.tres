@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/target_reticle.png" id="target_reticle"]
+
+[sub_resource type="AtlasTexture" id="target_reticle_0"]
+atlas = ExtResource("target_reticle")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="target_reticle_1"]
+atlas = ExtResource("target_reticle")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="target_reticle_2"]
+atlas = ExtResource("target_reticle")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="target_reticle_3"]
+atlas = ExtResource("target_reticle")
+region = Rect2(48, 0, 16, 16)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("target_reticle_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("target_reticle_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("target_reticle_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("target_reticle_3")
+},
+],
+"loop": true,
+"name": &"target_reticle",
+"speed": 6.66666666667
+},
+]

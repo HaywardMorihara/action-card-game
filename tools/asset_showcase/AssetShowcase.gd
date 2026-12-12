@@ -8,13 +8,27 @@ const TERRAIN_ATLASES = [
 	preload(EXP + "terrain/grass_earth.png"),
 	preload(EXP + "terrain/water_sand.png"),
 	preload(EXP + "terrain/grass_stone.png"),
+	preload(EXP + "terrain/grass_earth.png"),
+	preload(EXP + "terrain/grass_earth.png"),
+	preload(EXP + "terrain/cave_stone.png"),
 ]
 const BASE_TILES = [
 	preload(EXP + "terrain/earth_ground.png"),
 	preload(EXP + "terrain/sand_ground.png"),
 	preload(EXP + "terrain/stone_ground.png"),
+	preload(EXP + "terrain/earth_ground.png"),
+	preload(EXP + "terrain/earth_ground.png"),
+	preload(EXP + "terrain/stone_ground.png"),
 ]
 const TREE = preload(ORIGINAL + "objects/trees/tree1.png")
+const EXTERIOR = preload(EXP + "architecture/exterior.png")
+const INTERIOR = preload(EXP + "architecture/interior.png")
+const FURNITURE = preload(EXP + "architecture/furniture.png")
+const CLIFF = preload(EXP + "structures/cliff_cave.png")
+const CAVE_ENTRANCE = preload(EXP + "structures/cave_entrance.png")
+const RUIN_WALL = preload(EXP + "structures/ruin_wall.png")
+const RUIN_STAIRS = preload(EXP + "structures/ruin_stairs.png")
+const RUIN_GATE = preload(EXP + "structures/ruin_gate.png")
 const PROPS = preload(EXP + "props.png")
 const CACHE = preload(EXP + "gameplay/cache_open.png")
 const REWARD = preload(EXP + "gameplay/reward_new_card.png")
@@ -27,9 +41,11 @@ const CARD_ART = [
 	preload(EXP + "cards/potion.png"),
 ]
 const BLOB_FRAMES = preload(EXP + "characters/blob_sprite_frames.tres")
+const BOSS_FRAMES = preload(EXP + "boss/boss_blob_frames.tres")
+const BOSS_SHADOW = preload(EXP + "boss/boss_shadow.png")
 const PLAYER_FRAMES = preload(EXP + "characters/player_action_frames.tres")
 const ROWAN_FRAMES = preload(EXP + "characters/rowan_talk_frames.tres")
-const BIOMES := ["Meadow", "Pond", "Ruins"]
+const BIOMES := ["Meadow", "Pond", "Ruins", "Village", "Interior", "Cave"]
 const ACTIONS := ["idle", "move", "attack", "hit", "death"]
 const DIRECTIONS := ["down", "left", "right", "up"]
 const PLAYER_ACTIONS := ["cast", "hit"]
@@ -38,9 +54,12 @@ var biome_index := 0
 var action_index := 0
 var direction_index := 0
 var player_action_index := 0
+var show_boss := false
 var pulse_elapsed := 0.0
 var foreground := {}
 var blob: AnimatedSprite2D
+var boss: AnimatedSprite2D
+var boss_shadow: Sprite2D
 var player: AnimatedSprite2D
 var rowan: AnimatedSprite2D
 var pulse_sprites: Array[Sprite2D] = []
@@ -48,6 +67,7 @@ var biome_button: Button
 var action_button: Button
 var direction_button: Button
 var player_button: Button
+var enemy_button: Button
 
 
 func _ready() -> void:
@@ -59,6 +79,15 @@ func _ready() -> void:
 	blob.position = Vector2(194, 151)
 	blob.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(blob)
+	boss_shadow = Sprite2D.new()
+	boss_shadow.texture = BOSS_SHADOW
+	boss_shadow.position = Vector2(240, 151)
+	boss_shadow.modulate.a = 0.55
+	boss_shadow.visible = false
+	add_child(boss_shadow)
+	boss = _add_person(BOSS_FRAMES, Vector2(240, 151))
+	boss.visible = false
+	boss.animation_finished.connect(_boss_finished)
 	player = _add_person(PLAYER_FRAMES, Vector2(144, 143))
 	rowan = _add_person(ROWAN_FRAMES, Vector2(222, 101))
 	_add_pulse(RETICLE, Vector2(225, 143))
@@ -70,6 +99,7 @@ func _ready() -> void:
 	var replay_button := _add_button(Rect2(324, 3, 70, 21), _replay_all)
 	replay_button.text = "Replay"
 	player_button = _add_button(Rect2(397, 3, 79, 21), _next_player_action)
+	enemy_button = _add_button(Rect2(397, 247, 79, 20), _toggle_enemy)
 	_update_labels()
 	_replay_all()
 
@@ -137,21 +167,29 @@ func _draw() -> void:
 			var variant := posmod(x * 3 + y * 5, 4)
 			var target := Rect2(x * 16, y * 16, 16, 16)
 			draw_texture_rect_region(base, target, Rect2(variant * 16, 0, 16, 16))
-			if foreground.has(cell):
+			if biome_index == 4:
+				draw_texture_rect_region(INTERIOR, target, Rect2((variant % 2) * 16, 16, 16, 16))
+			elif foreground.has(cell):
 				var coord: Vector2i = Terrain.atlas_coords(Terrain.neighbor_mask(foreground, cell), variant)
 				draw_texture_rect_region(atlas, target, Rect2(coord.x * 16, coord.y * 16, 16, 16))
-	# Original tree provides an immediate scale and style comparison.
-	draw_texture(TREE, Vector2(34, 69))
-	draw_texture(TREE, Vector2(239, 48))
-	_prop(0, Vector2(85, 129)) # rock
-	_prop(1, Vector2(122, 87)) # shrub
-	_prop(2, Vector2(158, 112)) # flowers
-	if biome_index == 1:
-		_prop(4, Vector2(178, 95)) # stump on the sand
-		_prop(10, Vector2(195, 61)) # pillar on the bank
-	else:
-		_prop(4, Vector2(245, 119)) # stump
-		_prop(10, Vector2(271, 81)) # ruin pillar
+	match biome_index:
+		2: _draw_ruins()
+		3: _draw_village()
+		4: _draw_interior()
+		5: _draw_cave()
+		_:
+			# Original tree provides an immediate scale and style comparison.
+			draw_texture(TREE, Vector2(34, 69))
+			draw_texture(TREE, Vector2(239, 48))
+			_prop(0, Vector2(85, 129)) # rock
+			_prop(1, Vector2(122, 87)) # shrub
+			_prop(2, Vector2(158, 112)) # flowers
+			if biome_index == 1:
+				_prop(4, Vector2(178, 95))
+				_prop(10, Vector2(195, 61))
+			else:
+				_prop(4, Vector2(245, 119))
+				_prop(10, Vector2(271, 81))
 	draw_texture_rect_region(CACHE, Rect2(81, 173, 16, 16), Rect2(0, 0, 16, 16))
 	# Labels make the character and pickup samples identifiable during review.
 	draw_rect(Rect2(126, 121, 38, 11), Color(0.12, 0.16, 0.18, 0.88))
@@ -171,7 +209,75 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 480, 27), Color(0.12, 0.16, 0.18, 0.92))
 	draw_rect(Rect2(0, 246, 480, 24), Color(0.12, 0.16, 0.18, 0.92))
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(6, 260), "B: biome   A: blob   P: player   D: face   Space: replay", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	draw_string(font, Vector2(6, 260), "B: view  A: action  P: player  D: face  E: enemy  Space: replay", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
+
+
+func _tile(texture: Texture2D, column: int, row: int, pos: Vector2) -> void:
+	draw_texture_rect_region(texture, Rect2(pos, Vector2(16, 16)), Rect2(column * 16, row * 16, 16, 16))
+
+
+func _draw_village() -> void:
+	# Assemble a seven-cell-wide building from exterior atlas pieces.
+	var origin := Vector2(32, 42)
+	for y in range(5):
+		for x in range(7):
+			var edge := 0 if x == 0 else (2 if x == 6 else 1)
+			var source_x: int
+			var source_y: int
+			if y < 3:
+				source_x = y * 3 + edge
+				source_y = 0
+			else:
+				source_x = edge
+				source_y = y - 2
+				if x == 3:
+					source_x = 4 # door top and threshold
+				elif x in [1, 5]:
+					source_x = 3 # paired window cells
+			_tile(EXTERIOR, source_x, source_y, origin + Vector2(x * 16, y * 16))
+	draw_texture(TREE, Vector2(239, 48))
+	_prop(1, Vector2(171, 111))
+
+
+func _draw_interior() -> void:
+	# Back wall, desk and furniture are drawn as real atlas cells on wood floor.
+	var origin := Vector2(32, 42)
+	for x in range(15):
+		var edge := 0 if x == 0 else (2 if x == 14 else 1)
+		var source_x := 3 if x in [4, 10] else edge
+		_tile(INTERIOR, source_x, 0, origin + Vector2(x * 16, 0))
+		_tile(INTERIOR, source_x, 2, origin + Vector2(x * 16, 16))
+	for y in range(2):
+		for x in range(2):
+			_tile(FURNITURE, x, y, Vector2(46 + x * 16, 80 + y * 16))
+	for x in range(2):
+		_tile(FURNITURE, 2 + x, 0, Vector2(100 + x * 16, 95))
+	_tile(FURNITURE, 4, 0, Vector2(137, 101))
+	_tile(FURNITURE, 5, 0, Vector2(242, 95))
+	_tile(FURNITURE, 5, 1, Vector2(242, 111))
+	_tile(FURNITURE, 6, 0, Vector2(181, 107))
+
+
+func _face(texture: Texture2D, origin: Vector2, width: int) -> void:
+	for y in range(3):
+		for x in range(width):
+			var column := 0 if x == 0 else (2 if x == width - 1 else 1)
+			_tile(texture, column, y, origin + Vector2(x * 16, y * 16))
+
+
+func _draw_ruins() -> void:
+	_face(RUIN_WALL, Vector2(32, 48), 9)
+	draw_texture(RUIN_STAIRS, Vector2(80, 48))
+	draw_texture(RUIN_GATE, Vector2(205, 58))
+	_prop(10, Vector2(48, 126))
+	_prop(11, Vector2(245, 129))
+
+
+func _draw_cave() -> void:
+	_face(CLIFF, Vector2(32, 48), 10)
+	draw_texture(CAVE_ENTRANCE, Vector2(96, 48))
+	_prop(0, Vector2(61, 128))
+	_prop(0, Vector2(240, 125))
 
 
 func _prop(frame: int, pos: Vector2) -> void:
@@ -197,6 +303,14 @@ func _next_direction() -> void:
 	_replay_all()
 
 
+func _toggle_enemy() -> void:
+	show_boss = not show_boss
+	blob.visible = not show_boss
+	boss.visible = show_boss
+	_update_labels()
+	_play_blob()
+
+
 func _next_player_action() -> void:
 	player_action_index = (player_action_index + 1) % PLAYER_ACTIONS.size()
 	_update_labels()
@@ -208,12 +322,27 @@ func _update_labels() -> void:
 	action_button.text = "Action: " + ACTIONS[action_index]
 	direction_button.text = "Face: " + DIRECTIONS[direction_index]
 	player_button.text = "Player: " + PLAYER_ACTIONS[player_action_index]
+	enemy_button.text = "Enemy: boss" if show_boss else "Enemy: blob"
 
 
 func _play_blob() -> void:
-	var animation := StringName(ACTIONS[action_index] + "_" + DIRECTIONS[direction_index])
-	blob.stop()
-	blob.play(animation)
+	if show_boss:
+		blob.stop()
+		boss.stop()
+		boss.flip_h = direction_index == 1
+		boss_shadow.visible = action_index >= 2
+		boss.play(StringName(ACTIONS[action_index]))
+	else:
+		boss.stop()
+		boss_shadow.visible = false
+		var animation := StringName(ACTIONS[action_index] + "_" + DIRECTIONS[direction_index])
+		blob.stop()
+		blob.play(animation)
+
+
+func _boss_finished() -> void:
+	if show_boss and ACTIONS[action_index] == "death":
+		boss_shadow.visible = false
 
 
 func _play_people() -> void:
@@ -236,6 +365,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_A: _next_action()
 		KEY_D: _next_direction()
 		KEY_P: _next_player_action()
+		KEY_E: _toggle_enemy()
 		KEY_SPACE: _replay_all()
 		_: return
 	get_viewport().set_input_as_handled()

@@ -19,3 +19,9 @@ These are new source sprites for the original 16-pixel direction. They do **not*
 Pickup silhouettes are intentionally different so color is not their only distinction. Show contextual names or tooltips such as “Draw”, “Heal”, and “New card” so the distinction between a temporary draw and permanent ownership is explicit. Validate contrast, timing and visual hierarchy in the actual game area, particularly on bright or similarly colored terrain. Timings are starting values, not a substitute for a playtest. These sheets do not supply collision, save state, interaction scripts, audio or card logic. The garden and seal are illustrative assets for the candidate expedition, not a change to that milestone's design.
 
 Regenerate the PNGs from the repository root with `python3 scripts/build_gameplay_assets.py` (Pillow required). The script is the editable source and regenerates only this directory's PNGs.
+
+## Godot SpriteFrames
+
+`sprite_frames.tres` provides named animations for these sheets. Assign it to an `AnimatedSprite2D`; animation names and the per-frame timings are defined in the adjacent manifest at `../sprite_frames_manifest.json`. The resource contains visual frames only: choose when to play, hold or hide them and supply the actual game behavior. For one-shot cues, handle `animation_finished` to hide them or switch to the appropriate static state. Single-frame state animations are non-looping; explicitly set them when state changes.
+
+From the repository root, regenerate all four sets with `python3 scripts/build_pack_spriteframes.py`. After importing the project in Godot 4.3, check names, frames, source regions, bounds, timings and loop flags with `godot --headless --path . --script res://scripts/verify_pack_spriteframes.gd`.
