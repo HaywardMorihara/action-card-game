@@ -86,8 +86,8 @@ func _river() -> void:
 		ground.set_cell(Vector2i(-16, y), 0, bank_east)
 
 	prop("assets", Rect2(104, 760, 164, 82), -544, 48).z_index = -1
-	block(-544, -72, 122, 122)
-	block(-544, 85, 122, 132)
+	_bridge_rail(-11, -1)
+	_bridge_rail(19, 1)
 	for point in [Vector2i(-566, -64), Vector2i(-520, -108), Vector2i(-541, 89)]:
 		prop("assets", Rect2(377, 496, 31, 20), point.x, point.y)
 		prop("assets", Rect2(377, 519, 31, 19), point.x + 13, point.y + 11)
@@ -96,6 +96,22 @@ func _river() -> void:
 	patch(-467, 88, 1)
 	patch(-473, -27, 2)
 	flowers(-472, 57, 1)
+
+
+# Bevel the ends so a slightly off-centre approach slides onto the deck.
+func _bridge_rail(y: int, side: int) -> void:
+	var bank := StaticBody2D.new()
+	bank.collision_layer = 4
+	bank.collision_mask = 0
+	bank.position = Vector2(-544, y)
+	var rail := CollisionPolygon2D.new()
+	rail.polygon = PackedVector2Array([
+		Vector2(-88, side * 126), Vector2(-88, side * 20),
+		Vector2(-58, 0), Vector2(58, 0),
+		Vector2(88, side * 20), Vector2(88, side * 126),
+	])
+	bank.add_child(rail)
+	add_child(bank)
 
 
 func _camp() -> void:
