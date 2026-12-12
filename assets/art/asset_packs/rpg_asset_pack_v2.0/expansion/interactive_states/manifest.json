@@ -1,0 +1,65 @@
+{
+  "sets": [
+    {
+      "name": "playmat_focus",
+      "sheet": "playmat_focus",
+      "size": [
+        32,
+        21
+      ],
+      "frames": 4,
+      "seconds": 0.2,
+      "loop": true
+    },
+    {
+      "name": "playmat_saved",
+      "sheet": "playmat_saved",
+      "size": [
+        32,
+        21
+      ],
+      "frames": 5,
+      "seconds": 0.14,
+      "loop": false
+    },
+    {
+      "name": "playmat_shuffle",
+      "sheet": "playmat_shuffle",
+      "size": [
+        32,
+        21
+      ],
+      "frames": 5,
+      "seconds": 0.1,
+      "loop": false
+    },
+    {
+      "name": "pickup_collect",
+      "sheet": "pickup_collect",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 5,
+      "seconds": 0.1,
+      "loop": false
+    },
+    {
+      "name": "jack_o_lantern_flicker",
+      "sheet": "jack_o_lantern_flicker",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.15,
+      "durations": [
+        1.0,
+        0.5,
+        2.5,
+        1.0
+      ],
+      "loop": true
+    }
+  ]
+}

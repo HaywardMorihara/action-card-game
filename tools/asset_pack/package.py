@@ -45,6 +45,29 @@ Open `project.godot` in Godot 4.3 Standard and run the project to inspect the in
 The documentation describes the full game's existing assets and open design. Links to files that are not included in this standalone package lead to the corresponding repository snapshot on GitHub.
 '''
 
+def repository_snapshot(root: Path, allow_dirty: bool = False):
+    """Return HEAD and whether non-cache edits make its links misleading."""
+    ref = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    status = subprocess.check_output(['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all'], cwd=root)
+    records = status.decode('utf-8', errors='surrogateescape').split('\0')
+    dirty = []
+    for record in records:
+        if len(record) < 4:
+            continue
+        path = Path(record[3:])
+        if '__pycache__' in path.parts or path.suffix == '.pyc':
+            continue
+        dirty.append(record)
+    if dirty and not allow_dirty:
+        raise ValueError('working tree has uncommitted changes; commit them or use --allow-dirty for a preview')
+    return ref, bool(dirty)
+
+def untracked_inputs(root: Path, paths):
+    """Find included files absent from HEAD, including ignored files."""
+    output = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root)
+    tracked = {name.decode('utf-8', errors='surrogateescape') for name in output.split(b'\0') if name}
+    return [path for path in paths if path.as_posix() not in tracked]
+
 def files():
     for folder in (PACK,Path('tools/asset_review'),Path('tools/asset_showcase'),Path('tools/asset_playground'),Path('tools/asset_pack')):
         for p in sorted((ROOT/folder).rglob('*')):
@@ -58,12 +81,23 @@ def files():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path,help='ZIP output path, preferably outside the checkout')
+    parser.add_argument('--allow-dirty',action='store_true',help='allow a preview from uncommitted files; GitHub links still point to HEAD')
     args=parser.parse_args()
+    try:
+        ref, dirty = repository_snapshot(ROOT, args.allow_dirty)
+    except (subprocess.CalledProcessError, ValueError) as exc:
+        parser.error(str(exc))
+    if dirty:
+        print('WARNING: packaging uncommitted files; GitHub links point to HEAD and may not match.', file=sys.stderr)
     paths=list(files())
     assert len(paths)==len(set(paths))
+    untracked = untracked_inputs(ROOT, paths)
+    if untracked and not args.allow_dirty:
+        parser.error(f'packaged input is not tracked by Git: {untracked[0]}')
+    if untracked:
+        print(f'WARNING: {len(untracked)} packaged input(s) are not tracked by Git.', file=sys.stderr)
     included={p.as_posix() for p in paths}|{'README.md','project.godot','sheets.html'}
     included_dirs={str(p.parent).replace('\\','/') for p in paths}
-    ref=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     def rewrite_doc(path: Path, content: str) -> str:
         def link(match):
             target=match.group(1)

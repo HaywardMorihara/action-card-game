@@ -41,7 +41,11 @@ const CARD_ART = [
 	preload(EXP + "cards/potion.png"),
 ]
 const BLOB_FRAMES = preload(EXP + "characters/blob_sprite_frames.tres")
-const BOSS_FRAMES = preload(EXP + "boss/boss_blob_frames.tres")
+const SEEDLING_FRAMES = preload(EXP + "seedling/seedling_frames.tres")
+const BOSS_FRAMES = preload(EXP + "boss/boss_directional_frames.tres")
+const BOSS_ADAPTER = preload(EXP + "boss/boss_facing.gd")
+const BLOB_SHADOW = preload(EXP + "characters/blob_action_shadow.png")
+const SEEDLING_SHADOW = preload(EXP + "seedling/seedling_shadow.png")
 const BOSS_SHADOW = preload(EXP + "boss/boss_shadow.png")
 const PLAYER_FRAMES = preload(EXP + "characters/player_action_frames.tres")
 const ROWAN_FRAMES = preload(EXP + "characters/rowan_talk_frames.tres")
@@ -49,15 +53,20 @@ const BIOMES := ["Meadow", "Pond", "Ruins", "Village", "Interior", "Cave"]
 const ACTIONS := ["idle", "move", "attack", "hit", "death"]
 const DIRECTIONS := ["down", "left", "right", "up"]
 const PLAYER_ACTIONS := ["cast", "hit"]
+const ENEMIES := ["blob", "seedling", "boss"]
+const DIRECTION_VECTORS := [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP]
 
 var biome_index := 0
 var action_index := 0
 var direction_index := 0
 var player_action_index := 0
-var show_boss := false
+var enemy_index := 0
 var pulse_elapsed := 0.0
 var foreground := {}
 var blob: AnimatedSprite2D
+var blob_shadow: Sprite2D
+var seedling: AnimatedSprite2D
+var seedling_shadow: Sprite2D
 var boss: AnimatedSprite2D
 var boss_shadow: Sprite2D
 var player: AnimatedSprite2D
@@ -73,21 +82,24 @@ var enemy_button: Button
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_make_foreground()
-	blob = AnimatedSprite2D.new()
+	blob_shadow = _add_shadow(BLOB_SHADOW, Vector2(194, 151), Color(0, 0, 0, 0.5))
+	blob = _add_person(BLOB_FRAMES, Vector2(194, 151))
 	blob.name = "Blob"
-	blob.sprite_frames = BLOB_FRAMES
-	blob.position = Vector2(194, 151)
-	blob.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(blob)
-	boss_shadow = Sprite2D.new()
-	boss_shadow.texture = BOSS_SHADOW
-	boss_shadow.position = Vector2(240, 151)
-	boss_shadow.modulate.a = 0.55
-	boss_shadow.visible = false
-	add_child(boss_shadow)
-	boss = _add_person(BOSS_FRAMES, Vector2(240, 151))
+	blob.frame_changed.connect(_sync_enemy_shadows)
+	seedling_shadow = _add_shadow(SEEDLING_SHADOW, Vector2(194, 151), Color(0, 0, 0, 0.5))
+	seedling = _add_person(SEEDLING_FRAMES, Vector2(194, 151))
+	seedling.name = "Seedling"
+	seedling.visible = false
+	seedling.frame_changed.connect(_sync_enemy_shadows)
+	boss_shadow = _add_shadow(BOSS_SHADOW, Vector2(240, 151), Color(1, 1, 1, 0.55))
+	boss = BOSS_ADAPTER.new()
+	boss.name = "Boss"
+	boss.sprite_frames = BOSS_FRAMES
+	boss.position = Vector2(240, 151)
+	boss.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	boss.visible = false
-	boss.animation_finished.connect(_boss_finished)
+	add_child(boss)
+	boss.frame_changed.connect(_sync_enemy_shadows)
 	player = _add_person(PLAYER_FRAMES, Vector2(144, 143))
 	rowan = _add_person(ROWAN_FRAMES, Vector2(222, 101))
 	_add_pulse(RETICLE, Vector2(225, 143))
@@ -111,6 +123,17 @@ func _add_person(frames: SpriteFrames, pos: Vector2) -> AnimatedSprite2D:
 	person.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(person)
 	return person
+
+
+func _add_shadow(texture: Texture2D, pos: Vector2, tint: Color) -> Sprite2D:
+	var shadow := Sprite2D.new()
+	shadow.texture = texture
+	shadow.position = pos
+	shadow.modulate = tint
+	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	shadow.visible = false
+	add_child(shadow)
+	return shadow
 
 
 func _add_pulse(texture: Texture2D, pos: Vector2) -> void:
@@ -294,7 +317,7 @@ func _next_biome() -> void:
 func _next_action() -> void:
 	action_index = (action_index + 1) % ACTIONS.size()
 	_update_labels()
-	_play_blob()
+	_play_enemy()
 
 
 func _next_direction() -> void:
@@ -304,11 +327,9 @@ func _next_direction() -> void:
 
 
 func _toggle_enemy() -> void:
-	show_boss = not show_boss
-	blob.visible = not show_boss
-	boss.visible = show_boss
+	enemy_index = (enemy_index + 1) % ENEMIES.size()
 	_update_labels()
-	_play_blob()
+	_play_enemy()
 
 
 func _next_player_action() -> void:
@@ -322,27 +343,38 @@ func _update_labels() -> void:
 	action_button.text = "Action: " + ACTIONS[action_index]
 	direction_button.text = "Face: " + DIRECTIONS[direction_index]
 	player_button.text = "Player: " + PLAYER_ACTIONS[player_action_index]
-	enemy_button.text = "Enemy: boss" if show_boss else "Enemy: blob"
+	enemy_button.text = "Enemy: " + ENEMIES[enemy_index]
 
 
-func _play_blob() -> void:
-	if show_boss:
-		blob.stop()
-		boss.stop()
-		boss.flip_h = direction_index == 1
-		boss_shadow.visible = action_index >= 2
-		boss.play(StringName(ACTIONS[action_index]))
-	else:
-		boss.stop()
-		boss_shadow.visible = false
-		var animation := StringName(ACTIONS[action_index] + "_" + DIRECTIONS[direction_index])
-		blob.stop()
-		blob.play(animation)
+func _play_enemy() -> void:
+	blob.stop()
+	seedling.stop()
+	boss.stop()
+	blob.visible = enemy_index == 0
+	seedling.visible = enemy_index == 1
+	boss.visible = enemy_index == 2
+	var action: String = ACTIONS[action_index]
+	var animation := StringName(action + "_" + DIRECTIONS[direction_index])
+	match enemy_index:
+		0: blob.play(animation)
+		1: seedling.play(animation)
+		2: boss.call("play_facing", action, DIRECTION_VECTORS[direction_index])
+	_sync_enemy_shadows()
 
 
-func _boss_finished() -> void:
-	if show_boss and ACTIONS[action_index] == "death":
-		boss_shadow.visible = false
+func _show_small_shadow(sprite: AnimatedSprite2D) -> bool:
+	var name := sprite.animation
+	return not (name.begins_with("death_") and sprite.frame >= sprite.sprite_frames.get_frame_count(name) - 1)
+
+
+func _sync_enemy_shadows() -> void:
+	# One-shot deaths end in a transparent cell: hide the shadow as that cell begins.
+	if is_instance_valid(blob_shadow) and is_instance_valid(blob):
+		blob_shadow.visible = enemy_index == 0 and _show_small_shadow(blob)
+	if is_instance_valid(seedling_shadow) and is_instance_valid(seedling):
+		seedling_shadow.visible = enemy_index == 1 and _show_small_shadow(seedling)
+	if is_instance_valid(boss_shadow) and is_instance_valid(boss):
+		boss_shadow.visible = enemy_index == 2 and bool(boss.call("requires_external_shadow"))
 
 
 func _play_people() -> void:
@@ -353,7 +385,7 @@ func _play_people() -> void:
 
 
 func _replay_all() -> void:
-	_play_blob()
+	_play_enemy()
 	_play_people()
 
 

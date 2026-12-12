@@ -1,0 +1,266 @@
+[gd_resource type="SpriteFrames" load_steps=28 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/attacks/fireball.png" id="fireball"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/interactives/treasure_chest.png" id="chest"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/pickups/draw_pickup.png" id="draw"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/decoratives/christmas/hot-chocolate.png" id="chocolate"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/decoratives/christmas/christmas-lights.png" id="lights"]
+
+[sub_resource type="AtlasTexture" id="fireball_0"]
+atlas = ExtResource("fireball")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_1"]
+atlas = ExtResource("fireball")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_2"]
+atlas = ExtResource("fireball")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_3"]
+atlas = ExtResource("fireball")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_4"]
+atlas = ExtResource("fireball")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_5"]
+atlas = ExtResource("fireball")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_6"]
+atlas = ExtResource("fireball")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_7"]
+atlas = ExtResource("fireball")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="fireball_8"]
+atlas = ExtResource("fireball")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="chest_0"]
+atlas = ExtResource("chest")
+region = Rect2(0, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="chest_1"]
+atlas = ExtResource("chest")
+region = Rect2(17, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="chest_2"]
+atlas = ExtResource("chest")
+region = Rect2(34, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="draw_0"]
+atlas = ExtResource("draw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="draw_1"]
+atlas = ExtResource("draw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="draw_2"]
+atlas = ExtResource("draw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="chocolate_0"]
+atlas = ExtResource("chocolate")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chocolate_1"]
+atlas = ExtResource("chocolate")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chocolate_2"]
+atlas = ExtResource("chocolate")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="chocolate_3"]
+atlas = ExtResource("chocolate")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="lights_0"]
+atlas = ExtResource("lights")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lights_1"]
+atlas = ExtResource("lights")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="lights_2"]
+atlas = ExtResource("lights")
+region = Rect2(0, 32, 16, 16)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("fireball_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_3")
+},
+],
+"loop": true,
+"name": &"fireball_flying",
+"speed": 20
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("fireball_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("fireball_8")
+},
+],
+"loop": false,
+"name": &"fireball_exploding",
+"speed": 20
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("chest_0")
+},
+],
+"loop": false,
+"name": &"chest_closed",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("chest_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("chest_1")
+},
+],
+"loop": false,
+"name": &"chest_opening",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("chest_2")
+},
+],
+"loop": false,
+"name": &"chest_open",
+"speed": 1
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("chest_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("chest_1")
+},
+],
+"loop": false,
+"name": &"chest_closing",
+"speed": 10
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("draw_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("draw_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("draw_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("draw_1")
+},
+],
+"loop": true,
+"name": &"draw_pickup_idle",
+"speed": 5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("chocolate_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("chocolate_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("chocolate_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("chocolate_3")
+},
+],
+"loop": true,
+"name": &"hot_chocolate_idle",
+"speed": 5
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("lights_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lights_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("lights_2")
+},
+],
+"loop": true,
+"name": &"christmas_lights_idle",
+"speed": 2
+},
+]

@@ -255,7 +255,7 @@ func _add_obstacle(rect: Rect2) -> void:
 
 
 func _make_village() -> void:
-	# Seven-cell building from the actual architecture TileSet, with a 16px doorway.
+	# Seven-cell building from the actual architecture TileSet. The visible door is closed.
 	for y in range(5):
 		for x in range(7):
 			var edge := 0 if x == 0 else (2 if x == 6 else 1)
@@ -267,8 +267,8 @@ func _make_village() -> void:
 				source_x = 3
 			building_layer.set_cell(Vector2i(4 + x, 3 + y), 0, Vector2i(source_x, source_y))
 	_add_obstacle(Rect2(64, 48, 112, 48))
-	_add_obstacle(Rect2(64, 96, 48, 32))
-	_add_obstacle(Rect2(128, 96, 48, 32))
+	# No interior is implemented here: the closed door and facade both block.
+	_add_obstacle(Rect2(64, 96, 112, 32))
 
 
 func _face(source_id: int) -> void:
@@ -290,9 +290,10 @@ func _make_cave() -> void:
 	building_layer.tile_set = STRUCTURES
 	_face(3)
 	_fixed_structure(10, Vector2i(9, 3))
-	_add_obstacle(Rect2(64, 48, 80, 48))
-	_add_obstacle(Rect2(176, 48, 64, 48))
-	_add_obstacle(Rect2(144, 48, 32, 18))
+	# Entrance starts at x=144; the painted threshold spans local x=[13,36).
+	_add_obstacle(Rect2(64, 48, 93, 48))
+	_add_obstacle(Rect2(180, 48, 60, 48))
+	_add_obstacle(Rect2(157, 48, 23, 18))
 
 
 func _make_ruins() -> void:
@@ -302,8 +303,9 @@ func _make_ruins() -> void:
 	_fixed_structure(11, Vector2i(15, 4))
 	_add_obstacle(Rect2(64, 48, 64, 48))
 	_add_obstacle(Rect2(176, 48, 64, 48))
-	_add_obstacle(Rect2(240, 112, 12, 16))
-	_add_obstacle(Rect2(276, 112, 12, 16))
+	# Gate origin is (240,64); its documented feet are local (4,43) and (32,43).
+	_add_obstacle(Rect2(244, 107, 12, 4))
+	_add_obstacle(Rect2(272, 107, 12, 4))
 
 
 func _physics_process(delta: float) -> void:

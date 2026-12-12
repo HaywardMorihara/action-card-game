@@ -44,11 +44,14 @@ class AssetReviewTests(unittest.TestCase):
     def test_documented_card_and_player_sizes_are_enforced(self):
         cards = self.root / 'cards'
         characters = self.root / 'characters'
+        interactives = self.root / 'interactive_states'
         cards.mkdir()
         characters.mkdir()
+        interactives.mkdir()
         for path, size in ((cards / 'fireball.png', (54, 58)),
                            (cards / 'card_template_60x84.png', (120, 84)),
-                           (characters / 'player_cast.png', (72, 72))):
+                           (characters / 'player_cast.png', (72, 72)),
+                           (interactives / 'playmat_focus.png', (128, 21))):
             Image.new('RGBA', size, (99, 198, 77, 255)).save(path)
         result = self.run_tool('validate')
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -91,6 +94,7 @@ class AssetReviewTests(unittest.TestCase):
             'characters/player_cast.png': ((72, 72), (18, 18)),
             'boss/boss_attack.png': ((400, 80), (80, 80)),
             'card_effects/dark_hole_core.png': ((128, 32), (32, 32)),
+            'interactive_states/playmat_saved.png': ((160, 21), (32, 21)),
             'terrain/grass_earth.png': ((128, 384), (16, 16)),
         }
         for path, (size, _) in samples.items():

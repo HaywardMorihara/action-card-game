@@ -9,7 +9,7 @@ python3 tools/asset_review/asset_review.py gallery /tmp/acg-asset-gallery.html
 
 Open the generated HTML file in a browser. It embeds the images, so it can be opened offline. Filter by filename, change the backdrop, and inspect the whole sheet. The inspector chooses default frame dimensions for known sheets, including the padded player and boss; confirm or adjust dimensions, margin and spacing from the relevant pack guide. Playback defaults to the first row; select any consecutive range and delay as needed; this does not claim to reproduce a game's actual timing or directional ordering. The gallery is a disposable review artifact; generate it outside the repository and rebuild it when assets change.
 
-`validate` checks every expansion PNG for the documented Endesga 16 palette, fully opaque or transparent pixels, and a nonempty image. Known card and padded-player sheets have explicit dimension checks; other dimensions that do not align to 16 pixels produce a warning for manual review. `--require-imports` fails on missing Godot `.png.import` metadata. When the pack is inside a Godot project, the validator also checks each metadata file’s `source_file` points at the actual image; it does not validate the imported cache or resource loading, so import the project in Godot as well. The default without that flag warns about missing import files so artists can check a new sheet before opening Godot. Use `--pack PATH` before the subcommand to check another directory. An image that intentionally uses a different grid or palette needs human review rather than a change to the source simply to satisfy this tool.
+`validate` checks every expansion PNG for the documented Endesga 16 palette, fully opaque or transparent pixels, and a nonempty image. Known card, padded-player, and playmat-overlay sheets have explicit dimension checks; other dimensions that do not align to 16 pixels produce a warning for manual review. `--require-imports` fails on missing Godot `.png.import` metadata. When the pack is inside a Godot project, the validator also checks each metadata file’s `source_file` points at the actual image; it does not validate the imported cache or resource loading, so import the project in Godot as well. The default without that flag warns about missing import files so artists can check a new sheet before opening Godot. Use `--pack PATH` before the subcommand to check another directory. An image that intentionally uses a different grid or palette needs human review rather than a change to the source simply to satisfy this tool.
 
 These checks do not establish style quality, seam correctness, animation timing, collision, licensing, or in-game readability. Inspect the images in the gallery and in a real level at gameplay zoom; use the project-specific test and export process before release.
 
@@ -47,3 +47,22 @@ godot --headless --path . --script res://tools/asset_playground/check_standalone
 ```
 
 The layout and player-parity checks compare against the live game when its files are present and explicitly skip that comparison in the standalone pack. The footprint check similarly verifies the live player capsule when available. The clearance and playable-scene physics use review fixtures rather than level-specific collision. The input check simulates all fallback movement keys and verifies cleanup and host-binding preservation.
+
+For the additional original animations and supplemental assets, run:
+
+```sh
+python3 scripts/check_seedling_assets.py
+python3 scripts/check_boss_vertical.py
+python3 scripts/check_interactive_states.py
+python3 scripts/check_prototype_barriers.py
+godot --headless --path . --script res://scripts/check_original_pack_animations.gd
+godot --headless --path . --script res://tools/asset_showcase/check_showcase_enemies.gd
+godot --headless --path . --script res://scripts/check_original_chest_visual.gd
+godot --headless --path . --script res://scripts/check_interactive_states.gd
+godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/seedling/test_seedling_frames.gd
+godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/boss/test_boss_directions.gd
+godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain_supplements/test_ruins_barriers.gd
+godot --headless --path . --script res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/terrain_supplements/test_prototype_layout.gd
+```
+
+The final check skips only when the game area is absent from a standalone package; a present but invalid or incompatible scene fails. The chest adapter test exercises its visual state transitions, not game persistence.

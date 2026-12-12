@@ -1,17 +1,18 @@
 # RPG asset pack and 16-pixel expansion
 
-The original v2.0 archive files are preserved in their original folders. The separate `expansion/`, `source/`, `game_layouts/`, and `fonts/` folders were added in this repository. See its [README](README.md) for its CC0 notice and original author. Related sprites also exist alongside scenes under `world/`, but some have different pixel layouts despite sharing a name. Do not replace game textures by filename without checking dimensions, frames, and atlas coordinates; changing this pack copy will not change those scenes. The expansion is new work made for this repository. It is a starting library, not a claim that every future character, area, animation or card has been designed. No game scenes have been rewired to use it.
+The original v2.0 archive files are preserved in their original folders. The separate `expansion/`, `original_animations/`, `source/`, `game_layouts/`, and `fonts/` folders were added in this repository. See its [README](README.md) for its CC0 notice and original author. Related sprites also exist alongside scenes under `world/`, but some have different pixel layouts despite sharing a name. Do not replace game textures by filename without checking dimensions, frames, and atlas coordinates; changing this pack copy will not change those scenes. The expansion is new work made for this repository. It is a starting library, not a claim that every future character, area, animation or card has been designed. No game scenes have been rewired to use it.
 
 All expansion PNGs have transparent backgrounds where appropriate and use only the 16 colors in [the style guide](../../../../docs/art-style.md), with no antialiasing. Grid cells are 16 × 16 pixels unless stated otherwise. Coordinates and frame numbers below are zero-based, left to right. Godot's project default uses nearest-neighbor filtering. Set sprite frame regions or atlas tiles explicitly; do not scale the source image with a smoothing filter.
 
 ## Original archive versus current game layouts
 
-Do not replace a game texture based on its filename alone. Two known same-name assets differ in dimensions:
+Do not replace a game texture based on its filename alone. Three known assets used by the game differ in dimensions or frame coverage:
 
 | Asset | Supplied archive | Current game | Pack option |
 | --- | --- | --- | --- |
 | Autumn grass/pathway | 944 × 16 strip | 128 × 128 atlas | Use [the reconstructed game layout](game_layouts/README.md) when the existing game TileSet is required. The historical strip is unchanged. |
 | Autumn leaves | 8 × 4 | 8 × 8 | The original strip is preserved; the later game asset is not included as a substitute. Check the particle consumer and rights before using it. |
+| Pumpkin / jack-o’-lantern | 32 × 16, two frames | 48 × 16, three frames | The supplied sheet does not include the third frame used by the current jack-o’-lantern. The later frame’s redistribution terms have not been established; a separately drawn [four-frame alternative](expansion/interactive_states/README.md) requires its own animation setup. |
 
 The original archive’s CC0 notice applies to the supplied archive. Later game files and repository source copies are separate; their terms were not established by that notice. The original archive also does not contain every image used by the current game, including the current ruins barriers and snowflake.
 
@@ -22,7 +23,7 @@ The original archive’s CC0 notice applies to the supplied archive. Later game 
 | `ground_grass`, `ground_earth`, `ground_stone`, `ground_sand`, `ground_water`, `ground_wood`, `ground_cave` | Each is a 4 × 1 row of opaque, interchangeable 16 × 16 ground tiles. The outer pixel is uniform within each material. Use variations to reduce repetition. Water here is static. |
 | `edge_grass_earth`, `edge_water_stone` | Each is a 16 × 1 row of four-way transition tiles. Frame index is a bit mask of **outer-material** neighbors: north 1, east 2, south 4, west 8. Thus 0 is the inner material and 15 has outer bands on all four sides. The first sheet puts earth around grass; the second puts stone around water. These are simple straight-edged transitions, not a complete eight-neighbor autotile set; use full outer ground for the surrounding area and hand-place or configure the masks. |
 | `props` | 16 × 1 transparent sprites: rock, shrub, flowers, mushrooms, stump, barrel, crate, lantern, well, planter, ruin pillar, ruin rubble, gravestone, book stack, card pack, key. They are decorative source sprites; collision and interaction must be added in the game. |
-| `enemy_seedling` | Four 16 × 16 poses: idle, compressed anticipation, raised release, recovery. Suggested starting durations: 0.3, 0.2, 0.15, 0.25 seconds. Only loop idle; play the latter poses as an attack and return to idle. There are no directional, hit or death poses yet. |
+| `enemy_seedling` | Four 16 × 16 poses: idle, compressed anticipation, raised release, recovery. Suggested starting durations: 0.3, 0.2, 0.15, 0.25 seconds. Only loop idle; play the latter poses as an attack and return to idle. The separate [complete seedling set](expansion/seedling/README.md) adds directional idle, movement, attack, hit and death resources. |
 | `effect_splash`, `effect_spark` | Four-frame one-shot effects. Try 0.1 seconds per frame and hide after the final frame. |
 | `effect_pollen` | Four-frame ambient loop. Try 0.2 seconds per frame. |
 | `card_frames` | Four 32 × 48 frames: wood, fire, water, green. The 22 × 24 portrait window at offset (5, 6) is transparent: layer the portrait behind the frame. No text is baked in. |
@@ -35,9 +36,13 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 [Editable original sources](source/README.md) collect matching Aseprite files from the game repository. The [game-layout autumn atlas](game_layouts/README.md) is reconstructed from the supplied CC0 strip and matches the current game’s 128 × 128 layout. The standalone showcase uses the game’s [Yoster Island font](fonts/yoster-island/README.md), with its own license.
 
 - [Terrain](expansion/terrain/README.md): twelve eight-neighbor transition atlases, matching ground strips, mask mapping and a Godot lookup helper.
+- [Grassland Ruins barriers](expansion/terrain_supplements/README.md): an optional authored, coordinate-compatible barrier atlas with matching collision and water variations.
+- [Original animations](original_animations/README.md): reusable resources and source timings for the supplied fireball, chest, draw pickup, hot chocolate and lights.
 - [Character animations](expansion/characters/README.md): directional blob actions, player actions and Rowan motion, with Godot `SpriteFrames` resources.
-- [Boss blob animations](expansion/boss/README.md): original idle/move sheet and supplemental attack, hit and death poses.
+- [Seedling animations](expansion/seedling/README.md): directional idle, movement, attack, hit and death actions.
+- [Boss blob animations](expansion/boss/README.md): original idle/move sheet and supplemental four-facing actions and adapter.
 - [Gameplay sprites](expansion/gameplay/README.md): a cache, differentiated rewards, garden and seal states, and effects.
+- [Interactive feedback](expansion/interactive_states/README.md): optional playmat, pickup and independently authored jack-o’-lantern states.
 - [Cards](expansion/cards/README.md): alternate 54 × 58 illustrations for all 14 registered card IDs and the existing 60 × 84 card template.
 - [UI](expansion/ui/README.md): panel states and a target reticle.
 - [Ambient loops](expansion/ambient/README.md): water, grass, leaves, snowfall and fireflies.

@@ -32,6 +32,11 @@ def documented_dimensions(relative_path: str):
         return (72, 72)  # four 18px padded frames in four direction rows
     if relative_path == 'characters/player_action_shadow.png':
         return (18, 18)  # separate shadow for the padded player cell
+    if relative_path == 'interactive_states/playmat_focus.png':
+        return (128, 21)  # four 32x21 overlay frames
+    if relative_path in ('interactive_states/playmat_saved.png',
+                         'interactive_states/playmat_shuffle.png'):
+        return (160, 21)  # five 32x21 overlay frames
     return None
 
 def default_frame_size(relative_path: str, width: int, height: int):
@@ -43,6 +48,10 @@ def default_frame_size(relative_path: str, width: int, height: int):
     if relative_path in ('characters/player_cast.png', 'characters/player_hit.png',
                          'characters/player_action_shadow.png'):
         return (18, 18)
+    if relative_path in ('interactive_states/playmat_focus.png',
+                         'interactive_states/playmat_saved.png',
+                         'interactive_states/playmat_shuffle.png'):
+        return (32, 21)
     if relative_path.startswith('boss/'):
         return (80, 80)
     if relative_path == 'card_frames.png':
