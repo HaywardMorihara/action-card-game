@@ -1,1 +1,2 @@
-asset_packs/
+asset_packs/*
+!asset_packs/rpg_asset_pack_v2.0/
