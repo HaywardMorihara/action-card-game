@@ -20,6 +20,7 @@ Action Card Game is a top-down pixel-art adventure made in Godot 4.3. Move in re
 - `CardDictionary` maps stable card IDs to scenes. Each scene supplies its art, description, and a `CardEffect` script. `CardGame` resolves plays and owns the live draw pile, hand, and discard pile. Effects use the active area for actions such as aiming and firing.
 - An `Area` hosts the player, monsters, and pickups. `GlobalSignals` carries world events such as area transitions, while `GlobalCardGame` carries card and hand events.
 - `GlobalState` saves the equipped deck, trunk, last playmat, and discovered rewards as Godot resources in `user://save_data.tres`. Temporary changes to the live draw pile and hand belong to the current run.
+- A playmat shows **Saved!** only if Godot's `ResourceSaver.save` returns success; on an immediate write failure it shows **Save failed** and offers **Retry**. This checks the immediate result only: Web IndexedDB synchronization happens asynchronously and later storage failures are not reported here. This feedback does not guarantee an atomic or durable save.
 
 ## Run locally
 
@@ -31,6 +32,15 @@ godot --path .
 ```
 
 On desktop, move with **WASD** or the arrow keys. On touch devices, use the on-screen joystick. Approach and face Rowan, then press **E** or click or tap **Talk**. Drag a card out of the hand to play it, then click or tap a target if prompted. Playmats provide access to saving and deck editing.
+
+To check save feedback, use a fresh temporary data directory: the regression intentionally forces a write failure and creates a test save. It refuses an existing save path.
+
+```sh
+SAVE_TEST_DIR="$(mktemp -d)"
+ACG_SAVE_TEST_ISOLATED=1 XDG_DATA_HOME="$SAVE_TEST_DIR/data" XDG_CONFIG_HOME="$SAVE_TEST_DIR/config" XDG_CACHE_HOME="$SAVE_TEST_DIR/cache" godot --headless --path . --script res://scripts/check_save_feedback.gd
+```
+
+An expected `Cannot save file` error accompanies the forced failure; the test then retries and checks a successful save and reload. In the standalone asset pack, which has no game world, the check skips without accessing save data. A game project with a world but no playmat fails the check.
 
 ## Export and deploy the Web build
 

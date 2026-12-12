@@ -42,7 +42,7 @@ func _ready() -> void:
 	pile_busy = false
 
 func can_draw() -> bool:
-	return not pile_busy and _has_draw_room()
+	return not pile_busy and not selection and _has_draw_room()
 
 func _has_draw_room() -> bool:
 	return not deck.contents.is_empty() and hand.get_size() < max_hand_size
@@ -51,6 +51,13 @@ func draw_cards(count: int) -> void:
 	if pile_busy or selection:
 		return
 	pile_busy = true
+	# An Area2D pickup can request a draw while physics queries are flushing.
+	# Reserve the pile immediately, then add collision-bearing cards at idle.
+	if count > 0 and Engine.is_in_physics_frame() and _has_draw_room():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			pile_busy = false
+			return
 	await _draw_cards(count)
 	pile_busy = false
 

@@ -76,3 +76,12 @@ XDG_DATA_HOME="$TEST_DATA_DIR" ACG_CHEST_TEST_DATA_DIR="$TEST_DATA_DIR" godot --
 ```
 
 The test skips before touching saves if the game world is absent, as in the standalone pack; a present world with a missing chest scene fails. In the full checkout it rejects a missing or mismatched data directory. It exercises real chest and playmat signals and the GUI reveal, including save/reload while the reveal is in flight and duplicate presses; it is not an end-to-end mouse or touch playtest.
+
+
+The game draw-physics regression requires the full game checkout. After importing with Godot 4.3, run:
+
+```sh
+GODOT_BIN=godot python3 tools/asset_review/check_draw_physics.py
+```
+
+Set `GODOT_BIN` to the Godot 4.3 executable if it is not on `PATH`. The wrapper uses temporary XDG directories and treats engine errors as failures even if Godot returns exit code zero. It checks selection and pickup ordering, full and empty piles, CardGame detachment, and a real Lightning Strike and dropped pickup. It skips when the game world is absent, and fails when the world exists but the pickup scene is missing. It does not replace mouse/touch or level-transition playtesting.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://pxs6mhmdxdxm"]
+[gd_scene load_steps=6 format=3 uid="uid://pxs6mhmdxdxm"]
 
 [ext_resource type="Script" path="res://world/interactives/Playmat.gd" id="1_1j1y7"]
 [ext_resource type="PackedScene" uid="uid://cxkhujs6shlws" path="res://world/interactives/Interactive.tscn" id="1_6o8ws"]
@@ -6,6 +6,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwk2b"]
 size = Vector2(22, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+bg_color = Color(0.247059, 0.156863, 0.196078, 1)
 
 [node name="Playmat" groups=["playmats"] instance=ExtResource("1_6o8ws")]
 texture = ExtResource("2_g53f1")
@@ -15,6 +18,7 @@ playmat_id = ""
 
 [node name="PlaymatOptions" type="Control" parent="." index="0"]
 visible = false
+z_index = 1000
 layout_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
@@ -60,6 +64,18 @@ offset_right = 49.0
 offset_bottom = 26.0
 grow_horizontal = 2
 text = "Edit Deck"
+
+[node name="SaveStatus" type="Label" parent="PlaymatOptions" index="3"]
+visible = false
+offset_left = -52.0
+offset_top = -58.0
+offset_right = 92.0
+offset_bottom = -33.0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_status")
+text = "Save failed"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactive" index="0"]
 shape = SubResource("RectangleShape2D_iwk2b")

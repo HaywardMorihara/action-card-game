@@ -35,9 +35,11 @@ func load():
 	var save_data = load(save_path) as SaveData;
 	from_save_data(save_data);
 	
-func save():
-	ResourceSaver.save(as_save_data(), save_path);
-	save_complete.emit();
+func save() -> Error:
+	var result := ResourceSaver.save(as_save_data(), save_path);
+	if result == OK:
+		save_complete.emit();
+	return result;
 
 func from_save_data(save_data : SaveData):
 	last_playmat_data = save_data.last_playmat_data;
