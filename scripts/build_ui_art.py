@@ -20,7 +20,13 @@ def panel(name, body, top, low, accent, state):
  elif state=='hover':
   d.rectangle((12,4,35,5),fill=P[accent])
  im.save(OUT/(name+'.png'))
-for args in [('panel_normal',2,0,3,1,'normal'),('panel_hover',1,7,2,6,'hover'),('panel_focus',2,7,3,13,'focus'),('panel_pressed',2,1,3,0,'pressed'),('panel_disabled',10,11,3,11,'disabled')]: panel(*args)
+for args in [('panel_normal',2,0,3,1,'normal'),('panel_hover',2,7,2,6,'hover'),('panel_focus',2,7,3,13,'focus'),('panel_pressed',2,1,3,0,'pressed'),('panel_disabled',10,11,3,11,'disabled')]: panel(*args)
+
+# Focus is drawn on top of the current Button state. Draw only white marks;
+# a full opaque panel would hide its hover/pressed border and body.
+focus_overlay=Image.new('RGBA',(48,48),(0,0,0,0));d=ImageDraw.Draw(focus_overlay)
+d.rectangle((12,4,35,5),fill=P[13]);d.rectangle((12,42,35,43),fill=P[13])
+focus_overlay.save(OUT/'panel_focus_overlay.png')
 
 # Aiming reticle: adjacent cool and warm pixels provide a light/dark cue over
 # snow, sand and dark foliage; four gently pulsing frames, no dark contour.

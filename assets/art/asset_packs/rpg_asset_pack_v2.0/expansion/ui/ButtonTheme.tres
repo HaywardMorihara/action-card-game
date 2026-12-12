@@ -1,0 +1,90 @@
+[gd_resource type="Theme" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/panel_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/panel_hover.png" id="hover"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/panel_pressed.png" id="pressed"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/panel_disabled.png" id="disabled"]
+[ext_resource type="Texture2D" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/expansion/ui/panel_focus_overlay.png" id="focus"]
+[ext_resource type="FontFile" path="res://assets/art/asset_packs/rpg_asset_pack_v2.0/fonts/yoster-island/yoster.ttf" id="font"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("normal")
+texture_margin_left = 8.0
+content_margin_left = 8.0
+texture_margin_top = 8.0
+content_margin_top = 8.0
+texture_margin_right = 8.0
+content_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("hover")
+texture_margin_left = 8.0
+content_margin_left = 8.0
+texture_margin_top = 8.0
+content_margin_top = 8.0
+texture_margin_right = 8.0
+content_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("pressed")
+texture_margin_left = 8.0
+content_margin_left = 8.0
+texture_margin_top = 8.0
+content_margin_top = 8.0
+texture_margin_right = 8.0
+content_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = ExtResource("disabled")
+texture_margin_left = 8.0
+content_margin_left = 8.0
+texture_margin_top = 8.0
+content_margin_top = 8.0
+texture_margin_right = 8.0
+content_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = ExtResource("focus")
+texture_margin_left = 8.0
+content_margin_left = 8.0
+texture_margin_top = 8.0
+content_margin_top = 8.0
+texture_margin_right = 8.0
+content_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+draw_center = false
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 12
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("focus")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(0.6862745, 0.7490196, 0.8235294, 1)
+Button/font_sizes/font_size = 12

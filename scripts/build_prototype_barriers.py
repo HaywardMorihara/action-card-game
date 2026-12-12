@@ -16,7 +16,7 @@ def opaque(c): return Image.new('RGBA',(16,16),P[c])
 def rect(d,box,c): d.rectangle(box,fill=P[c])
 def polygon(d,points,c): d.polygon(points,fill=P[c])
 
-def water(bank, variant=0):
+def water(bank, variant=0, shore_variant=0):
     im=opaque(15);d=ImageDraw.Draw(im)
     # The original map repeats slot 0 across large pools. Keep its surface
     # quiet; three extra slots supply hand-placed ripples without a grid.
@@ -27,6 +27,14 @@ def water(bank, variant=0):
     if 'S' in bank: rect(d,(0,14,15,15),0)
     if 'W' in bank: rect(d,(0,0,1,15),0)
     if 'E' in bank: rect(d,(14,0,15,15),0)
+    # Tiny sand protrusions break the perfectly straight band. They stay well
+    # inside each 16px cell so every neighboring edge remains unchanged.
+    if shore_variant == 0:
+        a,b = 4,5
+        if 'N' in bank: rect(d,(a,2,b,2),0)
+        if 'S' in bank: rect(d,(a,13,b,13),0)
+        if 'W' in bank: rect(d,(2,a,2,b),0)
+        if 'E' in bank: rect(d,(13,a,13,b),0)
     return im
 
 def wood(variant):
@@ -66,10 +74,13 @@ def build():
     # 0 plain water; 1 north, 2 south, 3 west shoreline. 4 grassy-top
     # timber; 5–7 timber; 8–9 green thicket; 10–11 earth-ground thicket.
     # 12–16 add east and four outer shoreline corners; 17–19 add ripple variants.
+    # 20–23 add a second small sand-clump variant of N, E, S and W banks.
     cells=[water(''),water('N'),water('S'),water('W'),wood(0),wood(1),wood(2),wood(3),
            thicket(8,0),thicket(8,1),thicket(0,0),thicket(0,1),
            water('E'),water('NW'),water('NE'),water('SW'),water('SE'),
-           water('',1),water('',2),water('',3)]
+           water('',1),water('',2),water('',3),
+           water('N',shore_variant=1),water('E',shore_variant=1),
+           water('S',shore_variant=1),water('W',shore_variant=1)]
     atlas=Image.new('RGBA',(16*len(cells),16),(0,0,0,0))
     for i,im in enumerate(cells): atlas.paste(im,(i*16,0))
     atlas.save(OUT/'ruins_barriers.png')
@@ -83,5 +94,5 @@ def build():
               'physics_layer_0/collision_layer = 4','physics_layer_0/collision_mask = 0',
               'sources/0 = SubResource("Atlas")','']
     (OUT/'ruins_barriers_tileset.tres').write_text('\n'.join(lines))
-    print('Built 20 terrain supplement cells in',OUT)
+    print('Built 24 terrain supplement cells in',OUT)
 if __name__=='__main__': build()

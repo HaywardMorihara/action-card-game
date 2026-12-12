@@ -4,10 +4,10 @@ from PIL import Image
 from build_prototype_barriers import OUT, P
 
 im=Image.open(OUT/'ruins_barriers.png').convert('RGBA')
-assert im.size == (320,16)
+assert im.size == (384,16)
 palette={tuple(bytes.fromhex(c[1:]))+(255,) for c in P}
 assert {c for _,c in im.getcolors(257)} <= palette
-cells=[im.crop((i*16,0,i*16+16,16)) for i in range(20)]
+cells=[im.crop((i*16,0,i*16+16,16)) for i in range(24)]
 def side(i,side):
  t=cells[i]
  if side=='N': return tuple(t.getpixel((x,0)) for x in range(16))
@@ -31,6 +31,12 @@ for corner,edge_a,bank_a,edge_b,bank_b in [
  opposite={'N':'S','S':'N','E':'W','W':'E'}
  assert side(corner,edge_a)==side(bank_a,opposite[edge_a])
  assert side(corner,edge_b)==side(bank_b,opposite[edge_b])
-for shore in (1,2): assert side(shore,'E') == side(shore,'W')
-for shore in (3,12): assert side(shore,'N') == side(shore,'S')
-print('PASS: 20 opaque 16px cells, Endesga palette, water/wood/brush variant joins, all four shore-corner connections')
+for variants in [(1,20),(2,22)]:
+ for a in variants:
+  for b in variants: assert side(a,'E') == side(b,'W')
+for variants in [(3,23),(12,21)]:
+ for a in variants:
+  for b in variants: assert side(a,'N') == side(b,'S')
+for base,alt in [(1,20),(12,21),(2,22),(3,23)]:
+ for edge in ('N','E','S','W'): assert side(base,edge)==side(alt,edge)
+print('PASS: 24 opaque 16px cells, Endesga palette, water/wood/brush variant joins, all four shore-corner connections')

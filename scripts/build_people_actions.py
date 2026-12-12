@@ -52,6 +52,17 @@ def player_pose(direction,action,phase):
     d.line((9,11,12,10),fill=C['E'],width=2);d.rectangle((12,9,13,10),fill=C['B'])
    else:
     d.line((9,11,14,10),fill=C['E'],width=2);d.rectangle((14,9,16,10),fill=C['B'])
+ if action=='cast' and phase in (1,2):
+  # A darker skin-shading row preserves hand contrast on the tan village path.
+  d=ImageDraw.Draw(im)
+  hand_rows={
+   'down':[(2,3,8),(1,3,6)],
+   'left':[(4,5,10),(1,3,10)],
+   'right':[(12,13,10),(14,16,10)],
+   'up':[(14,15,8),(14,16,6)],
+  }
+  x0,x1,y=hand_rows[direction][phase-1]
+  d.line((x0,y,x1,y),fill=C['F'])
  elif action=='hit' and phase in (1,2):
   # Keep feet planted while the upper body recoils and settles.
   upper=im.crop((0,0,18,13 if phase==1 else 14)); lower=im.crop((0,14,18,18))

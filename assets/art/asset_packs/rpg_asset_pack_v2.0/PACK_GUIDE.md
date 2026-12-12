@@ -36,7 +36,7 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 [Editable original sources](source/README.md) collect matching Aseprite files from the game repository. The [game-layout autumn atlas](game_layouts/README.md) is reconstructed from the supplied CC0 strip and matches the current game’s 128 × 128 layout. The standalone showcase uses the game’s [Yoster Island font](fonts/yoster-island/README.md), with its own license.
 
 - [Terrain](expansion/terrain/README.md): twelve eight-neighbor transition atlases, matching ground strips, mask mapping and a Godot lookup helper.
-- [Grassland Ruins barriers](expansion/terrain_supplements/README.md): an optional authored, coordinate-compatible barrier atlas with matching collision and water variations.
+- [Grassland Ruins barriers](expansion/terrain_supplements/README.md): an optional authored, coordinate-compatible barrier atlas with matching collision, water variations and a supported-shore remap.
 - [Original animations](original_animations/README.md): reusable resources and source timings for the supplied fireball, chest, draw pickup, hot chocolate and lights.
 - [Character animations](expansion/characters/README.md): directional blob actions, player actions and Rowan motion, with Godot `SpriteFrames` resources.
 - [Seedling animations](expansion/seedling/README.md): directional idle, movement, attack, hit and death actions.
@@ -44,7 +44,7 @@ The expansion sheets can be regenerated with `python3 scripts/build_pixel_expans
 - [Gameplay sprites](expansion/gameplay/README.md): a cache, differentiated rewards, garden and seal states, and effects.
 - [Interactive feedback](expansion/interactive_states/README.md): optional playmat, pickup and independently authored jack-o’-lantern states.
 - [Cards](expansion/cards/README.md): alternate 54 × 58 illustrations for all 14 registered card IDs and the existing 60 × 84 card template.
-- [UI](expansion/ui/README.md): panel states and a target reticle.
+- [UI](expansion/ui/README.md): panel states, an optional Godot Button Theme and a target reticle.
 - [Ambient loops](expansion/ambient/README.md): water, grass, leaves, snowfall and fireflies.
 - [Village architecture](expansion/architecture/README.md): modular roofs, walls, floors and furniture, with an assembled reference, [Godot TileSet](expansion/architecture/GODOT_TILESET.md), and [assembly and collision guidance](expansion/architecture/ASSEMBLY_AND_COLLISION.md).
 - [Cave and ruin structures](expansion/structures/README.md): cliffs, stairs, entrances, walls, gates and paving, with a [Godot TileSet](expansion/structures/GODOT_TILESET.md).

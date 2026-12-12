@@ -11,10 +11,10 @@ func _initialize() -> void:
         fail("Collision layer/mask do not match original prototype resource")
         return
     var atlas := tiles.get_source(0) as TileSetAtlasSource
-    if atlas == null or atlas.texture == null or atlas.texture.resource_path != PATH + "ruins_barriers.png" or atlas.texture_region_size != Vector2i(16,16) or atlas.get_tiles_count() != 20:
+    if atlas == null or atlas.texture == null or atlas.texture.resource_path != PATH + "ruins_barriers.png" or atlas.texture_region_size != Vector2i(16,16) or atlas.get_tiles_count() != 24:
         fail("Atlas texture, region size or cell count is incorrect")
         return
-    for i in range(20):
+    for i in range(24):
         var pos := Vector2i(i, 0)
         if not atlas.has_tile(pos):
             fail("Missing atlas cell %d" % i)
@@ -57,8 +57,52 @@ func _initialize() -> void:
     if layer.get_cell_atlas_coords(Vector2i(20,20)) != Vector2i(1,0) or Variations.apply_water(layer,17) != 0:
         fail("Shoreline changed or variation is not idempotent")
         return
+    # An isolated 3x3 water pool has four outer corners and four straight
+    # shores. A second pass must not change anything.
+    layer.clear()
+    for y in range(3):
+        for x in range(3):
+            layer.set_cell(Vector2i(x,y),0,Vector2i.ZERO)
+    var shore_result: Dictionary = Variations.apply_shores(layer)
+    var expected_shores := [[[13],[1,20],[14]],[[3,23],[0],[12,21]],[[15],[2,22],[16]]]
+    if shore_result.changed != 8 or shore_result.unsupported != 0:
+        fail("3x3 pool shoreline remap produced unexpected counts")
+        return
+    for y in range(3):
+        for x in range(3):
+            var at := layer.get_cell_atlas_coords(Vector2i(x,y))
+            if at.y != 0 or not at.x in expected_shores[y][x]:
+                fail("3x3 pool shoreline direction is incorrect")
+                return
+    shore_result = Variations.apply_shores(layer)
+    if shore_result.changed != 0 or shore_result.unsupported != 0:
+        fail("Shoreline remap is not idempotent")
+        return
+    # A one-cell island needs four exterior sides, which this 20-cell strip
+    # does not provide. It must remain unchanged and be reported.
+    layer.clear()
+    layer.set_cell(Vector2i(-4,-4),0,Vector2i.ZERO)
+    shore_result = Variations.apply_shores(layer)
+    if shore_result.changed != 0 or shore_result.unsupported != 1 or layer.get_cell_atlas_coords(Vector2i(-4,-4)) != Vector2i.ZERO:
+        fail("Unsupported isolated pool was modified or not reported")
+        return
+    # Four cells diagonal to a one-cell hole have an inner corner, which the
+    # fixed atlas does not depict. Report and preserve those cells.
+    layer.clear()
+    for y in range(5):
+        for x in range(5):
+            if Vector2i(x,y) != Vector2i(2,2):
+                layer.set_cell(Vector2i(x,y),0,Vector2i.ZERO)
+    shore_result = Variations.apply_shores(layer)
+    if shore_result.unsupported != 4:
+        fail("Inner corners were not reported")
+        return
+    for pos in [Vector2i(1,1),Vector2i(3,1),Vector2i(1,3),Vector2i(3,3)]:
+        if layer.get_cell_atlas_coords(pos) != Vector2i.ZERO:
+            fail("Unsupported inner corner was modified")
+            return
     layer.free()
-    print("PASS: prototype cells 0–11 preserved; 20 fully blocking cells; stable ripple helper preserves positions, sources and shores")
+    print("PASS: prototype cells, 24 full collisions, ripple variation, 3x3 shoreline, isolated cells and inner corners")
     quit(0)
 func fail(message: String) -> void:
     push_error(message)
